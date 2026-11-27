@@ -14,7 +14,8 @@
 //   8. the description shares no run of 4+ words with the title (Google shows
 //      both, a repeat wastes the snippet) and a cut description („…“) does not
 //      end on an abbreviation („гр.“, „с.“) or a preposition;
-//   9. every target in dist/_redirects is a page that exists in dist/.
+//   9. every target in dist/_redirects is a page that exists in dist/;
+//  10. every page has exactly one <h1>.
 // Usage: node scripts/check-seo.mjs [distDir]   (runs as postbuild)
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -74,6 +75,10 @@ for (const file of pages) {
   if (!title) err('no <title>');
   else if (rel !== 'index.html' && !new RegExp(` — ${company}(, [^—]+)?$`).test(title))
     err(`title not in the form „<Страница> — ${company}“: ${title}`);
+
+  // Exactly one h1 (visible or sr-only): a page that drops its title keeps one.
+  const h1s = (html.match(/<h1[\s>]/g) ?? []).length;
+  if (h1s !== 1) err(`${h1s} <h1> elements, expected exactly 1`);
 
   const desc = meta(html, 'name', 'description');
   if (desc) dup(seenDesc, desc, rel, 'description');
