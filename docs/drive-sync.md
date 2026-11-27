@@ -18,6 +18,10 @@
 - Нова снимка в стара папка се добавя в галерията. Вече свалена снимка не се тегли пак (по id и md5 на файла в Drive).
 - Нищо не се трие: папка или снимка, махната от Drive, остава на сайта и в лога излиза предупреждение. Махането става ръчно в `src/data/drive-projects.json` и `public/projects/drive/`.
 - Без промени в Drive не се пипа нито един файл и няма комит.
+- Пускът спира сам след 35 минути, между два проекта; готовото се записва и качва, а следващият ден продължава. Първото сваляне (~390 снимки, ~1,6 GB) отнема един-два пуска.
+- Снимките от iPhone (HEIC в Display P3) се преобразуват в sRGB, за да не избледнеят.
+- **Графикът не заспива.** GitHub спира графика в публично репо след 60 дни без активност. Затова workflow-ът при всеки пуск се включва отново през API (`gh api -X PUT …/actions/workflows/sync-drive.yml/enable`, с `permissions: actions: write`), без празни комити. Ако все пак в Actions пише „This scheduled workflow is disabled“, натиснете „Enable workflow“.
+- Всички снимки (с малките копия) влизат в git; репото расте с всеки обект (първият пуск добавя стотици MB).
 
 Ръчно пускане локално: `GOOGLE_SERVICE_ACCOUNT_JSON="$(cat ключ.json)" node scripts/sync-drive.mjs`. Проба без Drive: `node scripts/sync-drive.mjs --source tests/fixtures/drive --out /tmp/proba`. Тестове: `npm test`.
 

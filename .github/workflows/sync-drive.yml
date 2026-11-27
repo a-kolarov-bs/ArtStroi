@@ -16,12 +16,22 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write # keepalive: enable the workflow again on every run
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75 # sync stops itself after 35 min, the rest goes on next day
     steps:
+      # GitHub turns off a schedule in a public repo after 60 days without
+      # activity; quiet months (no new projects, no commit) count as none.
+      # Enabling the workflow through the API on every run resets that clock
+      # (the way keepalive-workflow v2 does it, without empty commits).
+      - name: Графикът остава включен
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync-drive.yml/enable"
+
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -37,7 +47,8 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: node scripts/sync-drive.mjs
+        # Stops cleanly between projects; what is done is committed now.
+        run: node scripts/sync-drive.mjs --max-minutes 35
 
       - name: Има ли промени
         id: diff
@@ -61,7 +72,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Drive: нови проекти или снимки (автоматично)"
-          git push origin HEAD:main
+          # Someone else may have pushed to main meanwhile: rebase, one retry.
+          for i in 1 2; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
 
       - name: Качване във Vercel
         if: steps.diff.outputs.changed == 'true'
