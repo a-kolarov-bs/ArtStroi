@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks the built site (dist/) against the explicit project categories in
-// src/data/legacy-projects.json:
+// src/data/legacy-projects.json and src/data/drive-projects.json (projects
+// from Google Drive, scripts/sync-drive.mjs):
 //   1. every record has one of the categories offered as chips on /proekti;
 //   2. the number of cards per category on /proekti equals the data;
 //   3. on /uslugi, every service with its own category (refCat in
@@ -22,7 +23,10 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
-const data = JSON.parse(readFileSync('src/data/legacy-projects.json', 'utf8'));
+const data = [
+  ...JSON.parse(readFileSync('src/data/legacy-projects.json', 'utf8')),
+  ...JSON.parse(readFileSync('src/data/drive-projects.json', 'utf8')),
+];
 const errors = [];
 const decode = (s) =>
   s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -31,7 +35,9 @@ const assetFiles = Object.assign(
   {},
   ...['projects', 'sert', 'part'].map((n) => JSON.parse(readFileSync(`src/data/legacy-assets/${n}.json`, 'utf8')).files),
 );
-const localPath = (url) => assetFiles[url.replace('://artstroismolian.com/', '://www.artstroismolian.com/')]?.path ?? null;
+// Drive projects already hold local paths ("/projects/drive/...").
+const localPath = (url) =>
+  url.startsWith('/') ? url : assetFiles[url.replace('://artstroismolian.com/', '://www.artstroismolian.com/')]?.path ?? null;
 const FALLBACK_COVER = '/hero/hero-poster.jpg';
 
 const proekti = readFileSync(join(dist, 'proekti/index.html'), 'utf8');
