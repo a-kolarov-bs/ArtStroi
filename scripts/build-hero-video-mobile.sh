@@ -11,10 +11,11 @@
 # site to the finished building; ffmpeg scene score never exceeds 0.17, the
 # usual cut threshold is 0.3), so the whole montage is one "scene".
 #
-# Speed (owner: "slow", then "slow it down more"). On a phone only ~1/3 of
+# Speed (owner: "slow", then "slow it down more"; round 3: "half as slow as
+# now", 0.4x -> 0.7x). On a phone only ~1/3 of
 # the frame is visible, so the montage's own camera move looks ~3x faster
 # than on desktop. Therefore:
-#   1) the montage itself is slowed to SLOW (default 0.4x, ~27.3 s) with
+#   1) the montage itself is slowed to SLOW (default 0.7x, ~15.6 s) with
 #      motion-compensated interpolation (MI_MODE, default mci) so it stays
 #      smooth instead of stuttering;
 #   2) the window makes ONE pass per loop, right -> left on a half-cosine
@@ -24,9 +25,9 @@
 #      montage's own loop seam (finished building -> empty site), so it
 #      adds no cut.
 #
-# Owner: "slow". The audit measures horizontal content speed on a 390x844
-# screen frame by frame; target mean <= 80 px/s, peak (0.5 s) <= 150 px/s.
-# Re-measure after changing SLOW or the PAN_* values.
+# The audit measures horizontal content speed on a 390x844 screen frame by
+# frame (scripts/hero-video-motion.py check): at 0.7x mean ~90 px/s, peak
+# (0.5 s) ~201 px/s. Re-measure after changing SLOW or the PAN_* values.
 #
 # Output:
 #   public/hero/hero-mobile.mp4         720x1280, H.264, +faststart, no audio
@@ -36,7 +37,7 @@
 #   FFMPEG=/path/to/ffmpeg ./scripts/build-hero-video-mobile.sh
 #   (ffmpeg is not a project dependency; e.g. `npm i ffmpeg-static` in a
 #    scratch folder and point FFMPEG at node_modules/ffmpeg-static/ffmpeg)
-# Optional: SLOW=0.4 MI_MODE=mci|blend FPS=24 CRF=33 W=720 H=1280 OUT_FILE=...
+# Optional: SLOW=0.7 MI_MODE=mci|blend FPS=24 CRF=33 W=720 H=1280 OUT_FILE=...
 
 set -euo pipefail
 
@@ -44,7 +45,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/public/hero"
 SRC="$OUT/hero-composite.mp4"
 FFMPEG="${FFMPEG:-ffmpeg}"
-SLOW="${SLOW:-0.4}"
+SLOW="${SLOW:-0.7}"
 MI_MODE="${MI_MODE:-mci}"
 FPS="${FPS:-24}"
 CRF="${CRF:-33}"

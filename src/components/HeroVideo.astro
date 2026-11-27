@@ -21,8 +21,13 @@ const stats = [
 ];
 ---
 
+<!-- Page lift (round 3): on scroll the hero rises like a sheet of paper and
+     uncovers the cream services section underneath. The wrapper keeps the
+     layout box (and the view timeline); only the sheet inside moves. -->
+<div class="hero-lift relative z-[1] bg-cream-100">
+<span aria-hidden="true" class="hero-lift__shadow pointer-events-none absolute inset-0"></span>
 <section
-  class="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink-950 text-white"
+  class="hero-sheet relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink-950 text-white"
   aria-label="Начало"
 >
   <!-- Background media: poster behind the video. The video has no `autoplay`
@@ -69,8 +74,8 @@ const stats = [
        behind the text, because the video has bright concrete/sky frames. -->
   <div class="hero-scrim pointer-events-none absolute inset-0 -z-[5]" aria-hidden="true"></div>
 
-  <!-- Content: centred horizontally and vertically (owner's variant B). -->
-  <div class="hero-layout container-page relative z-10 flex flex-1 flex-col items-center justify-center text-center">
+  <!-- Content: centred, in the lower part of the screen (owner, round 3). -->
+  <div class="hero-layout container-page relative z-10 flex flex-1 flex-col items-center justify-end text-center">
     <h1 class="font-normal">
       <span class="hero-kicker flex items-center justify-center gap-3 font-sans text-white">
         <span aria-hidden="true" class="block h-px w-8 bg-brand shrink-0"></span>
@@ -107,6 +112,7 @@ const stats = [
   <!-- Scroll cue: thin red vertical line at the bottom centre. -->
   <span aria-hidden="true" class="hero-scroll pointer-events-none absolute left-1/2 z-10 w-px bg-brand"></span>
 </section>
+</div>
 
 <style>
   .hero-scrim {
@@ -126,17 +132,25 @@ const stats = [
     padding-bottom: 5.5rem; /* clears the scroll cue */
   }
 
+  /* Density (round 3, "thicker, more legible"). Both fonts exist only at
+     weight 400 and font-synthesis is off, so there is no bold to ask for.
+     A thin outline in the text's own colour (-webkit-text-stroke with
+     currentColor, so the red words get a red one) widens every stroke by
+     the same amount without changing the letter shapes; a tight dark
+     shadow keeps the edges apart from bright frames of the video. */
   .hero-kicker {
-    font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.375rem);
-    letter-spacing: 0.02em;
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+    font-size: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+    letter-spacing: 0.03em;
+    -webkit-text-stroke: 0.025em currentColor;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 1px 14px rgb(0 0 0 / 0.55);
   }
 
   .hero-title {
     font-size: clamp(2.6rem, 1.6rem + 5vw, 6rem);
     line-height: 1.02;
-    letter-spacing: -0.005em;
-    text-shadow: 0 2px 24px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+    letter-spacing: 0.005em;
+    -webkit-text-stroke: 0.028em currentColor;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.5);
   }
 
   .hero-stats {
@@ -159,15 +173,68 @@ const stats = [
   }
 
   .hero-stats__num {
-    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
+    font-size: clamp(2.5rem, 2rem + 1.8vw, 3.75rem);
     line-height: 1;
-    text-shadow: 0 2px 18px rgb(0 0 0 / 0.5);
+    -webkit-text-stroke: 0.035em currentColor;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 2px 18px rgb(0 0 0 / 0.55);
   }
 
   .hero-stats__label {
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.2em;
-    text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+    -webkit-text-stroke: 0.3px currentColor;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 1px 10px rgb(0 0 0 / 0.6);
+  }
+
+  /* Page lift: while the hero scrolls out, the sheet rises a little faster
+     than the page, shrinks towards its top edge and tips back, so the cream
+     section shows around and under it; its shadow falls on that section.
+     Transform and opacity only, driven by the scroll position itself (works
+     with Lenis, which scrolls the window). Browsers without scroll-driven
+     animations, and reduced motion, scroll the hero normally. */
+  .hero-lift__shadow {
+    opacity: 0;
+    box-shadow: 0 40px 80px -20px rgb(18 22 28 / 0.55), 0 12px 24px -8px rgb(18 22 28 / 0.35);
+    transform-origin: 50% 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-lift {
+        view-timeline: --hero-lift block;
+      }
+
+      .hero-sheet,
+      .hero-lift__shadow {
+        transform-origin: 50% 0;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --hero-lift;
+        animation-range: exit 0% exit 100%;
+      }
+
+      .hero-sheet {
+        animation-name: hero-lift;
+      }
+
+      .hero-lift__shadow {
+        animation-name: hero-lift-shadow;
+      }
+    }
+  }
+
+  @keyframes hero-lift {
+    to {
+      transform: perspective(1600px) translateY(-8%) rotateX(5deg) scale(0.9);
+    }
+  }
+
+  @keyframes hero-lift-shadow {
+    10% { opacity: 1; }
+    to {
+      opacity: 1;
+      transform: perspective(1600px) translateY(-8%) rotateX(5deg) scale(0.9);
+    }
   }
 
   .hero-scroll {
