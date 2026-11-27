@@ -227,6 +227,13 @@ test('no category and a Jev key: Jev picks it from the folder name and the cover
   const again = await run(src, out);
   assert.equal(again.changed, false);
   assert.equal(data(out)[1].category, 'Хотели и туризъм');
+
+  // A description without a category is added later: the category given
+  // before stays (Jev is not reachable now, the default would be wrong).
+  writeFileSync(join(src, B, 'opisanie.txt'), 'Възложител: Тест ЕООД\n');
+  await run(src, out);
+  assert.equal(data(out)[1].client, 'Тест ЕООД');
+  assert.equal(data(out)[1].category, 'Хотели и туризъм');
 });
 
 test('a folder with one photo waits', async () => {
@@ -256,4 +263,16 @@ test('a new project never takes an id or slug that is already used', async () =>
   assert.equal(b.slug, `${legacy[0].slug}-2`);
   assert.ok(!legacy.some((r) => r.id === b.id));
   assert.ok(existsSync(join(out, 'public', b.cover_image_url)));
+});
+
+test('the cover is the file called cover*/корица*, not the first by name', async () => {
+  const { src, out } = setup();
+  const { renameSync } = await import('node:fs');
+  renameSync(join(src, B, 'IMG_1001.jpg'), join(src, B, 'a.jpg'));
+  renameSync(join(src, B, 'IMG_1002.jpg'), join(src, B, 'Cover.jpg'));
+  await run(src, out);
+  const b = data(out)[1];
+  const cover = b.drive_files.find((f) => f.name === 'Cover.jpg').image;
+  assert.equal(b.cover_image_url, cover);
+  assert.deepEqual(b.gallery_image_urls, [b.drive_files.find((f) => f.name === 'a.jpg').image]);
 });
