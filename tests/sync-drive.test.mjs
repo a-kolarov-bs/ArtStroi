@@ -387,6 +387,8 @@ test('the workflow keeps its daily schedule alive and retries the push', () => {
   const yml = readFileSync(new URL('../.github/workflows/sync-drive.yml', import.meta.url), 'utf8');
   assert.match(yml, /actions: write/);
   assert.match(yml, /gh api -X PUT "?repos\/\$\{\{ github\.repository \}\}\/actions\/workflows\/sync-drive\.yml\/enable"?/);
+  // The keepalive may fail (token rights, API down); the sync must still run.
+  assert.match(yml, /- name: Графикът остава включен\n\s+continue-on-error: true/);
   assert.match(yml, /git pull --rebase/);
   assert.match(yml, /sync-drive\.mjs --max-minutes \d+/);
 });
