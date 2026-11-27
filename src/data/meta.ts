@@ -9,6 +9,7 @@ import {
   cut,
   projectMetaDescription as describe,
 } from './meta-description.mjs';
+import { projectPageTitles, locationShort as town } from './project-title.mjs';
 
 export { META_MAX, words, repeatsTitle, cut };
 
@@ -21,6 +22,14 @@ export interface MetaProject {
   scope: string | null;
   location: string | null;
   category: string;
+}
+
+/** The town of a project („България“ without a place). */
+export const locationShort = (p: { location: string | null }): string => town(p);
+
+/** <title> of every project page by id; a repeated title gets „, проект № NNN“ (rules in project-title.mjs). */
+export function pageTitles(projects: { id: number; title: string; location: string | null }[]): Map<number, string> {
+  return projectPageTitles(projects, company.name);
 }
 
 export function projectMetaDescription(p: MetaProject, title: string, max = META_MAX): string {

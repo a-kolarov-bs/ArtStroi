@@ -24,7 +24,7 @@ import ProjectProtocol from '../../components/ProjectProtocol.astro';
 import { projects, getProtocol } from '../../data/projects';
 import { company, phone, telHref } from '../../data/company';
 import { organizationId } from '../../data/schema';
-import { projectMetaDescription } from '../../data/meta';
+import { projectMetaDescription, pageTitles, locationShort as townOf } from '../../data/meta';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { imageSize, responsiveImage } from '../../data/assets';
 
@@ -48,7 +48,7 @@ const nextProjects = Array.from({ length: NEXT_COUNT }, (_, i) =>
 
 const category = project.category;
 const cover = project.coverImageUrl ?? '/hero/hero-poster.jpg';
-const locationShort = (project.location ?? '').split(',')[0]?.trim() || 'България';
+const locationShort = townOf(project);
 
 // The cover is the hero photo on every width, so it never repeats in the
 // gallery below it.
@@ -95,13 +95,9 @@ const protocol = getProtocol(project);
 const protocolYear =
   protocol?.records.find((r) => /^акт/i.test(r.label))?.value.match(/(\d{4})/)?.[1] ?? null;
 
-// The place is added only when the title does not name it already.
-const placeInTitle = project.title.toLowerCase().includes(
-  locationShort.replace(/^(гр|с|к\.к|кв)\.\s*/i, '').toLowerCase()
-);
-const pageTitle = `${project.title}${
-  locationShort && locationShort !== 'България' && !placeInTitle ? `, ${locationShort}` : ''
-} — ${company.name}`;
+// „<Заглавие>, <град> — АРТСТРОЙ ООД“; a title another project already has
+// gets „, проект № NNN“ (rules in data/project-title.mjs).
+const pageTitle = pageTitles(projects).get(project.id)!;
 const mainPhone = phone('Управител');
 
 // Meta description: what the title does not say (rules in data/meta.ts).
