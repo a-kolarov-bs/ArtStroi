@@ -425,7 +425,8 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID } = 
   let imagesWritten = 0;
 
   const folders = (await src.folders()).sort(byName);
-  if (!folders.length && records.length) warn('Drive папката е празна или недостъпна; нищо не се променя');
+  // An unshared folder lists as empty, not as an error.
+  if (!folders.length) warn('в Drive папката няма подпапки (празна или не е споделена със service account-а)');
   const seen = new Set(folders.map((f) => f.id));
   for (const r of records) {
     if (!seen.has(r.drive_folder_id)) warn(`папката „${r.drive_folder_name}“ (проект ${r.id}) я няма в Drive; проектът остава на сайта`);
