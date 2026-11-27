@@ -8,8 +8,7 @@ import { company, yearsActive as getYearsActive, cprsGroupsLabel } from '../data
 // ────────────────────────────────────────────────────────────────
 // За нас — editorial dossier of the firm.
 // Dense like uslugi.astro: no oceans of whitespace, alternating
-// cream/ink bands. Every section, the award included, aligns to
-// container-page.
+// cream/ink bands. Every section aligns to container-page.
 // ────────────────────────────────────────────────────────────────
 
 const currentYear = new Date().getFullYear();
@@ -20,13 +19,6 @@ const cprsLabel = cprsGroupsLabel();
 const heroStats = [
   { label: 'Завършени обекта', short: 'Обекта', value: company.completedProjects },
   { label: 'Години опит', short: 'Години', value: company.yearsExperience },
-];
-
-// ── Award (Сграда на годината) — Chukara project feature.
-const awardSlots = [
-  { file: '/award/chukara/detail-1', width: 1600, height: 1068, alt: 'Вино и СПА хотел Чукара — фасада', caption: 'Естествен камък и дървени ламели' },
-  { file: '/award/chukara/detail-2', width: 1600, height: 1068, alt: 'Вино и СПА хотел Чукара — общ изглед', caption: 'Планински хотелски ансамбъл' },
-  { file: '/award/chukara/detail-3', width: 1600, height: 1200, alt: 'Вино и СПА хотел Чукара — интериор и екстериор', caption: 'Хотел, СПА и винена програма' },
 ];
 
 // ── Certificates — sourced verbatim from /sert.html of legacy site ────
@@ -188,8 +180,15 @@ const pageDescription = `${
               </div>
             </dl>
 
-            <a href="#nagrada" class="zn-dossier__cta">
-              Вижте наградения обект
+            <!-- The award section was removed (owner, round 3); the link
+                 goes to the object's page in the contest. -->
+            <a
+              href="https://www.buildingoftheyear.bg/bg/uchastnici/spa-2022/vino-i-spa-hotel-chukara"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="zn-dossier__cta"
+            >
+              Вижте обекта в конкурса
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M3 11L11 3m0 0H5m6 0v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -362,165 +361,10 @@ const pageDescription = `${
       </div>
     </div>
   </section>
-
-  <!-- ════════════════════════════════════════════════════════════
-       3 · AWARD — light editorial proof of recognition.
-       ════════════════════════════════════════════════════════════ -->
-  <section
-    id="nagrada"
-    class="zn-award relative isolate overflow-hidden bg-ink-950 text-white"
-    aria-labelledby="award-heading"
-  >
-    <div aria-hidden="true" class="absolute inset-0 -z-10 bp-sheet bp-sheet-dark bp-sheet-b"></div>
-    <img
-      src="/award/chukara/hero.jpg"
-      srcset="/award/chukara/hero-800.webp 800w, /award/chukara/hero-1600.webp 1600w"
-      sizes="100vw"
-      width="1800"
-      height="1048"
-      alt=""
-      loading="lazy"
-      decoding="async"
-      aria-hidden="true"
-      class="zn-award__wash"
-    />
-
-    <div class="container-page relative pt-16 md:pt-20 pb-16 md:pb-20">
-      <div>
-        <Reveal>
-          <p class="eyebrow flex items-center gap-3"><span aria-hidden="true" class="inline-block h-px w-8 bg-brand"></span> Отличие</p>
-        </Reveal>
-
-        <div class="mt-8 md:mt-10 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <Reveal class="lg:col-span-5">
-            <h2
-              id="award-heading"
-              class="font-display tracking-tight text-white"
-              style="font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.75rem); line-height: 0.95; letter-spacing: -0.025em;"
-            >
-              Сграда
-              <span class="block text-brand">на годината.</span>
-            </h2>
-            <p class="mt-6 md:mt-8 max-w-[48ch] text-[15.5px] md:text-[16.5px] text-white/72 leading-[1.7]">
-              {company.name} е изпълнител на „Вино и СПА хотел Чукара“. Обектът е отличен в Националния конкурс „Сграда на годината“ 2022.
-            </p>
-            <div class="zn-award__seal" aria-label="Сграда на годината 2022">
-              <span>2022</span>
-              <strong>Отличен обект</strong>
-              <em>Ваканционни и СПА хотели</em>
-            </div>
-          </Reveal>
-
-          <Reveal class="lg:col-span-7" delay={120}>
-            <figure class="zn-award__hero">
-              <img
-                src="/award/chukara/hero.jpg"
-                srcset="/award/chukara/hero-800.webp 800w, /award/chukara/hero-1600.webp 1600w"
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                width="1800"
-                height="1048"
-                alt="Вино и СПА хотел Чукара, с. Кисийците, общ. Трявна"
-                loading="lazy"
-                decoding="async"
-                class="zn-award__poster"
-              />
-              <figcaption class="zn-award__hero-caption">
-                <span>Вино и СПА хотел Чукара</span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
-
-        <div class="mt-8 md:mt-10 grid grid-cols-2 lg:grid-cols-12 gap-px bg-white/12">
-          <Reveal class="lg:col-span-3">
-            <div class="zn-award__cell h-full">
-            <p class="zn-award__label">Нашата роля</p>
-            <p class="zn-award__value">{company.name}</p>
-            </div>
-          </Reveal>
-          <Reveal class="lg:col-span-3" delay={60}>
-            <div class="zn-award__cell h-full">
-            <p class="zn-award__label">Отличие</p>
-            <p class="zn-award__value">Сграда на годината</p>
-            </div>
-          </Reveal>
-          <Reveal class="lg:col-span-3" delay={120}>
-            <div class="zn-award__cell h-full">
-            <p class="zn-award__label">Категория</p>
-            <p class="zn-award__value">Ваканционни и СПА хотели</p>
-            </div>
-          </Reveal>
-          <Reveal class="lg:col-span-3" delay={180}>
-            <div class="zn-award__cell h-full">
-            <p class="zn-award__label">Обект</p>
-            <p class="zn-award__value">Вино и СПА хотел Чукара</p>
-            </div>
-          </Reveal>
-        </div>
-
-        <div class="mt-10 md:mt-14 grid lg:grid-cols-12 gap-8 lg:gap-10">
-          <Reveal class="lg:col-span-4">
-            <div class="zn-award__metrics">
-              <div>
-                <span class="zn-award__metric">57</span>
-                <span class="zn-award__metric-label">стаи и апартаменти</span>
-              </div>
-              <div>
-                <span class="zn-award__metric">123</span>
-                <span class="zn-award__metric-label">места за настаняване</span>
-              </div>
-              <div>
-                <span class="zn-award__metric">40 дка</span>
-                <span class="zn-award__metric-label">комплекс с винопроизводство и туризъм</span>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal class="lg:col-span-8" delay={120}>
-            <ol class="zn-award__strip">
-              {awardSlots.map((s, i) => (
-                <li class="zn-award__slot group">
-                  <figure class="zn-award__figure">
-                    <img
-                      src={`${s.file}-800.webp`}
-                      srcset={`${s.file}-800.webp 800w, ${s.file}-1600.webp 1600w`}
-                      sizes="(min-width: 1024px) min(38vw, 560px), (min-width: 768px) 56vw, 92vw"
-                      width={s.width}
-                      height={s.height}
-                      alt={s.alt}
-                      loading="lazy"
-                      decoding="async"
-                      class="zn-award__img"
-                    />
-                    <figcaption class="zn-award__caption">
-                      <span class="text-[10.5px] uppercase tracking-eyebrow text-brand">0{i + 1}</span>
-                      <span class="mt-1 block text-[13px] md:text-[13.5px] text-white">{s.caption}</span>
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </div>
-
-        <div class="zn-award__footer">
-          <a href="https://www.buildingoftheyear.bg/bg/uchastnici/spa-2022/vino-i-spa-hotel-chukara" target="_blank" rel="noopener noreferrer" class="zn-award__link">
-            Вижте проекта в конкурса
-            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M3 11L11 3m0 0H5m6 0v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
   <CtaBand />
 </BaseLayout>
 
 <style>
-  /* ─── Anchor offset so hero "Виж наградата" jump lands below sticky header */
-  #nagrada { scroll-margin-top: 6rem; }
-
   /* ════════ HERO ════════════════════════════════════════════════ */
   /* Phone: one column — photo band with the title, then the profile and
      the numbers on the dark section background. */
@@ -720,265 +564,6 @@ const pageDescription = `${
       padding: 0.7rem 0;
     }
     .zn-dossier__row dd { font-size: 0.85rem; }
-  }
-
-  /* ════════ AWARD — full-bleed photo wash, content in container-page ═ */
-  .zn-award__wash {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.18;
-    filter: grayscale(0.25) saturate(0.8);
-  }
-  .zn-award::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(90deg, rgba(43, 49, 57, 0.94) 0%, rgba(43, 49, 57, 0.86) 44%, rgba(43, 49, 57, 0.70) 100%),
-      radial-gradient(ellipse at 76% 20%, rgba(186, 45, 32, 0.16), transparent 44%);
-  }
-
-  .zn-award__cell {
-    background: rgba(18, 22, 28, 0.70);
-    padding: 1.25rem 1.2rem 1.35rem;
-    min-height: 8.25rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: background-color 350ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  @media (min-width: 768px) {
-    .zn-award__cell { padding: 1.45rem 1.55rem 1.55rem; }
-  }
-  /* Phone: 2×2 cells sized by their text, no empty band between label and value. */
-  @media (max-width: 767px) {
-    .zn-award__cell { min-height: 0; padding: 1rem 1rem 1.1rem; }
-  }
-  .zn-award__cell:hover {
-    background: rgba(18, 22, 28, 0.86);
-  }
-  .zn-award__label {
-    color: theme('colors.brand.DEFAULT');
-    font-size: 0.66rem;
-    line-height: 1.2;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .zn-award__value {
-    margin-top: 1.35rem;
-    color: #FFFFFF;
-    font-size: clamp(1rem, 0.9rem + 0.35vw, 1.18rem);
-    line-height: 1.15;
-    font-family: theme('fontFamily.display');
-  }
-  @media (max-width: 767px) {
-    .zn-award__value { margin-top: 0.75rem; }
-  }
-  .zn-award__seal {
-    margin-top: 2rem;
-    width: min(18rem, 100%);
-    padding: 1.2rem 1.25rem 1.25rem;
-    border: 1px solid rgba(186, 45, 32, 0.28);
-    background: rgba(18, 22, 28, 0.70);
-    box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.16);
-  }
-  .zn-award__seal span {
-    display: block;
-    color: theme('colors.brand.DEFAULT');
-    font-family: theme('fontFamily.display');
-    font-size: clamp(3rem, 2.2rem + 2vw, 4.6rem);
-    line-height: 0.85;
-  }
-  .zn-award__seal strong,
-  .zn-award__seal em {
-    display: block;
-    margin-top: 0.65rem;
-    font-size: 0.72rem;
-    line-height: 1.35;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-style: normal;
-  }
-  .zn-award__seal strong {
-    color: #FFFFFF;
-  }
-  .zn-award__seal em {
-    color: rgba(255, 255, 255, 0.58);
-  }
-  .zn-award__hero {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    min-height: 24rem;
-    margin: 0;
-    overflow: hidden;
-    background: theme('colors.ink.900');
-    box-shadow: 0 2.4rem 5rem rgba(0, 0, 0, 0.32);
-  }
-  @media (max-width: 767px) {
-    .zn-award__hero {
-      aspect-ratio: 4 / 5;
-      min-height: 0;
-    }
-  }
-  .zn-award__poster {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .zn-award__poster {
-    z-index: 1;
-  }
-  .zn-award__hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    background:
-      linear-gradient(to top, rgba(18, 22, 28, 0.76) 0%, transparent 38%),
-      linear-gradient(to right, rgba(18, 22, 28, 0.28) 0%, transparent 44%);
-    pointer-events: none;
-  }
-  .zn-award__hero-caption {
-    position: absolute;
-    z-index: 4;
-    inset: auto 1rem 1rem 1rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    color: rgba(255, 255, 255, 0.74);
-    font-size: 0.7rem;
-    line-height: 1.25;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-  @media (max-width: 639px) {
-    .zn-award__hero-caption {
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-  }
-  .zn-award__metrics {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
-    background: rgba(255, 255, 255, 0.12);
-  }
-  @media (max-width: 1023px) {
-    .zn-award__metrics {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 639px) {
-    .zn-award__metrics {
-      grid-template-columns: 1fr;
-    }
-  }
-  .zn-award__metrics > div {
-    min-height: 8.6rem;
-    padding: 1.25rem;
-    background: rgba(18, 22, 28, 0.76);
-  }
-  .zn-award__metric {
-    display: block;
-    color: theme('colors.brand.DEFAULT');
-    font-family: theme('fontFamily.display');
-    font-size: clamp(2rem, 1.4rem + 2vw, 3.6rem);
-    line-height: 0.9;
-  }
-  .zn-award__metric-label {
-    display: block;
-    margin-top: 0.85rem;
-    max-width: 20ch;
-    color: rgba(255, 255, 255, 0.66);
-    font-size: 0.78rem;
-    line-height: 1.45;
-  }
-  .zn-award__slot {
-    position: relative;
-    overflow: hidden;
-    background: theme('colors.ink.900');
-  }
-  .zn-award__strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    background: rgba(255, 255, 255, 0.12);
-  }
-  @media (max-width: 767px) {
-    .zn-award__strip {
-      grid-template-columns: 1fr;
-    }
-    .zn-award__slot {
-      aspect-ratio: 16 / 10;
-    }
-  }
-  @media (min-width: 768px) {
-    .zn-award__slot {
-      aspect-ratio: 4 / 5;
-    }
-  }
-  .zn-award__figure {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-  }
-  .zn-award__img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
-    transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1), filter 600ms ease;
-  }
-  .zn-award__slot:hover .zn-award__img {
-    transform: scale(1.05);
-  }
-  .zn-award__caption {
-    position: absolute;
-    inset: auto 0 0 0;
-    z-index: 2;
-    padding: 0.8rem 1rem 0.85rem;
-    background: linear-gradient(to top, rgba(18, 22, 28, 0.85) 0%, rgba(18, 22, 28, 0) 100%);
-    pointer-events: none;
-  }
-  .zn-award__footer {
-    margin-top: 2.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    color: rgba(255, 255, 255, 0.50);
-    font-size: 0.76rem;
-    line-height: 1.55;
-  }
-  .zn-award__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: #FFFFFF;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-    padding-bottom: 0.35rem;
-    transition: color 320ms ease, border-color 320ms ease, gap 320ms ease;
-  }
-  .zn-award__link:hover {
-    color: theme('colors.brand.DEFAULT');
-    border-color: theme('colors.brand.DEFAULT');
-    gap: 0.7rem;
   }
 
   /* ════════ CERTIFICATES — ISO + ЦПРС ═══════════════════════════ */
@@ -1268,9 +853,6 @@ const pageDescription = `${
 
   /* ════════ REDUCED MOTION ══════════════════════════════════════ */
   @media (prefers-reduced-motion: reduce) {
-    .zn-award__bg {
-      animation: none !important;
-    }
     .zn-iso__cell,
     .zn-iso__num,
     .zn-iso__step,
@@ -1282,16 +864,13 @@ const pageDescription = `${
     .zn-cprs__thumb img,
     .zn-cprs__doc svg,
     .zn-dossier__row,
-    .zn-dossier__cta,
-    .zn-award__img,
-    .zn-award__cell {
+    .zn-dossier__cta {
       transition: none !important;
     }
     .zn-iso__cell:hover,
     .zn-cprs__cell:hover,
     .zn-iso__num,
-    .zn-cprs__roman,
-    .zn-award__img {
+    .zn-cprs__roman {
       transform: none !important;
     }
     .zn-iso__hr { width: 2.5rem !important; }
