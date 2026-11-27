@@ -1,0 +1,89 @@
+# Нови проекти от Google Drive → сайта, всеки ден, без преглед.
+# scripts/sync-drive.mjs тегли новите папки/снимки; ако има промени, сайтът се
+# строи за проверка, промените се записват в main и се качват във Vercel.
+# Падне ли build-ът, нищо не се записва и не се качва.
+# Настройка (service account, secrets): docs/drive-sync.md
+name: Синхронизация с Google Drive
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # 04:00 UTC всеки ден
+  workflow_dispatch:
+
+concurrency:
+  group: sync-drive
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write # keepalive: enable the workflow again on every run
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75 # sync stops itself after 35 min, the rest goes on next day
+    steps:
+      # GitHub turns off a schedule in a public repo after 60 days without
+      # activity; quiet months (no new projects, no commit) count as none.
+      # Enabling the workflow through the API on every run resets that clock
+      # (the way keepalive-workflow v2 does it, without empty commits).
+      - name: Графикът остава включен
+        continue-on-error: true # a failed keepalive never stops the sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync-drive.yml/enable"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Синхронизация
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        # Stops cleanly between projects; what is done is committed now.
+        run: node scripts/sync-drive.mjs --max-minutes 35
+
+      - name: Има ли промени
+        id: diff
+        run: |
+          git add -A src/data/drive-projects.json public/projects/drive
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Нищо ново."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat
+          fi
+
+      - name: Проверка (build)
+        if: steps.diff.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Запис в main
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Drive: нови проекти или снимки (автоматично)"
+          # Someone else may have pushed to main meanwhile: rebase, one retry.
+          for i in 1 2; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Качване във Vercel
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npx --yes vercel@65.14.0 deploy --prod --yes --token "$VERCEL_TOKEN"

@@ -1,5 +1,8 @@
 import legacy from './legacy-projects.json';
+import drive from './drive-projects.json';
 import { localAsset } from './assets';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // ─── Categories ──────────────────────────────────────────────────
 // Every record in legacy-projects.json carries an explicit `category`.
@@ -19,7 +22,7 @@ export type ProjectCategory = (typeof projectCategories)[number];
 function toCategory(id: number, value: string | undefined): ProjectCategory {
   const found = projectCategories.find((c) => c === value);
   if (!found) {
-    throw new Error(`legacy-projects.json: project ${id} has no valid category (got ${JSON.stringify(value)})`);
+    throw new Error(`project ${id} has no valid category (got ${JSON.stringify(value)})`);
   }
   return found;
 }
@@ -39,6 +42,8 @@ export interface Project {
   partnerUrl: string | null;
   partnerLogoUrl: string | null;
   featured?: boolean;
+  /** Brought in from Google Drive (scripts/sync-drive.mjs), not one of the 55 old-site pages. */
+  fromDrive?: boolean;
 }
 
 interface LegacyRecord {
@@ -80,7 +85,52 @@ function fromLegacy(r: LegacyRecord): Project {
   };
 }
 
-export const projects: Project[] = (legacy as LegacyRecord[]).map(fromLegacy);
+// Projects brought in from Google Drive by scripts/sync-drive.mjs: same
+// fields as the old-site records, but the photos are already our own files
+// under public/projects/drive/ (WebP with the srcset copies).
+interface DriveRecord extends LegacyRecord {
+  featured?: boolean;
+  protocol?: ProjectProtocol | null;
+}
+
+const publicDir = fileURLToPath(new URL('../../public', import.meta.url));
+function driveFile(id: number, path: string): string {
+  if (!existsSync(publicDir + path)) {
+    throw new Error(`drive-projects.json: project ${id}: ${path} is missing from public/; run scripts/sync-drive.mjs`);
+  }
+  return path;
+}
+
+function fromDrive(r: DriveRecord): Project {
+  return {
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    category: toCategory(r.id, r.category),
+    location: r.location,
+    client: r.client,
+    scope: r.scope,
+    description: r.description,
+    coverImageUrl: r.cover_image_url ? driveFile(r.id, r.cover_image_url) : null,
+    galleryImageUrls: r.gallery_image_urls.map((p) => driveFile(r.id, p)),
+    mapEmbedUrl: r.map_embed_url ?? null,
+    partnerUrl: r.partner_url ?? null,
+    partnerLogoUrl: null,
+    featured: r.featured === true,
+    fromDrive: true,
+  };
+}
+
+const driveRecords = drive as unknown as DriveRecord[];
+
+// The 55 projects of the old site first, then the ones from Drive (id 56+).
+export const projects: Project[] = [
+  ...(legacy as LegacyRecord[]).map(fromLegacy),
+  ...driveRecords.map(fromDrive),
+];
+if (new Set(projects.map((p) => p.id)).size !== projects.length || new Set(projects.map((p) => p.slug)).size !== projects.length) {
+  throw new Error('projects: two projects share an id or a slug');
+}
 
 export const featuredProjects: Project[] = projects.filter((p) => p.featured);
 
@@ -115,7 +165,10 @@ export interface ProjectProtocol {
   records: ProtocolRecord[];
 }
 
-const PROJECT_PROTOCOLS: Record<number, ProjectProtocol> = {};
+// Drive projects carry the numbers the client filled in the template.
+const PROJECT_PROTOCOLS: Record<number, ProjectProtocol> = Object.fromEntries(
+  driveRecords.filter((r) => r.protocol).map((r) => [r.id, r.protocol as ProjectProtocol]),
+);
 
 export function getProtocol(project: Project): ProjectProtocol | null {
   return PROJECT_PROTOCOLS[project.id] ?? null;

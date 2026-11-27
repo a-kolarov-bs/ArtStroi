@@ -117,6 +117,10 @@ npx astro check  # type check
 
 **Пренасочвания от стария сайт:** `public/_redirects` (301, формат **Netlify**) се генерира с `node scripts/gen-redirects.mjs` от `source_url` в `src/data/legacy-projects.json` + статичните стари страници; `prebuild` пада, ако файлът не е обновен. Същият скрипт пише и `vercel.json` (`redirects`, за Vercel); Cloudflare Pages чете `_redirects`. `www` → без `www` и `http` → `https` се задават в настройките на хоста.
 
+## Синхронизация с Google Drive
+
+Нови обекти идват сами от Drive папката на фирмата: `.github/workflows/sync-drive.yml` (всеки ден 04:00 UTC) пуска `scripts/sync-drive.mjs` → `src/data/drive-projects.json` + `public/projects/drive/<slug>/NN.webp` → `npm run build` → комит в `main` → `vercel deploy --prod`. `projects.ts` добавя тези записи след 55-те (id 56+). Подпапка = проект; описанието е попълненият шаблон (.docx/Google Doc/.txt), без заглавие → името на папката; категория без описание → Jev, иначе „Жилищни сгради“. Нищо не се трие автоматично; id и slug на проект не се сменят. Тестове: `npm test` (фикстура в `tests/fixtures/drive`). Настройка на service account и secrets: [docs/drive-sync.md](docs/drive-sync.md). `drive-projects.json` и `public/projects/drive/` се пишат само от скрипта.
+
 ## Visual iteration (screenshots)
 
 Playwright (chromium headless) е инсталиран; скриптът `scripts/screenshot.mjs` прави screenshots от dev сървъра.
