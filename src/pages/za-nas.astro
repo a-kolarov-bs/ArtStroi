@@ -126,14 +126,10 @@ const pageDescription = `${
             <span aria-hidden="true" class="inline-block h-px w-8 bg-brand"></span>
             За нас{company.founded !== null && ` · ${company.founded} → ${currentYear}`}
           </p>
-          <h1
-            class="mt-5 md:mt-7 font-display tracking-tight leading-[0.95] text-white max-w-[22ch]"
-            style="font-size: clamp(2.5rem, 1.25rem + 5vw, 6rem); letter-spacing: -0.025em;"
-          >
-            {yearsActive !== null ? `${yearsActive} години` : 'Строителна фирма'}
-            <span class="block w-fit text-brand">
-              {yearsActive !== null ? 'строителство в Смолян.' : 'от Смолян.'}
-            </span>
+          <!-- The big title is not shown (owner, round 3); the page keeps
+               its one h1 for search engines and screen readers. -->
+          <h1 class="sr-only">
+            {yearsActive !== null ? `${yearsActive} години строителство в Смолян` : 'Строителна фирма от Смолян'}
           </h1>
           <p class="mt-6 md:mt-8 max-w-[54ch] text-base md:text-lg text-white/80 leading-[1.65]">
             {company.name} строи жилища, обществени сгради и инфраструктура в област Смолян и в други краища на България.{company.founded !== null && ` Работим от ${company.founded} г.`}
@@ -386,29 +382,8 @@ const pageDescription = `${
     min-height: calc(min(128vw, 38rem) - var(--zn-top));
     padding-bottom: 2.5rem;
   }
-  .zn-hero__intro h1,
   .zn-hero__intro p:not(.eyebrow) {
     text-shadow: 0 1px 18px rgba(18, 22, 28, 0.55);
-  }
-  /* Local scrim behind the title only: the red line „от Смолян.“ needs a
-     near-black ground for 3:1 (brand red on ink-950 alone is 2.85:1),
-     while the rest of the photo keeps its light. */
-  .zn-hero__intro h1 { position: relative; }
-  .zn-hero__intro h1::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    /* Phone: hug the title so the hotel above stays visible. */
-    inset: -2.5rem -4.5rem -2.5rem -4.5rem;
-    background: radial-gradient(
-      closest-side,
-      rgba(5, 6, 8, 0.97) 52%,
-      rgba(5, 6, 8, 0.86) 64%,
-      rgba(5, 6, 8, 0.55) 78%,
-      rgba(5, 6, 8, 0.22) 90%,
-      rgba(5, 6, 8, 0) 100%
-    );
-    pointer-events: none;
   }
   .zn-hero__aside { grid-area: aside; margin-top: 2rem; }
   .zn-hero__stats { grid-area: stats; margin-top: 2.25rem; }
@@ -460,19 +435,7 @@ const pageDescription = `${
       padding-bottom: 4.5rem;
     }
     .zn-hero__intro { position: static; min-height: 0; padding-bottom: 0; }
-    /* Desktop: the scrim sits only behind the red line, hugging its
-       glyphs (w-fit), so the hotel facade to the right keeps its light. */
-    .zn-hero__intro h1::before { content: none; }
-    .zn-hero__intro h1 > .text-brand { position: relative; }
-    .zn-hero__intro h1 > .text-brand::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: -0.75rem -2.5rem -1rem -2.5rem;
-      background: rgba(5, 6, 8, 0.97);
-      filter: blur(16px);
-      pointer-events: none;
-    }
+
     .zn-hero__aside { margin-top: 0; align-self: end; }
     .zn-hero__stats { margin-top: 2.75rem; }
     .zn-hero__media { inset: 0; }
