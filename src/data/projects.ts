@@ -42,6 +42,8 @@ export interface Project {
   partnerUrl: string | null;
   partnerLogoUrl: string | null;
   featured?: boolean;
+  /** Brought in from Google Drive (scripts/sync-drive.mjs), not one of the 55 old-site pages. */
+  fromDrive?: boolean;
 }
 
 interface LegacyRecord {
@@ -115,6 +117,7 @@ function fromDrive(r: DriveRecord): Project {
     partnerUrl: r.partner_url ?? null,
     partnerLogoUrl: null,
     featured: r.featured === true,
+    fromDrive: true,
   };
 }
 
