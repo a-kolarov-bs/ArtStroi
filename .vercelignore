@@ -12,4 +12,6 @@ public/**/node_modules
 
 data-extract
 scrape
+# Notes, round reports and screenshots (~170 MB); the build reads nothing from them.
+docs
 scripts/raw-clips

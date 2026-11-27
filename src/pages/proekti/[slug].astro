@@ -24,9 +24,10 @@ import ProjectProtocol from '../../components/ProjectProtocol.astro';
 import { projects, getProtocol } from '../../data/projects';
 import { company, phone, telHref } from '../../data/company';
 import { organizationId } from '../../data/schema';
-import { projectMetaDescription, pageTitles, locationShort as townOf } from '../../data/meta';
+import { projectSeo, locationShort as townOf } from '../../data/meta';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { imageSize, responsiveImage } from '../../data/assets';
+import { ldJson } from '../../data/ld-json.mjs';
 
 export async function getStaticPaths() {
   return projects.map((project) => ({
@@ -95,13 +96,11 @@ const protocol = getProtocol(project);
 const protocolYear =
   protocol?.records.find((r) => /^акт/i.test(r.label))?.value.match(/(\d{4})/)?.[1] ?? null;
 
-// „<Заглавие>, <град> — АРТСТРОЙ ООД“; a title another project already has
-// gets „, проект № NNN“ (rules in data/project-title.mjs).
-const pageTitle = pageTitles(projects).get(project.id)!;
+// „<Заглавие>, <град> — АРТСТРОЙ ООД“ and a description of what the title does
+// not say; a title or description another project already has gets
+// „проект № NNN“ (rules in data/project-seo.mjs).
+const { title: pageTitle, description: pageDescription } = projectSeo(projects).get(project.id)!;
 const mainPhone = phone('Управител');
-
-// Meta description: what the title does not say (rules in data/meta.ts).
-const pageDescription = projectMetaDescription(project, pageTitle);
 
 // ─── SEO ────────────────────────────────────────────────────────
 const siteOrigin = (Astro.site ?? new URL('https://artstroismolian.com')).toString().replace(/\/$/, '');
@@ -167,8 +166,8 @@ const schemaBreadcrumb = {
 
 <BaseLayout title={pageTitle} description={pageDescription} ogImage={cover} solidHeader={true}>
 
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaCreativeWork)} />
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaBreadcrumb)} />
+  <script is:inline type="application/ld+json" set:html={ldJson(schemaCreativeWork)} />
+  <script is:inline type="application/ld+json" set:html={ldJson(schemaBreadcrumb)} />
 
   <article class="bg-cream-50 pt-20 flex flex-col">
 

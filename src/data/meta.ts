@@ -2,14 +2,9 @@
 // meta-description.mjs (plain JS, so tests/meta-description.test.mjs can run
 // it under node:test); this file adds the types and the company name.
 import { company } from './company';
-import {
-  META_MAX,
-  words,
-  repeatsTitle,
-  cut,
-  projectMetaDescription as describe,
-} from './meta-description.mjs';
-import { projectPageTitles, locationShort as town } from './project-title.mjs';
+import { META_MAX, words, repeatsTitle, cut } from './meta-description.mjs';
+import { locationShort as town } from './project-title.mjs';
+import { projectPageSeo } from './project-seo.mjs';
 
 export { META_MAX, words, repeatsTitle, cut };
 
@@ -27,11 +22,12 @@ export interface MetaProject {
 /** The town of a project („България“ without a place). */
 export const locationShort = (p: { location: string | null }): string => town(p);
 
-/** <title> of every project page by id; a repeated title gets „, проект № NNN“ (rules in project-title.mjs). */
-export function pageTitles(projects: { id: number; title: string; location: string | null }[]): Map<number, string> {
-  return projectPageTitles(projects, company.name);
-}
-
-export function projectMetaDescription(p: MetaProject, title: string, max = META_MAX): string {
-  return describe(p, title, { company: company.name, max });
+/**
+ * <title> and meta description of every project page by id, unique by
+ * construction: a value an earlier page has gets „проект № NNN“ (project-seo.mjs).
+ */
+export function projectSeo(
+  projects: (MetaProject & { title: string })[],
+): Map<number, { title: string; description: string }> {
+  return projectPageSeo(projects, company.name);
 }

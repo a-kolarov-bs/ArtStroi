@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import SmoothScroll from '../components/SmoothScroll.astro';
 import { company } from '../data/company';
 import { organizationSchema } from '../data/schema';
+import { ldJson } from '../data/ld-json.mjs';
 
 interface Props {
   title?: string;
@@ -69,7 +70,7 @@ const site = Astro.site ?? new URL('https://artstroismolian.com');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema(site))} />
+    <script is:inline type="application/ld+json" set:html={ldJson(organizationSchema(site))} />
 
     <!-- Fonts: the original АРТСТРОЙ pair — Poiret One (headings) +
          Didact Gothic (body/UI). Both ship a single 400 weight with

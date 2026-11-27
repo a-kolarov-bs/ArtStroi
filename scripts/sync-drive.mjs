@@ -84,6 +84,16 @@ export function slugify(text) {
 
 const byName = (a, b) => a.name.localeCompare(b.name, 'bg', { numeric: true, sensitivity: 'base' });
 const isCover = (name) => /^(корица|cover)/i.test(clean(name).normalize('NFC'));
+/**
+ * The cover of a project: the file called „корица…/cover…“; else the one
+ * chosen on an earlier run (cover_image_url, fixed to its Drive file), so a
+ * new photo sorted before it (DSC_ before IMG_, IMG_0001 after IMG_9999)
+ * never replaces the cover of a published page; else the first by name.
+ */
+const coverOf = (rec) =>
+  rec.drive_files.find((x) => isCover(x.name))
+  ?? rec.drive_files.find((x) => x.image === rec.cover_image_url)
+  ?? rec.drive_files[0];
 const fileVersion = (f) => f.md5Checksum ?? f.modifiedTime ?? null;
 const imageMime = (f) => {
   const ext = extname(f.name).toLowerCase();
@@ -228,6 +238,10 @@ export function parseDescription(items) {
   return f;
 }
 
+// Short forms the office writes („Хотели“, „Жилищна сграда“, „Детска площадка“):
+// a word starting with one of these stems names the category.
+const CATEGORY_STEMS = [['жилищ'], ['хотел', 'туриз'], ['обществен'], ['инфраструкт'], ['парк', 'детск', 'площадк']];
+
 /** One of CATEGORIES for a value from the description, or null. */
 export function matchCategory(v) {
   const s = clean(v).toLowerCase();
@@ -235,7 +249,10 @@ export function matchCategory(v) {
   const exact = CATEGORIES.find((c) => c.toLowerCase() === s);
   if (exact) return exact;
   const inside = CATEGORIES.filter((c) => s.includes(c.toLowerCase()));
-  return inside.length === 1 ? inside[0] : null;
+  if (inside.length === 1) return inside[0];
+  const ws = s.split(/[^\p{L}]+/u).filter(Boolean);
+  const byStem = CATEGORIES.filter((_, i) => CATEGORY_STEMS[i].some((st) => ws.some((w) => w.startsWith(st))));
+  return byStem.length === 1 ? byStem[0] : null;
 }
 
 /** Protocol (detail page "ПРОТОКОЛ") from the filled-in numbers, or null. */
@@ -330,10 +347,14 @@ export function localSource(dir) {
       return readdirSync(dir).filter((n) => statSync(join(dir, n)).isDirectory()).map((n) => ({ id: `local:${n}`, name: n, path: join(dir, n) }));
     },
     async files(folder) {
-      return readdirSync(folder.path).filter((n) => statSync(join(folder.path, n)).isFile()).map((n) => {
+      const names = readdirSync(folder.path);
+      // Subfolders are listed like Drive lists them, so sync can warn about them.
+      const subfolders = names.filter((n) => statSync(join(folder.path, n)).isDirectory())
+        .map((n) => ({ id: `local:${folder.name}/${n}`, name: n, mimeType: FOLDER_MIME }));
+      return [...subfolders, ...names.filter((n) => statSync(join(folder.path, n)).isFile()).map((n) => {
         const buf = readFileSync(join(folder.path, n));
         return { id: `local:${folder.name}/${n}`, name: n, mimeType: IMAGE_EXT[extname(n).toLowerCase()] ?? null, md5Checksum: createHash('md5').update(buf).digest('hex'), path: join(folder.path, n) };
-      });
+      })];
     },
     async download(file) { return readFileSync(file.path); },
   };
@@ -510,7 +531,12 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
   if (stoppedAt >= 0) console.log(`sync-drive: спрях на лимита; ${folders.length - stoppedAt} папки остават за следващия пуск`);
 
   async function syncFolder(folder) {
-    const files = (await src.files(folder)).filter((f) => !f.name.startsWith('.')).sort(byName);
+    const entries = (await src.files(folder)).filter((f) => !f.name.startsWith('.')).sort(byName);
+    // Photos in a subfolder are not brought in (one folder = one project, flat).
+    for (const f of entries) {
+      if (f.mimeType === FOLDER_MIME) warn(`„${folder.name}/${f.name}“ е подпапка; снимките в нея не се вземат (сложете ги направо в „${folder.name}“)`);
+    }
+    const files = entries.filter((f) => f.mimeType !== FOLDER_MIME);
     let rec = records.find((r) => r.drive_folder_id === folder.id);
     const photos = files.filter(imageMime);
     const descFiles = files.filter(descriptionKind);
@@ -606,8 +632,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
       if (f.category && !category) warn(`„${folder.name}“: категория „${f.category}“ не е от ${CATEGORIES.join(' / ')}`);
       if (!category && rec.category) ({ category, category_source: categorySource } = rec); // keep the one given before
       if (!category) {
-        const c = rec.drive_files.find((x) => isCover(x.name)) ?? rec.drive_files[0];
-        category = await jevCategory(folder.name, join(publicDir, c.image));
+        category = await jevCategory(folder.name, join(publicDir, coverOf(rec).image));
         categorySource = 'jev';
         if (!category) {
           category = DEFAULT_CATEGORY;
@@ -630,13 +655,14 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
         description: f.description || null,
         map_embed_url: map,
         partner_url: /^https?:\/\//.test(f.partner ?? '') ? f.partner : null,
-        featured: /^да\b/i.test(f.featured ?? ''),
+        // Not \b: in JS it only knows Latin letters, so „да“ never matched.
+        featured: /^да(?!\p{L})/iu.test(f.featured ?? ''),
         protocol: protocolFrom(f),
       });
     }
     rec.drive_folder_name = folder.name;
     rec.drive_description = descVersion;
-    const cover = rec.drive_files.find((x) => isCover(x.name)) ?? rec.drive_files[0];
+    const cover = coverOf(rec);
     rec.cover_image_url = cover.image;
     rec.gallery_image_urls = rec.drive_files.filter((x) => x !== cover).map((x) => x.image);
     if (isNew) {

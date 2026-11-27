@@ -17,6 +17,7 @@ concurrency:
 permissions:
   contents: write
   actions: write # keepalive: enable the workflow again on every run
+  issues: write # a red run opens an issue, so the owner gets an email
 
 jobs:
   sync:
@@ -74,16 +75,41 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Drive: нови проекти или снимки (автоматично)"
           # Someone else may have pushed to main meanwhile: rebase, one retry.
+          # New commits from main make a tree no build has seen: build it again.
           for i in 1 2; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            before=$(git rev-parse HEAD)
+            if ! git pull --rebase origin main; then git rebase --abort || true; sleep 10; continue; fi
+            if [ "$(git rev-parse HEAD)" != "$before" ]; then npm run build || exit 1; fi
+            git push origin HEAD:main && exit 0
             sleep 10
           done
           exit 1
 
       - name: Качване във Vercel
-        if: steps.diff.outputs.changed == 'true'
+        # A manual run deploys even with nothing new: that is how a failed
+        # deploy is retried once the data is already in main.
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: npx --yes vercel@65.14.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+
+      # GitHub mails a failed scheduled run only to whoever last changed the
+      # cron line; an issue reaches everyone who watches the repo (the owner
+      # by default). One open issue, a comment for every further red run.
+      - name: Известие при червен пуск
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Синхронизацията с Google Drive спря"
+          n=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" -R "$REPO" --body "Пак червен пуск: $RUN_URL"
+          else
+            gh issue create -R "$REPO" --title "$title" --body "Пускът е червен и нищо от него не е на сайта: $RUN_URL
+          Какво се прави: docs/drive-sync.md, раздел „Червен пуск: какво се прави“. Затворете този issue, когато пускът е зелен."
+          fi

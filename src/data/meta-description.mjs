@@ -183,18 +183,53 @@ export function numberedFallback(p, title) {
  */
 
 /**
+ * The check-seo rules for one description (scripts/check-seo.mjs has its own
+ * copy on purpose): fits `max`, no 4-word run from the title, a cut („…“) not
+ * right after an abbreviation or a preposition.
+ * @param {string} text
+ * @param {string} title
+ * @param {number} max
+ */
+export function descriptionOk(text, title, max) {
+  if (text.length > max || repeatsTitle(text, title)) return false;
+  for (const m of text.match(/(\S+)…/g) ?? []) {
+    const tok = m.slice(0, -1);
+    if (/^[\p{Ll}.-]{1,4}\.?$/u.test(tok) && (tok.endsWith('.') || DANGLING.has(tok))) return false;
+  }
+  return true;
+}
+
+/**
+ * number: adds „Проект № NNN.“ at the end, for a page whose plain
+ * description an earlier page already has (project-seo.mjs).
+ * A description that would still break a check-seo rule (a client name too
+ * long to fit, a cut after „гр.“) falls back to the number and the company,
+ * so text from Drive can never stop the build.
  * @param {MetaProject} p
  * @param {string} title the page <title>
- * @param {{ company: string; max?: number }} opts
+ * @param {{ company: string; max?: number; number?: boolean }} opts
  */
-export function projectMetaDescription(p, title, { company, max = META_MAX }) {
+export function projectMetaDescription(p, title, { company, max = META_MAX, number = false }) {
+  const no = `Проект № ${String(p.id).padStart(3, '0')}.`;
+  const text = describe(p, title, company, max, number ? ` ${no}` : '');
+  return descriptionOk(text, title, max) ? text : `${no} Изпълнител: ${company}.`;
+}
+
+/**
+ * @param {MetaProject} p
+ * @param {string} title
+ * @param {string} company
+ * @param {number} max
+ * @param {string} suffix goes after the company
+ */
+function describe(p, title, company, max, suffix) {
   /** @type {string[]} */
   const tail = [];
   const client = p.client?.trim();
   // The client is left out when the title already names it („Рентгенов кабинет МБАЛ …“).
   if (client && !/^частно лице$/i.test(client) && !repeatsTitle(client, title, 3))
     tail.push(`Възложител: ${client}.`);
-  tail.push(`Изпълнител: ${company}.`);
+  tail.push(`Изпълнител: ${company}.${suffix}`);
   let tailText = tail.join(' ');
 
   /** @type {string[]} */

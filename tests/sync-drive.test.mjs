@@ -12,7 +12,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { sync, slugify, folderTitle, matchCategory, localSource, toWebp, heicIsP3 } from '../scripts/sync-drive.mjs';
+import { sync, slugify, folderTitle, matchCategory, localSource, toWebp, heicIsP3, docxItems, parseDescription } from '../scripts/sync-drive.mjs';
 
 const FIXTURE = new URL('./fixtures/drive', import.meta.url).pathname;
 const A = 'Смолян, Тестов обект';
@@ -252,6 +252,84 @@ test('helpers: folder title, slug, category', () => {
   assert.equal(matchCategory('Паркове и детски площадки'), 'Паркове и детски площадки');
   assert.equal(matchCategory('изберете една: Жилищни сгради / Инфраструктура'), null);
   assert.equal(matchCategory('Складове'), null);
+  // Short forms the office writes.
+  for (const [v, c] of [
+    ['Хотели', 'Хотели и туризъм'], ['хотел', 'Хотели и туризъм'], ['Туризъм', 'Хотели и туризъм'],
+    ['Жилищни', 'Жилищни сгради'], ['Жилищна сграда', 'Жилищни сгради'],
+    ['Обществени', 'Обществени сгради'], ['обществена сграда', 'Обществени сгради'],
+    ['Инфраструктура', 'Инфраструктура'], ['инфраструктурен обект', 'Инфраструктура'],
+    ['Паркове', 'Паркове и детски площадки'], ['Детска площадка', 'Паркове и детски площадки'], ['парк', 'Паркове и детски площадки'],
+  ]) assert.equal(matchCategory(v), c, v);
+  assert.equal(matchCategory('Хотел и жилищна сграда'), null, 'two categories: none');
+});
+
+// The template the office fills in (docs/drive-shablon-proekt.docx) and the
+// same template filled with sample values, both made by
+// scripts/make-project-template-docx.py.
+const TEMPLATE = new URL('../docs/drive-shablon-proekt.docx', import.meta.url).pathname;
+const FILLED = new URL('./fixtures/shablon-popalnen.docx', import.meta.url).pathname;
+
+test('the empty template gives no values: all its gray sample text is skipped', () => {
+  const f = parseDescription(docxItems(readFileSync(TEMPLATE)));
+  assert.deepEqual(f, { other: [] });
+});
+
+test('the filled-in template: every field comes back, „Категория: Хотели“ is Хотели и туризъм', () => {
+  const f = parseDescription(docxItems(readFileSync(FILLED)));
+  assert.deepEqual(f, {
+    other: ['паркоместа: 14'],
+    title: 'Жилищна сграда с подземен паркинг',
+    location: 'гр. Смолян, кв. Устово',
+    client: 'Примерна фирма ЕООД',
+    scope: 'Груб строеж, фасада, покрив',
+    category: 'Хотели',
+    year: '2025',
+    status: 'завършен',
+    rzp: '2 400',
+    term: '16',
+    act16: 'декември 2025',
+    warranty: 'до 2035',
+    permit: '№ 45/2023 г.',
+    partner: 'https://example.com',
+    featured: 'да',
+    description: 'Четириетажна сграда с 12 апартамента, изпълнена от груб строеж до Акт 16.',
+  });
+  assert.equal(matchCategory(f.category), 'Хотели и туризъм');
+});
+
+test('the template says what the code does: five categories, no AI, no Maps link, „корица“, 2 photos, HEIC', () => {
+  const text = docxItems(readFileSync(TEMPLATE)).map((it) => (it.row ? it.row.join(' ') : it.text)).join('\n');
+  for (const c of ['Жилищни сгради', 'Хотели и туризъм', 'Обществени сгради', 'Инфраструктура', 'Паркове и детски площадки'])
+    assert.ok(text.includes(c), c);
+  assert.doesNotMatch(text, /\bAI\b|изкуствен|Google Maps|cover\.jpg|Минимум 4|JPG или PNG/);
+  assert.match(text, /корица/);
+  assert.match(text, /Поне 2 снимки/);
+  assert.match(text, /HEIC/);
+  assert.match(text, /дословно|точно както е написан/);
+});
+
+test('photos in a subfolder are not brought in, only a warning names the subfolder', async () => {
+  const { src, out } = setup();
+  const { mkdirSync } = await import('node:fs');
+  mkdirSync(join(src, B, 'снимки'));
+  copyFileSync(join(src, B, 'IMG_1001.jpg'), join(src, B, 'снимки', 'IMG_2001.jpg'));
+  const res = await run(src, out);
+  const b = data(out)[1];
+  assert.equal(b.drive_files.length, 2, 'only the two photos at the top');
+  assert.deepEqual(res.warnings.filter((w) => w.includes('подпапка')), [`„${B}/снимки“ е подпапка; снимките в нея не се вземат (сложете ги направо в „${B}“)`]);
+});
+
+test('a folder with the filled-in template is published with its fields', async () => {
+  const { src, out } = setup();
+  copyFileSync(FILLED, join(src, B, 'opisanie.docx'));
+  const res = await run(src, out);
+  const b = data(out)[1];
+  assert.equal(b.title, 'Жилищна сграда с подземен паркинг');
+  assert.equal(b.category, 'Хотели и туризъм');
+  assert.equal(b.category_source, 'описание');
+  assert.equal(b.featured, true);
+  assert.equal(b.description, 'Четириетажна сграда с 12 апартамента, изпълнена от груб строеж до Акт 16.');
+  assert.deepEqual(res.warnings, []);
 });
 
 test('a new project never takes an id or slug that is already used', async () => {
@@ -275,6 +353,28 @@ test('the cover is the file called cover*/корица*, not the first by name',
   const cover = b.drive_files.find((f) => f.name === 'Cover.jpg').image;
   assert.equal(b.cover_image_url, cover);
   assert.deepEqual(b.gallery_image_urls, [b.drive_files.find((f) => f.name === 'a.jpg').image]);
+});
+
+test('a published cover stays when a new photo sorts before it; a new „корица“ file takes over', async () => {
+  const { src, out } = setup();
+  await run(src, out);
+  const first = data(out)[1];
+  assert.equal(first.cover_image_url, '/projects/drive/test-samo-snimki/01.webp'); // IMG_1001, first by name
+  // Another phone: DSC_ sorts before IMG_.
+  copyFileSync(join(src, B, 'IMG_1002.jpg'), join(src, B, 'DSC_0001.jpg'));
+  await run(src, out);
+  const second = data(out)[1];
+  assert.equal(second.cover_image_url, first.cover_image_url, 'the cover did not change');
+  // The gallery stays in name order: the new DSC_ photo (03) comes first.
+  assert.deepEqual(second.gallery_image_urls, ['/projects/drive/test-samo-snimki/03.webp', '/projects/drive/test-samo-snimki/02.webp']);
+  // The office names a photo „корица“: it becomes the cover, the old one goes to the gallery.
+  copyFileSync(join(src, B, 'IMG_1002.jpg'), join(src, B, 'корица.jpg'));
+  await run(src, out);
+  const third = data(out)[1];
+  const named = third.drive_files.find((f) => f.name === 'корица.jpg').image;
+  assert.equal(third.cover_image_url, named);
+  assert.ok(third.gallery_image_urls.includes(first.cover_image_url));
+  assert.ok(!third.gallery_image_urls.includes(named));
 });
 
 /**
@@ -391,4 +491,12 @@ test('the workflow keeps its daily schedule alive and retries the push', () => {
   assert.match(yml, /- name: Графикът остава включен\n\s+continue-on-error: true/);
   assert.match(yml, /git pull --rebase/);
   assert.match(yml, /sync-drive\.mjs --max-minutes \d+/);
+  // New commits from main after the rebase: built again before the push.
+  assert.match(yml, /git pull --rebase[^\n]*\n[^\n]*rev-parse HEAD\)" != "\$before" \]; then npm run build \|\| exit 1/);
+  // A red run opens (or comments on) one issue, so the owner gets an email.
+  assert.match(yml, /issues: write/);
+  assert.match(yml, /- name: Известие при червен пуск\n\s+if: failure\(\)/);
+  assert.match(yml, /gh issue create/);
+  // A manual run deploys even when the data is already in main (failed deploy retried).
+  assert.match(yml, /- name: Качване във Vercel\n(\s+#[^\n]*\n)*\s+if: steps\.diff\.outputs\.changed == 'true' \|\| github\.event_name == 'workflow_dispatch'/);
 });
