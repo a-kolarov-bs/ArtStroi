@@ -17,12 +17,15 @@ pattern by hand went wrong twice, so it is measured from the file itself.
 
   check <video.mp4>
       Fails (exit 1) unless, on a 390x844 phone screen, the content moves
-      at mean <= 80 px/s, peak (0.5 s average) <= 150 px/s, and no phase of
+      at mean 75..100 px/s, peak (0.5 s average) <= 220 px/s, and no phase of
       the 1 s (24 frames) or 2.5 s (60 frames) cycle is faster than PHASE_MAX
       times the average phase (speed of each frame relative to its local 1 s
       median), over the whole clip. That is the check for the "jolt every N
       seconds" class of fault. PHASE_MAX is 1.5: the owner accepted the 1.44x
       left on the 2.5 s cycle by the interpolation (26.11.2026); 807bc6d was 1.95x.
+      Speed (round 3, owner: "half as slow as now", SLOW 0.4 -> 0.7): content
+      speed scales with 1/SLOW; 0.4 gave mean 51 / peak 119 px/s, 0.7 gives
+      mean 90 / peak 201. The lower bound fails the old, slower file.
 
 FFMPEG=/path/to/ffmpeg (default: ffmpeg). Standard library only.
 """
@@ -140,8 +143,8 @@ def check(video):
     mean = st.mean(v)
     n = fps // 2
     peak = max(sum(v[i:i + n]) / n for i in range(len(v) - n))
-    ok = mean <= 80 and peak <= 150
-    print(f"frames {len(v) + 1}  mean {mean:.1f} px/s (<=80)  peak(0.5 s) {peak:.1f} px/s (<=150)")
+    ok = 75 <= mean <= 100 and peak <= 220
+    print(f"frames {len(v) + 1}  mean {mean:.1f} px/s (75..100)  peak(0.5 s) {peak:.1f} px/s (<=220)")
     # speed relative to the local 1 s median, so the slow trend does not count
     rel = {}
     for i, x in enumerate(v):
