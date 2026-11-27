@@ -12,7 +12,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { sync, slugify, folderTitle, matchCategory } from '../scripts/sync-drive.mjs';
+import { sync, slugify, folderTitle, matchCategory, localSource, toWebp, heicIsP3 } from '../scripts/sync-drive.mjs';
 
 const FIXTURE = new URL('./fixtures/drive', import.meta.url).pathname;
 const A = 'Смолян, Тестов обект';
@@ -275,4 +275,118 @@ test('the cover is the file called cover*/корица*, not the first by name',
   const cover = b.drive_files.find((f) => f.name === 'Cover.jpg').image;
   assert.equal(b.cover_image_url, cover);
   assert.deepEqual(b.gallery_image_urls, [b.drive_files.find((f) => f.name === 'a.jpg').image]);
+});
+
+/**
+ * Like Drive: the folder keeps its id when it is renamed. ids: folder name →
+ * Drive id; file ids are "<folder id>/<file name>".
+ */
+function driveLike(dir, ids) {
+  const local = localSource(dir);
+  return {
+    folders: async () => (await local.folders()).map((f) => ({ ...f, id: ids[f.name] })),
+    files: async (f) => (await local.files(f)).map((x) => ({ ...x, id: `${f.id}/${x.name}` })),
+    download: local.download,
+  };
+}
+const runWith = (source, out, opts = {}) => quiet(() => sync({ source, out, ...opts }));
+
+test('a renamed folder keeps its id and address; the title follows the new name', async () => {
+  const { src, out } = setup();
+  const { renameSync } = await import('node:fs');
+  await runWith(driveLike(src, { [A]: 'idA', [B]: 'idB' }), out);
+  const first = data(out)[1];
+  renameSync(join(src, B), join(src, 'Тест, Ново име'));
+  const res = await runWith(driveLike(src, { [A]: 'idA', 'Тест, Ново име': 'idB' }), out);
+  const b = data(out)[1];
+  assert.equal(b.id, first.id);
+  assert.equal(b.slug, first.slug, 'the page address does not change');
+  assert.equal(b.title, 'Тест, Ново име');
+  assert.equal(res.imagesWritten, 0, 'no photo is downloaded again');
+  assert.equal(data(out).length, 2);
+});
+
+test('a description with a title added later keeps id and address', async () => {
+  const { src, out } = setup();
+  const ids = { [A]: 'idA', [B]: 'idB' };
+  await runWith(driveLike(src, ids), out);
+  const first = data(out)[1];
+  writeFileSync(join(src, B, 'opisanie.txt'), 'Заглавие: Съвсем друго заглавие\nКатегория: Инфраструктура\n');
+  const res = await runWith(driveLike(src, ids), out);
+  const b = data(out)[1];
+  assert.equal(b.title, 'Съвсем друго заглавие');
+  assert.equal(b.category, 'Инфраструктура');
+  assert.equal(b.id, first.id);
+  assert.equal(b.slug, first.slug);
+  assert.equal(res.imagesWritten, 0);
+});
+
+test('a photo replaced in Drive (same file id, new md5) is converted again at the same address', async () => {
+  const { src, out } = setup();
+  await run(src, out);
+  const before = snapshot(out);
+  await sharp({ create: { width: 1800, height: 1200, channels: 3, background: '#335577' } }).jpeg().toFile(join(src, B, 'IMG_1002.jpg'));
+  const res = await run(src, out);
+  assert.equal(res.imagesWritten, 1);
+  const b = data(out)[1];
+  assert.deepEqual(b.gallery_image_urls, ['/projects/drive/test-samo-snimki/02.webp']);
+  const now = snapshot(out);
+  const f = '/public/projects/drive/test-samo-snimki/02.webp';
+  assert.notEqual(now[f], before[f], 'the new photo replaced the old one');
+  assert.notEqual(now[f.replace('.webp', '-640w.webp')], before[f.replace('.webp', '-640w.webp')], 'and its smaller copy');
+  assert.equal(now['/public/projects/drive/test-samo-snimki/01.webp'], before['/public/projects/drive/test-samo-snimki/01.webp']);
+});
+
+test('a new folder with fewer than 2 readable photos leaves nothing behind', async () => {
+  const { src, out } = setup();
+  writeFileSync(join(src, B, 'IMG_1002.jpg'), 'not a photo');
+  const res = await run(src, out);
+  assert.deepEqual(data(out).map((r) => r.id), [56]);
+  assert.ok(!existsSync(join(out, 'public/projects/drive/test-samo-snimki')), 'no orphan photos');
+  assert.ok(res.warnings.some((w) => w.includes('IMG_1002.jpg')));
+});
+
+test('a limit stops cleanly after whole projects; the next run goes on', async () => {
+  const { src, out } = setup();
+  const r1 = await quiet(() => sync({ source: src, out, maxProjects: 1 }));
+  assert.equal(r1.done, false);
+  assert.deepEqual(data(out).map((r) => r.id), [56]);
+  assert.ok(!existsSync(join(out, 'public/projects/drive/test-samo-snimki')), 'the second project is not started');
+  const r2 = await quiet(() => sync({ source: src, out, maxProjects: 1 }));
+  assert.equal(r2.done, true);
+  assert.deepEqual(data(out).map((r) => r.id), [56, 57]);
+  const r3 = await quiet(() => sync({ source: src, out, maxProjects: 1 }));
+  assert.equal(r3.changed, false);
+  // A time limit already passed: nothing is started.
+  const { out: out2 } = setup();
+  const r4 = await quiet(() => sync({ source: src, out: out2, maxMinutes: 0 }));
+  assert.equal(r4.done, false);
+  assert.equal(r4.changed, false);
+});
+
+test('a Display P3 HEIC (iPhone) keeps its colour: converted to sRGB', async () => {
+  const { d } = setup();
+  const color = new URL('./fixtures/color/', import.meta.url).pathname;
+  const px = async (name) => {
+    const buf = readFileSync(join(color, name));
+    await toWebp(buf, 'image/heic', join(d, `${name}.webp`));
+    return [...(await sharp(join(d, `${name}.webp`)).raw().toBuffer()).subarray(0, 3)];
+  };
+  // Both files hold the pixel (40, 200, 60); p3.heic carries a Display P3
+  // profile. Reference sRGB value from LittleCMS (PIL ImageCms): (0, 204, 12).
+  assert.equal(heicIsP3(readFileSync(join(color, 'p3.heic'))), true);
+  assert.equal(heicIsP3(readFileSync(join(color, 'srgb.heic'))), false);
+  const p3 = await px('p3.heic');
+  const srgb = await px('srgb.heic');
+  for (const [got, want] of [[p3, [0, 204, 12]], [srgb, [40, 200, 60]]]) {
+    got.forEach((v, i) => assert.ok(Math.abs(v - want[i]) <= 4, `got ${got}, want ${want}`));
+  }
+});
+
+test('the workflow keeps its daily schedule alive and retries the push', () => {
+  const yml = readFileSync(new URL('../.github/workflows/sync-drive.yml', import.meta.url), 'utf8');
+  assert.match(yml, /actions: write/);
+  assert.match(yml, /gh api -X PUT "?repos\/\$\{\{ github\.repository \}\}\/actions\/workflows\/sync-drive\.yml\/enable"?/);
+  assert.match(yml, /git pull --rebase/);
+  assert.match(yml, /sync-drive\.mjs --max-minutes \d+/);
 });

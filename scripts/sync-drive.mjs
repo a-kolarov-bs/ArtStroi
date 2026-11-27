@@ -323,7 +323,7 @@ async function driveSource(rootId) {
   };
 }
 
-function localSource(dir) {
+export function localSource(dir) {
   if (!existsSync(dir)) throw new Error(`--source ${dir} does not exist`);
   return {
     async folders() {
@@ -341,14 +341,57 @@ function localSource(dir) {
 
 // ─── photos ──────────────────────────────────────────────────────
 
-/** Any photo → WebP, upright, long side ≤ 2400 px, no metadata. */
+/**
+ * True when a HEIC file says its colours are Display P3 (iPhone photos):
+ * an nclx colour box with primaries 11/12, or an ICC profile named P3.
+ */
+export function heicIsP3(buf) {
+  const head = buf.subarray(0, Math.min(buf.length, 1 << 20));
+  for (let i = head.indexOf('colr'); i >= 0; i = head.indexOf('colr', i + 4)) {
+    const type = head.toString('latin1', i + 4, i + 8);
+    if (type === 'nclx') return [11, 12].includes(head.readUInt16BE(i + 8));
+    if (type === 'prof' || type === 'rICC') {
+      const icc = head.subarray(i + 8, i + 8 + Math.max(0, head.readUInt32BE(i - 4) - 16));
+      return icc.includes('P3', 0, 'latin1') || icc.includes(Buffer.from('\0P\x003', 'latin1'));
+    }
+  }
+  return false;
+}
+
+// Display P3 → sRGB: both use the sRGB curve; the primaries differ (linear
+// 3×3 matrix). Out-of-gamut values are clipped. libheif gives raw pixels
+// without the profile, so the conversion is done here.
+const toLinear = Float32Array.from({ length: 256 }, (_, v) => {
+  const c = v / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+});
+const ENC_STEPS = 4096;
+const fromLinear = Uint8Array.from({ length: ENC_STEPS + 1 }, (_, i) => {
+  const c = i / ENC_STEPS;
+  return Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055));
+});
+const enc = (x) => fromLinear[Math.round(Math.min(1, Math.max(0, x)) * ENC_STEPS)];
+/** In place, on RGBA bytes. */
+export function p3ToSrgb(px) {
+  for (let i = 0; i < px.length; i += 4) {
+    const r = toLinear[px[i]], g = toLinear[px[i + 1]], b = toLinear[px[i + 2]];
+    px[i] = enc(1.2249401 * r - 0.2249404 * g);
+    px[i + 1] = enc(-0.0420569 * r + 1.0420571 * g);
+    px[i + 2] = enc(-0.0196376 * r - 0.0786361 * g + 1.0982735 * b);
+  }
+  return px;
+}
+
+/** Any photo → WebP, upright, sRGB, long side ≤ 2400 px, no metadata. */
 export async function toWebp(buf, mime, outFile) {
   let img;
   if (mime === 'image/heic' || mime === 'image/heif') {
     // libheif applies the HEIC rotation (irot/imir) while decoding; the
     // pixels come out upright and carry no EXIF, so nothing turns them twice.
     const { width, height, data } = await heicDecode({ buffer: buf });
-    img = sharp(Buffer.from(data.buffer, data.byteOffset, data.byteLength), { raw: { width, height, channels: 4 } }).removeAlpha();
+    const px = Buffer.from(data.buffer, data.byteOffset, data.byteLength);
+    if (heicIsP3(buf)) p3ToSrgb(px);
+    img = sharp(px, { raw: { width, height, channels: 4 } }).removeAlpha();
   } else {
     img = sharp(buf).rotate(); // EXIF orientation
   }
@@ -376,7 +419,7 @@ export async function jevCategory(name, coverFile) {
   }
   const state = [`Строителен обект на фирма АРТСТРОЙ (Смолян). Име на папката със снимки: „${name}“.`];
   if (coverFile) {
-    const jpeg = await sharp(coverFile).resize({ width: 512, height: 512, fit: 'inside' }).jpeg({ quality: 70 }).toBuffer();
+    const jpeg = await sharp(readFileSync(coverFile)).resize({ width: 512, height: 512, fit: 'inside' }).jpeg({ quality: 70 }).toBuffer();
     state.push({ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${jpeg.toString('base64')}` } });
   }
   const body = {
@@ -414,9 +457,16 @@ export async function jevCategory(name, coverFile) {
 
 // ─── sync ────────────────────────────────────────────────────────
 
-export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID } = {}) {
+/**
+ * source: a local folder (string), an object like localSource(), or none
+ * for Drive. maxProjects / maxMinutes: stop cleanly after that many changed
+ * projects or before starting a folder after that time; every finished
+ * project is already written, the next run goes on with the rest.
+ */
+export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, maxProjects = Infinity, maxMinutes = Infinity } = {}) {
   warnings.length = 0;
-  const src = source ? localSource(source) : await driveSource(folderId);
+  const started = Date.now();
+  const src = typeof source === 'string' ? localSource(source) : source ?? await driveSource(folderId);
   const dataFile = join(out, 'src/data/drive-projects.json');
   const publicDir = join(out, 'public');
   const before = existsSync(dataFile) ? readFileSync(dataFile, 'utf8') : null;
@@ -432,13 +482,32 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID } = 
     if (!seen.has(r.drive_folder_id)) warn(`папката „${r.drive_folder_name}“ (проект ${r.id}) я няма в Drive; проектът остава на сайта`);
   }
 
-  for (const folder of folders) {
+  // Written after every project, so a run that stops keeps what is done.
+  let lastText = before;
+  const save = () => {
+    const text = dataText();
+    if (text === lastText) return;
+    mkdirSync(dirname(dataFile), { recursive: true });
+    writeFileSync(dataFile, text);
+    lastText = text;
+  };
+  let projectsChanged = 0;
+  let stoppedAt = -1;
+  for (const [i, folder] of folders.entries()) {
+    if (projectsChanged >= maxProjects || Date.now() - started >= maxMinutes * 60_000) {
+      stoppedAt = i;
+      break;
+    }
+    const was = JSON.stringify(records.find((r) => r.drive_folder_id === folder.id) ?? null);
     try {
       imagesWritten += await syncFolder(folder);
     } catch (e) {
       warn(`папка „${folder.name}“: ${e.message}; пропусната, ще се опита пак`);
     }
+    if (JSON.stringify(records.find((r) => r.drive_folder_id === folder.id) ?? null) !== was) projectsChanged++;
+    save();
   }
+  if (stoppedAt >= 0) console.log(`sync-drive: спрях на лимита; ${folders.length - stoppedAt} папки остават за следващия пуск`);
 
   async function syncFolder(folder) {
     const files = (await src.files(folder)).filter((f) => !f.name.startsWith('.')).sort(byName);
@@ -455,7 +524,21 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID } = 
     if (isNew) {
       const ids = [...legacy, ...records].map((r) => r.id);
       rec = { id: Math.max(0, ...ids) + 1, drive_folder_id: folder.id, drive_files: [] };
+      // A new project is all or nothing: if it is not recorded, the photos
+      // made for it go too (only this run's own files, the slug is unused).
+      try {
+        const written = await fillFolder(folder, rec, true, photos, descFiles);
+        if (rec.slug && !records.includes(rec)) rmSync(join(publicDir, 'projects/drive', rec.slug), { recursive: true, force: true });
+        return written;
+      } catch (e) {
+        if (rec.slug) rmSync(join(publicDir, 'projects/drive', rec.slug), { recursive: true, force: true });
+        throw e;
+      }
     }
+    return fillFolder(folder, rec, false, photos, descFiles);
+  }
+
+  async function fillFolder(folder, rec, isNew, photos, descFiles) {
 
     // Fields come from the folder name and the description; they are read
     // again only when one of the two changed.
@@ -513,7 +596,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID } = 
     rec.drive_files.sort(byName);
     if (isNew && rec.drive_files.length < MIN_PHOTOS) {
       warn(`„${folder.name}“: под ${MIN_PHOTOS} четими снимки; проектът чака`);
-      return written;
+      return 0;
     }
 
     if (fields) {
@@ -564,31 +647,35 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID } = 
   }
 
   // Stable key order, so the same data always gives the same text.
-  const ORDER = ['id', 'slug', 'title', 'category', 'category_source', 'location', 'client', 'scope', 'description',
-    'cover_image_url', 'gallery_image_urls', 'map_embed_url', 'partner_url', 'featured', 'protocol',
-    'drive_folder_id', 'drive_folder_name', 'drive_description', 'drive_files'];
-  const text = `${JSON.stringify(
-    records.sort((a, b) => a.id - b.id).map((r) => Object.fromEntries(ORDER.filter((k) => k in r).map((k) => [k, r[k]]))),
-    null, 2,
-  )}\n`;
-  const dataChanged = text !== before;
-  if (dataChanged) {
-    mkdirSync(dirname(dataFile), { recursive: true });
-    writeFileSync(dataFile, text);
+  function dataText() {
+    const ORDER = ['id', 'slug', 'title', 'category', 'category_source', 'location', 'client', 'scope', 'description',
+      'cover_image_url', 'gallery_image_urls', 'map_embed_url', 'partner_url', 'featured', 'protocol',
+      'drive_folder_id', 'drive_folder_name', 'drive_description', 'drive_files'];
+    return `${JSON.stringify(
+      [...records].sort((a, b) => a.id - b.id).map((r) => Object.fromEntries(ORDER.filter((k) => k in r).map((k) => [k, r[k]]))),
+      null, 2,
+    )}\n`;
   }
+  const dataChanged = lastText !== before;
   const changed = dataChanged || imagesWritten > 0;
   console.log(changed
     ? `sync-drive: ${records.length} проекта от Drive, ${imagesWritten} нови снимки${dataChanged ? ', данните са обновени' : ''}`
     : 'sync-drive: нищо ново');
   if (warnings.length) console.log(`sync-drive: ${warnings.length} предупреждения`);
-  return { changed, records, warnings: [...warnings], imagesWritten };
+  return { changed, records, warnings: [...warnings], imagesWritten, done: stoppedAt < 0 };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   try {
-    await sync({ source: opt('--source'), out: opt('--out') ?? REPO, folderId: opt('--folder') ?? DRIVE_FOLDER_ID });
+    await sync({
+      source: opt('--source'),
+      out: opt('--out') ?? REPO,
+      folderId: opt('--folder') ?? DRIVE_FOLDER_ID,
+      maxProjects: Number(opt('--max-projects') ?? Infinity),
+      maxMinutes: Number(opt('--max-minutes') ?? Infinity),
+    });
   } catch (e) {
     console.error(`sync-drive: ${e.message}`);
     process.exit(1);

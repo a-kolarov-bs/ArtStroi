@@ -9,7 +9,7 @@
 //
 // Usage: node scripts/make-image-variants.mjs [--check]
 //   --check  only list missing copies; exit 1 when any are missing.
-import { readdirSync, existsSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -38,7 +38,9 @@ export async function makeVariants(file) {
   const written = [];
   for (const out of missingVariants(file)) {
     const w = Number(out.match(/-(\d+)w\.webp$/)[1]);
-    await sharp(file).resize({ width: w }).webp({ quality: 78, effort: 6 }).toFile(out);
+    // From a buffer: sharp caches files by name, and a photo replaced at the
+    // same path would otherwise give copies of the old one.
+    await sharp(readFileSync(file)).resize({ width: w }).webp({ quality: 78, effort: 6 }).toFile(out);
     written.push(out);
   }
   return written;
