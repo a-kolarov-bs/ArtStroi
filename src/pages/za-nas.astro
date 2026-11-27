@@ -93,9 +93,9 @@ const pageDescription = `${
 <BaseLayout title={pageTitle} description={pageDescription}>
   <!-- ════════════════════════════════════════════════════════════
        1 · HERO — photo of the awarded Chukara hotel behind the whole
-       hero (desktop) or behind the title band (phone). Title and
-       numbers on the left, the firm's profile on the right over the
-       photo. Phone order: photo + title → profile → numbers.
+       hero (desktop) or behind the intro band (phone). Intro and
+       numbers on the left, the firm's profile (text only) on the right
+       over the photo. Phone order: photo + intro → profile → numbers.
        ════════════════════════════════════════════════════════════ -->
   <section class="zn-hero relative isolate overflow-hidden bg-ink-950 text-white">
     <span aria-hidden="true" class="absolute inset-x-0 top-0 z-[1] h-[3px] bg-brand"></span>
@@ -440,9 +440,13 @@ const pageDescription = `${
     .zn-hero__stats { margin-top: 2.75rem; }
     .zn-hero__media { inset: 0; }
     .zn-hero__photo { object-position: 50% 55%; }
-    /* Heavier on the left (title) and at the bottom (numbers). */
+    /* Heavier on the left (intro) and at the bottom (numbers); a soft
+       vignette under the profile, which sits on the photo without a
+       panel (owner, round 3): its lightest spot stays dark enough for
+       4.5:1 on every label. */
     .zn-hero__shade {
       background:
+        radial-gradient(ellipse 55% 70% at 82% 74%, rgba(10, 12, 16, 0.86) 0%, rgba(10, 12, 16, 0.72) 45%, rgba(10, 12, 16, 0.35) 75%, rgba(10, 12, 16, 0) 100%),
         linear-gradient(90deg, rgba(18, 22, 28, 0.94) 0%, rgba(18, 22, 28, 0.8) 40%, rgba(18, 22, 28, 0.42) 70%, rgba(18, 22, 28, 0.3) 100%),
         linear-gradient(180deg, rgba(18, 22, 28, 0.6) 0%, rgba(18, 22, 28, 0) 26%, rgba(18, 22, 28, 0) 50%, rgba(18, 22, 28, 0.85) 100%);
     }
@@ -460,19 +464,12 @@ const pageDescription = `${
     display: inline-block;
   }
 
-  /* Hero dossier card. Over the photo (lg+) it is a dark glass panel. */
+  /* Hero profile: text only, no panel behind it (owner, round 3). Over
+     the photo (lg+) the shade's vignette carries the contrast; the
+     shadow only softens the glyph edges. */
   .zn-dossier {
     position: relative;
-  }
-  @media (min-width: 1024px) {
-    .zn-dossier {
-      padding: 1.75rem 1.75rem 1.6rem;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(18, 22, 28, 0.7);
-      -webkit-backdrop-filter: blur(14px) saturate(1.1);
-      backdrop-filter: blur(14px) saturate(1.1);
-    }
+    text-shadow: 0 1px 10px rgba(5, 6, 8, 0.6);
   }
   .zn-dossier__list {
     margin-top: 0.5rem;
@@ -494,7 +491,7 @@ const pageDescription = `${
     font-size: 0.75rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(255, 255, 255, 0.72);
     font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", monospace;
   }
   .zn-dossier__row dd {
