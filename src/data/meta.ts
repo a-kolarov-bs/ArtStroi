@@ -141,9 +141,11 @@ export function projectMetaDescription(p: MetaProject, title: string, max = META
   // Fallbacks when the project text only repeats the title.
   const scope = p.scope ? `Дейности: ${p.scope.replace(/[\s,]+$/, '')}.` : '';
   // Last resort (Drive projects without a description): category and the
-  // first words of the place, so two such pages never share a description.
+  // whole place (the Drive folder name, unique per folder), so two such pages
+  // never share a description. Real folders share their first words
+  // („София, Овча Купел, Ливада“ / „…, Кукуряк“).
   const place = p.location?.trim();
-  const placeWords = place?.split(/\s+/).slice(0, 3).join(' ').replace(/[\s,;:.]+$/, '');
+  const placeWords = place?.replace(/[\s,;:.]+$/, '');
   const lead = kept.join(' ')
     || (scope && !repeatsTitle(scope, title) ? scope : '')
     || (placeWords ? `${p.category}, ${placeWords}.` : `${p.category}.`);
