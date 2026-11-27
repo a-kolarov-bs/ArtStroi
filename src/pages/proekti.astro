@@ -289,6 +289,10 @@ const pageDescription = `${company.completedProjects}+ реализирани о
     animation: reel-scroll 50s linear infinite;
     will-change: transform;
   }
+  /* Phone: the reel runs 1.5× faster (owner, round 3); desktop unchanged. */
+  @media (max-width: 767px) {
+    .reel { animation-duration: calc(50s / 1.5); }
+  }
   .reel-card {
     height: 100%;
     aspect-ratio: 3 / 4;
