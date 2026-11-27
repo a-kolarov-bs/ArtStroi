@@ -497,4 +497,6 @@ test('the workflow keeps its daily schedule alive and retries the push', () => {
   assert.match(yml, /issues: write/);
   assert.match(yml, /- name: Известие при червен пуск\n\s+if: failure\(\)/);
   assert.match(yml, /gh issue create/);
+  // A manual run deploys even when the data is already in main (failed deploy retried).
+  assert.match(yml, /- name: Качване във Vercel\n(\s+#[^\n]*\n)*\s+if: steps\.diff\.outputs\.changed == 'true' \|\| github\.event_name == 'workflow_dispatch'/);
 });

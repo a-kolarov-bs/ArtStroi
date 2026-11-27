@@ -86,7 +86,9 @@ jobs:
           exit 1
 
       - name: Качване във Vercel
-        if: steps.diff.outputs.changed == 'true'
+        # A manual run deploys even with nothing new: that is how a failed
+        # deploy is retried once the data is already in main.
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
