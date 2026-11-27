@@ -140,12 +140,15 @@ export function projectMetaDescription(p: MetaProject, title: string, max = META
   }
   // Fallbacks when the project text only repeats the title.
   const scope = p.scope ? `Дейности: ${p.scope.replace(/[\s,]+$/, '')}.` : '';
+  // Last resort (Drive projects without a description): category and the
+  // first words of the place, so two such pages never share a description.
+  const place = p.location?.trim();
+  const placeWords = place?.split(/\s+/).slice(0, 3).join(' ').replace(/[\s,;:.]+$/, '');
   const lead = kept.join(' ')
     || (scope && !repeatsTitle(scope, title) ? scope : '')
-    || `${p.category}.`;
+    || (placeWords ? `${p.category}, ${placeWords}.` : `${p.category}.`);
 
   // The place goes in when it says more than the title and still fits whole.
-  const place = p.location?.trim();
   if (place && words(place).some((w) => !words(title).includes(w))) {
     const withPlace = `Място: ${endSentence(place)} ${tailText}`;
     if (lead.length + 1 + withPlace.length <= max && !repeatsTitle(withPlace, title)) tailText = withPlace;
