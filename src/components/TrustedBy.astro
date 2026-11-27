@@ -41,7 +41,7 @@ const tracks = [...clients, ...clients];
       <div class="marquee__track flex items-start animate-marquee">
         {tracks.map((c, i) => (
           <div
-            class="shrink-0 flex flex-col items-center justify-start px-2 mr-1 md:mr-8 w-[116px] md:w-[160px]"
+            class="shrink-0 flex flex-col items-center justify-start px-2 mr-1 md:mr-1.5 w-[116px] md:w-[160px]"
             aria-hidden={i >= clients.length ? 'true' : undefined}
           >
             <div class="h-[4.25rem] md:h-24 grid place-items-center">
@@ -70,9 +70,10 @@ const tracks = [...clients, ...clients];
 
 <style>
   /* Durations keep the round-1 speed (~105 px/s on desktop, ~105 px/s on
-     phones) now that the logos sit closer together (round 2, task 6). */
+     phones) now that the logos sit closer together (round 2, task 6;
+     desktop again in round 3: pitch 192 -> 166 px, so 35 s -> 30 s). */
   .marquee__track {
-    animation-duration: 35s;
+    animation-duration: 30s;
   }
   @media (max-width: 767px) {
     .marquee__track {
