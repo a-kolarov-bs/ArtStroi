@@ -277,6 +277,28 @@ test('the cover is the file called cover*/корица*, not the first by name',
   assert.deepEqual(b.gallery_image_urls, [b.drive_files.find((f) => f.name === 'a.jpg').image]);
 });
 
+test('a published cover stays when a new photo sorts before it; a new „корица“ file takes over', async () => {
+  const { src, out } = setup();
+  await run(src, out);
+  const first = data(out)[1];
+  assert.equal(first.cover_image_url, '/projects/drive/test-samo-snimki/01.webp'); // IMG_1001, first by name
+  // Another phone: DSC_ sorts before IMG_.
+  copyFileSync(join(src, B, 'IMG_1002.jpg'), join(src, B, 'DSC_0001.jpg'));
+  await run(src, out);
+  const second = data(out)[1];
+  assert.equal(second.cover_image_url, first.cover_image_url, 'the cover did not change');
+  // The gallery stays in name order: the new DSC_ photo (03) comes first.
+  assert.deepEqual(second.gallery_image_urls, ['/projects/drive/test-samo-snimki/03.webp', '/projects/drive/test-samo-snimki/02.webp']);
+  // The office names a photo „корица“: it becomes the cover, the old one goes to the gallery.
+  copyFileSync(join(src, B, 'IMG_1002.jpg'), join(src, B, 'корица.jpg'));
+  await run(src, out);
+  const third = data(out)[1];
+  const named = third.drive_files.find((f) => f.name === 'корица.jpg').image;
+  assert.equal(third.cover_image_url, named);
+  assert.ok(third.gallery_image_urls.includes(first.cover_image_url));
+  assert.ok(!third.gallery_image_urls.includes(named));
+});
+
 /**
  * Like Drive: the folder keeps its id when it is renamed. ids: folder name →
  * Drive id; file ids are "<folder id>/<file name>".

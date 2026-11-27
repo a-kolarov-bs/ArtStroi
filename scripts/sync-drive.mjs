@@ -84,6 +84,16 @@ export function slugify(text) {
 
 const byName = (a, b) => a.name.localeCompare(b.name, 'bg', { numeric: true, sensitivity: 'base' });
 const isCover = (name) => /^(корица|cover)/i.test(clean(name).normalize('NFC'));
+/**
+ * The cover of a project: the file called „корица…/cover…“; else the one
+ * chosen on an earlier run (cover_image_url, fixed to its Drive file), so a
+ * new photo sorted before it (DSC_ before IMG_, IMG_0001 after IMG_9999)
+ * never replaces the cover of a published page; else the first by name.
+ */
+const coverOf = (rec) =>
+  rec.drive_files.find((x) => isCover(x.name))
+  ?? rec.drive_files.find((x) => x.image === rec.cover_image_url)
+  ?? rec.drive_files[0];
 const fileVersion = (f) => f.md5Checksum ?? f.modifiedTime ?? null;
 const imageMime = (f) => {
   const ext = extname(f.name).toLowerCase();
@@ -606,8 +616,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
       if (f.category && !category) warn(`„${folder.name}“: категория „${f.category}“ не е от ${CATEGORIES.join(' / ')}`);
       if (!category && rec.category) ({ category, category_source: categorySource } = rec); // keep the one given before
       if (!category) {
-        const c = rec.drive_files.find((x) => isCover(x.name)) ?? rec.drive_files[0];
-        category = await jevCategory(folder.name, join(publicDir, c.image));
+        category = await jevCategory(folder.name, join(publicDir, coverOf(rec).image));
         categorySource = 'jev';
         if (!category) {
           category = DEFAULT_CATEGORY;
@@ -636,7 +645,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
     }
     rec.drive_folder_name = folder.name;
     rec.drive_description = descVersion;
-    const cover = rec.drive_files.find((x) => isCover(x.name)) ?? rec.drive_files[0];
+    const cover = coverOf(rec);
     rec.cover_image_url = cover.image;
     rec.gallery_image_urls = rec.drive_files.filter((x) => x !== cover).map((x) => x.image);
     if (isNew) {
