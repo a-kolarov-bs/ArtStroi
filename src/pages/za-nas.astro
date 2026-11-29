@@ -11,7 +11,7 @@ import { company, yearsActive as getYearsActive, cprsGroupsLabel } from '../data
 // cream/ink bands. Every section aligns to container-page.
 // ────────────────────────────────────────────────────────────────
 
-const currentYear = new Date().getFullYear();
+
 const yearsActive = getYearsActive();
 const cprsLabel = cprsGroupsLabel();
 
@@ -122,10 +122,9 @@ const pageDescription = `${
           <span class="zn-hero__shade"></span>
         </div>
         <Reveal>
-          <p class="eyebrow flex items-center gap-3 flex-wrap">
-            <span aria-hidden="true" class="inline-block h-px w-8 bg-brand"></span>
-            За нас{company.founded !== null && ` · ${company.founded} → ${currentYear}`}
-          </p>
+          <!-- The red „За нас“ label is not shown (owner, round 3b). An empty
+               line of the same height keeps the text and numbers in place. -->
+          <p aria-hidden="true" class="eyebrow invisible">&nbsp;</p>
           <!-- The big title is not shown (owner, round 3); the page keeps
                its one h1 for search engines and screen readers. -->
           <h1 class="sr-only">

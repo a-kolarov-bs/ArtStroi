@@ -40,6 +40,11 @@ const reelPick = (() => {
   }
   return picked.slice(0, 16);
 })();
+// Phone (owner, round 3b): the reel is two half-height rows running in
+// opposite directions. The second row shows the same photos started halfway
+// through, so the two rows never line up the same picture. It is decorative
+// (hidden from screen readers, out of the tab order) and not shown on desktop.
+const reelPickRow2 = [...reelPick.slice(8), ...reelPick.slice(0, 8)];
 
 const currentYear = new Date().getFullYear();
 const yearsActive = getYearsActive();
@@ -67,9 +72,11 @@ const pageDescription = `${company.completedProjects}+ реализирани о
        overlays a dark surface (and stays readable).
        ════════════════════════════════════════════════════════════ -->
   <section class="proekti-hero relative isolate overflow-hidden bg-cream-50 border-b border-ink-900/[0.08]">
-    <!-- Cinematic film reel: project photos auto-scroll left, infinite loop -->
+    <!-- Cinematic film reel: project photos auto-scroll left, infinite loop.
+         On the phone a second row below runs to the right. -->
     <div class="reel-wrap relative w-full overflow-hidden bg-ink-950">
-      <div class="reel flex h-full gap-3 lg:gap-4">
+      <div class="reel-rows flex h-full flex-col gap-3">
+      <div class="reel flex gap-3 lg:gap-4">
         {[...reelPick, ...reelPick].map((p, i) => (
           <a
             href={`/proekti?cat=${encodeURIComponent(p.category)}`}
@@ -80,7 +87,7 @@ const pageDescription = `${company.completedProjects}+ реализирани о
             aria-hidden={i >= reelPick.length ? 'true' : undefined}
           >
             <img
-              {...responsiveImage(p.coverImageUrl ?? '/hero/hero-poster.jpg', '(min-width: 1280px) 613px, (min-width: 778px) 48vw, 373px')}
+              {...responsiveImage(p.coverImageUrl ?? '/hero/hero-poster.jpg', '(min-width: 1280px) 613px, (min-width: 778px) 48vw, 160px')}
               alt={p.title}
               loading={i < 4 ? 'eager' : 'lazy'}
               decoding="async"
@@ -99,6 +106,25 @@ const pageDescription = `${company.completedProjects}+ реализирани о
             </div>
           </a>
         ))}
+      </div>
+      <div class="reel reel--back flex gap-3" aria-hidden="true">
+        {[...reelPickRow2, ...reelPickRow2].map((p) => (
+          <a
+            href={`/proekti?cat=${encodeURIComponent(p.category)}`}
+            class="reel-card relative shrink-0 block overflow-hidden"
+            tabindex="-1"
+          >
+            <img
+              {...responsiveImage(p.coverImageUrl ?? '/hero/hero-poster.jpg', '160px')}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="block h-full w-auto object-cover"
+            />
+            <div aria-hidden="true" class="absolute inset-0 bg-ink-950/15"></div>
+          </a>
+        ))}
+      </div>
       </div>
       <!-- Edge fades — soften where the reel meets the header & body -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink-950/55 to-transparent"></div>
@@ -143,7 +169,7 @@ const pageDescription = `${company.completedProjects}+ реализирани о
         </Reveal>
 
         <div class="lg:col-span-12 flex flex-col gap-4 md:gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:border-t lg:border-ink-900/10 lg:pt-8">
-          <!-- Category chips with their counts. All of them stay on screen:
+          <!-- Category chips, without counts (owner, round 3b). All of them stay on screen:
                on the phone a grid of two rows (labels may wrap inside a chip),
                from md up a wrapping row. No sideways scroll. -->
           <div
@@ -153,11 +179,11 @@ const pageDescription = `${company.completedProjects}+ реализирани о
             style={`--chip-cols: ${Math.ceil((chipCats.length + 1) / 2)};`}
           >
             <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">
-              <span class="chip-label">Всички <span class="chip-count">{cards.length}</span></span>
+              <span class="chip-label">Всички</span>
             </button>
             {chipCats.map((c) => (
               <button type="button" class="chip" data-cat={c} aria-pressed="false">
-                <span class="chip-label">{c} <span class="chip-count">{counts[c]}</span></span>
+                <span class="chip-label">{c}</span>
               </button>
             ))}
           </div>
@@ -290,13 +316,23 @@ const pageDescription = `${company.completedProjects}+ реализирани о
     .reel-wrap { height: 420px; }
   }
   .reel {
+    flex: 1 1 0;
+    min-height: 0;
     width: max-content;
     animation: reel-scroll 50s linear infinite;
     will-change: transform;
   }
-  /* Phone: the reel runs 1.5× faster (owner, round 3); desktop unchanged. */
+  /* Desktop: one full-height row. */
+  .reel--back { display: none; }
+  /* Phone (owner, round 3b): two half-height rows, the lower one runs to the
+     right. Each row has all 16 photos and takes 66 s per lap: half the speed
+     of round 3 (33 s), counted in photos per second. */
   @media (max-width: 767px) {
-    .reel { animation-duration: calc(50s / 1.5); }
+    .reel { animation-duration: 66s; }
+    .reel--back {
+      display: flex;
+      animation-direction: reverse;
+    }
   }
   .reel-card {
     height: 100%;
@@ -362,13 +398,12 @@ const pageDescription = `${company.completedProjects}+ реализирани о
     transform: translateY(-1px);
   }
 
-  .chip-count {
-    margin-left: 0.25em;
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-    opacity: 0.55;
+  /* Denser labels (owner, round 3b): the font has weight 400 only and no
+     synthetic bold, so a thin outline in the text's own colour thickens the
+     strokes without changing the letters (same method as the home hero). */
+  .chip-label {
+    -webkit-text-stroke: 0.35px currentColor;
   }
-  .chip.is-active .chip-count { opacity: 0.8; }
 
   /* Under the card the description is shown only where there is no hover
      (tablets); with a mouse it appears on the card itself. */
@@ -565,10 +600,12 @@ const pageDescription = `${company.completedProjects}+ реализирани о
     const reel = wrap?.querySelector<HTMLElement>('.reel');
     if (!wrap || !reel) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const anim = reel.getAnimations().find((a) => a.playState === 'running');
-    if (!anim) return;
-    wrap.addEventListener('mouseenter', () => { anim.updatePlaybackRate(0.25); }, { signal });
-    wrap.addEventListener('mouseleave', () => { anim.updatePlaybackRate(1); }, { signal });
+    const anims = Array.from(wrap.querySelectorAll<HTMLElement>('.reel'))
+      .flatMap((r) => r.getAnimations())
+      .filter((a) => a.playState === 'running');
+    if (!anims.length) return;
+    wrap.addEventListener('mouseenter', () => { for (const a of anims) a.updatePlaybackRate(0.25); }, { signal });
+    wrap.addEventListener('mouseleave', () => { for (const a of anims) a.updatePlaybackRate(1); }, { signal });
   };
 
   // ── Count-up animation for the hero stats band ───────────

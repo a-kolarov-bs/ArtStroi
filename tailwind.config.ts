@@ -21,24 +21,23 @@ export default {
           900: '#1A1F26',
           950: '#12161C',
         },
-        // Warm limestone — premium architectural neutral. Used for trust-building
-        // sections where pure white feels clinical and ink-100 too generic.
+        // Light background, option Б „Бетон“ chosen by the owner (round 3b):
+        // a cool, whitish concrete grey instead of the earlier beige. `stone`
+        // and `cream` carry the same values; the names stay so the classes
+        // across the site do not change.
         stone: {
-          50:  '#F7F2E9',
-          100: '#ECE5D9',
-          200: '#DCD2C0',
-          300: '#C2B59C',
-          600: '#6B6450',
+          50:  '#F5F6F7',
+          100: '#ECEEF0',
+          200: '#DFE2E5',
+          300: '#C9CDD2',
+          600: '#5E656D',
         },
-        // Cream-rosy palette — limestone tinted with trace brand red (~5% mix).
-        // Premium "blueprint paper" tone unifying every section. Nothing pure
-        // black, nothing pure white — single drafting-sheet ambience.
         cream: {
-          50:  '#FAF3EA',
-          100: '#F2E8DC',
-          200: '#E7D7C5',
-          300: '#D2BCA4',
-          600: '#7A6B5C',
+          50:  '#F5F6F7',
+          100: '#ECEEF0',
+          200: '#DFE2E5',
+          300: '#C9CDD2',
+          600: '#5E656D',
         },
       },
       fontFamily: {

@@ -74,8 +74,11 @@ const stats = [
        behind the text, because the video has bright concrete/sky frames. -->
   <div class="hero-scrim pointer-events-none absolute inset-0 -z-[5]" aria-hidden="true"></div>
 
-  <!-- Content: centred, in the lower part of the screen (owner, round 3). -->
-  <div class="hero-layout container-page relative z-10 flex flex-1 flex-col items-center justify-end text-center">
+  <!-- Content (owner, round 3b): the words stay in the middle of the screen,
+       the two figures sit at the bottom. The text block takes the free space
+       above the figures (my-auto), so it is centred in it. -->
+  <div class="hero-layout container-page relative z-10 flex flex-1 flex-col items-center text-center">
+    <div class="hero-main my-auto flex flex-col items-center">
     <h1 class="font-normal">
       <span class="hero-kicker flex items-center justify-center gap-3 font-sans text-white">
         <span aria-hidden="true" class="block h-px w-8 bg-brand shrink-0"></span>
@@ -96,8 +99,9 @@ const stats = [
         </svg>
       </a>
     </div>
+    </div>
 
-    <!-- Two figures, close together under the text (owner's variant C strip). -->
+    <!-- Two figures at the bottom of the screen (owner, round 3b). -->
     <dl class="hero-stats mt-10 flex items-stretch justify-center">
       {stats.map((s) => (
         <div class="hero-stats__item flex flex-col items-center">

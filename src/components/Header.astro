@@ -90,20 +90,23 @@ const managerTel = telHref(manager.number);
       class="site-logo group col-start-2 row-start-1 flex items-center justify-self-center transition-transform duration-400 hover:scale-[1.02] focus:outline-none focus-visible:outline-none lg:col-start-1 lg:justify-self-start"
       aria-label="АРТСТРОЙ ООД, начало"
     >
+      <!-- Logo as large as the 80 px bar allows (owner, round 3b). The header
+           files are the same logos cropped to the drawing (no transparent
+           margin), so the CSS height is the height you see. -->
       <img
-        src="/brand/logo-original.webp"
+        src="/brand/logo-header.webp"
         alt="АРТСТРОЙ ООД"
-        width="478"
-        height="112"
-        class="site-logo__img site-logo__img--light h-9 md:h-10 w-auto"
+        width="393"
+        height="84"
+        class="site-logo__img site-logo__img--light h-12 lg:h-[3.75rem] w-auto"
         decoding="async"
       />
       <img
-        src="/brand/logo-dark.webp"
+        src="/brand/logo-header-dark.webp"
         alt=""
-        width="478"
-        height="112"
-        class="site-logo__img site-logo__img--dark absolute inset-0 h-9 md:h-10 w-auto"
+        width="393"
+        height="84"
+        class="site-logo__img site-logo__img--dark absolute inset-0 h-12 lg:h-[3.75rem] w-auto"
         decoding="async"
         aria-hidden="true"
       />
@@ -346,6 +349,17 @@ const managerTel = telHref(manager.number);
   .site-logo:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 0.45rem;
+  }
+
+  /* Below 1024 px the logo sits between the two 44 px round buttons. It is
+     48 px tall where there is room and shrinks on narrow phones (360, 320)
+     so it keeps a gap to the buttons: 10rem = two gutters + two buttons +
+     two gaps. */
+  @media (max-width: 1023px) {
+    .site-logo__img {
+      width: min(14rem, calc(100vw - 10rem));
+      height: auto;
+    }
   }
 
   .site-logo__img {
