@@ -1,6 +1,5 @@
 ---
 import HeroVideo from '../components/HeroVideo.astro';
-import HeroFxSwitch from '../components/HeroFxSwitch.astro'; // ВРЕМЕННО: маха се, когато собственикът избере ефект
 import Manifesto from '../components/Manifesto.astro';
 import FeaturedProjects from '../sections/FeaturedProjects.astro';
 import AwardProcessTeaser from '../components/AwardProcessTeaser.astro';
@@ -10,12 +9,11 @@ import { featuredProjects } from '../data/projects';
 import { clients } from '../data/clients';
 ---
 
-<!-- One block for the hero and the services: in the scroll effects А and В
+<!-- One block for the hero and the services: in the scroll effect „Завеса“
      the hero is sticky and needs a parent taller than itself; it stops at
      the end of the services, always under them (HeroVideo.astro). -->
 <div>
   <HeroVideo />
-  <HeroFxSwitch />
 
   <Manifesto />
 </div>

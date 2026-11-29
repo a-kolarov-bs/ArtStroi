@@ -21,12 +21,10 @@ const stats = [
 ];
 ---
 
-<!-- Scroll effect from the hero to the services (owner, 30.11.2026): three
-     variants on data-hero-fx, see the styles below. The wrapper is the
-     sticky box (А, В) and the surround of the shrinking hero.
-     ВРЕМЕННО: data-hero-fx се сменя от HeroFxSwitch.astro; когато
-     собственикът избере, остава само избраният вариант. -->
-<div class="hero-fx relative bg-cream-100" data-hero-fx="a">
+<!-- Scroll effect from the hero to the services: „Завеса“ (chosen by the
+     owner on 30.11.2026), see the styles below. The wrapper is the sticky
+     box and the dark surround of the shrinking hero. -->
+<div class="hero-fx relative bg-cream-100">
 <section
   class="hero-sheet relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink-950 text-white"
   aria-label="Начало"
@@ -271,22 +269,13 @@ const stats = [
     text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
   }
 
-  /* ── Scroll effect, hero → services (owner, 30.11.2026) ────────────────
-     Three variants on data-hero-fx; ВРЕМЕННО all three ship until the
-     owner picks one with the switch (HeroFxSwitch.astro), then the other
-     two blocks are deleted.
-       a „Завеса“    the hero stays put (position: sticky) and the services
-                     slide up over it; under them it shrinks a little and
-                     darkens.
-       b „Дълбочина“ the words rise faster than the page and fade, the
-                     figures a little slower; the video lags behind, zooms
-                     in and darkens (parallax).
-       c „Рамка“     the hero stays put and closes into a card with rounded
-                     corners on the cream page while the services come up
-                     from below and cover it.
+  /* ── Scroll effect, hero → services: „Завеса“ (owner, 30.11.2026; the
+     other two proposals, „Дълбочина“ and „Рамка“, were dropped) ─────────
+     The hero stays put (position: sticky) and the services slide up over
+     it; under them it shrinks a little and darkens.
      Driven by the page's scroll position (CSS scroll-driven animation on
      the root scroller, over the first screen), so it follows Lenis, which
-     scrolls the window. Transform and opacity only; clip-path only in c.
+     scrolls the window. Transform and opacity only.
      Why sticky and not a counter-moving transform: Lenis scrolls inside
      requestAnimationFrame and scroll timelines are sampled at the start of
      the frame, so anything that cancels the scroll with a transform runs
@@ -304,38 +293,21 @@ const stats = [
 
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .hero-fx[data-hero-fx='a'],
-      .hero-fx[data-hero-fx='c'] {
+      .hero-fx {
         position: sticky;
         top: 0;
+        background-color: theme('colors.ink.950'); /* the surround of the shrinking hero */
       }
 
-      .hero-fx :is(.hero-sheet, .hero-media, .hero-main, .hero-stats, .hero-shade) {
+      .hero-fx :is(.hero-sheet, .hero-shade) {
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: scroll(root block);
         animation-range: 0 100svh;
       }
 
-      /* a „Завеса“ */
-      .hero-fx[data-hero-fx='a'] {
-        background-color: theme('colors.ink.950'); /* the surround of the shrinking hero */
-      }
-      .hero-fx[data-hero-fx='a'] .hero-sheet { animation-name: fx-a-sheet; }
-      .hero-fx[data-hero-fx='a'] .hero-shade { animation-name: fx-a-shade; }
-
-      /* b „Дълбочина“ */
-      .hero-fx[data-hero-fx='b'] .hero-media { animation-name: fx-b-media; }
-      .hero-fx[data-hero-fx='b'] .hero-main { animation-name: fx-b-main; }
-      .hero-fx[data-hero-fx='b'] .hero-stats { animation-name: fx-b-stats; }
-      .hero-fx[data-hero-fx='b'] .hero-shade { animation-name: fx-b-shade; }
-
-      /* c „Рамка“ */
-      .hero-fx[data-hero-fx='c'] .hero-sheet {
-        clip-path: inset(0 round 0);
-        animation-name: fx-c-sheet;
-      }
-      .hero-fx[data-hero-fx='c'] .hero-shade { animation-name: fx-c-shade; }
+      .hero-fx .hero-sheet { animation-name: fx-a-sheet; }
+      .hero-fx .hero-shade { animation-name: fx-a-shade; }
     }
   }
 
@@ -347,45 +319,6 @@ const stats = [
     to { opacity: 0.6; }
   }
 
-  @keyframes fx-b-media {
-    to { transform: translateY(35%) scale(1.12); }
-  }
-
-  @keyframes fx-b-main {
-    60% { opacity: 0; }
-    to { opacity: 0; transform: translateY(-45vh); }
-  }
-
-  @keyframes fx-b-stats {
-    55% { opacity: 0; }
-    to { opacity: 0; transform: translateY(-25vh); }
-  }
-
-  @keyframes fx-b-shade {
-    to { opacity: 0.5; }
-  }
-
-  /* c: the edges close in to a card by 60% of the way, then it sinks back
-     a little while the services cover it. */
-  @keyframes fx-c-sheet {
-    60% {
-      clip-path: inset(var(--fx-c-inset) round var(--fx-c-radius));
-      transform: none;
-    }
-    to {
-      clip-path: inset(var(--fx-c-inset) round var(--fx-c-radius));
-      transform: scale(0.96);
-    }
-  }
-
-  @keyframes fx-c-shade {
-    to { opacity: 0.35; }
-  }
-
-  .hero-fx {
-    --fx-c-inset: clamp(0.75rem, 3.5vw, 3rem);
-    --fx-c-radius: clamp(1rem, 2vw, 1.75rem);
-  }
 
   .hero-scroll {
     bottom: calc(1.25rem + env(safe-area-inset-bottom));
