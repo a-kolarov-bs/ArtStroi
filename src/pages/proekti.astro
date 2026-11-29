@@ -168,26 +168,44 @@ const pageDescription = `${company.completedProjects}+ реализирани о
           </dl>
         </Reveal>
 
-        <div class="lg:col-span-12 flex flex-col gap-4 md:gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:border-t lg:border-ink-900/10 lg:pt-8">
-          <!-- Category chips, without counts (owner, round 3b). All of them stay on screen:
-               on the phone a grid of two rows (labels may wrap inside a chip),
-               from md up a wrapping row. No sideways scroll. -->
-          <div
-            class="filter-chips"
-            role="group"
-            aria-label="Филтър по категория"
-            style={`--chip-cols: ${Math.ceil((chipCats.length + 1) / 2)};`}
-          >
-            <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">
-              <span class="chip-label">Всички</span>
+        <div class="lg:col-span-12 flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-6 lg:flex-col lg:items-start lg:justify-start lg:gap-5 lg:border-t lg:border-ink-900/10 lg:pt-8">
+          <!-- Category filter (owner, 30.11.2026). One list of buttons and one
+               state for every width:
+                 ≥ 1024  the buttons are chips on one row (no counts, no wrap);
+                 < 1024  a „Филтрирай: …“ button opens the same buttons as a
+                         drop-down list under it.
+               Without JS the button still reads „Филтрирай: Всички“. -->
+          <div class="proekti-filter" data-filter>
+            <button
+              type="button"
+              class="btn-ghost-dark filter-toggle"
+              aria-expanded="false"
+              aria-controls="proekti-filter-list"
+              data-filter-toggle
+            >
+              <span class="filter-toggle__text">Филтрирай: <span class="filter-toggle__value" data-filter-current>Всички</span></span>
+              <svg class="filter-toggle__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.5 5.25 7 8.75l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
-            {chipCats.map((c) => (
-              <button type="button" class="chip" data-cat={c} aria-pressed="false">
-                <span class="chip-label">{c}</span>
+            <div
+              id="proekti-filter-list"
+              class="filter-chips"
+              role="group"
+              aria-label="Филтър по категория"
+              data-filter-list
+            >
+              <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">
+                <span class="chip-label">Всички</span>
               </button>
-            ))}
+              {chipCats.map((c) => (
+                <button type="button" class="chip" data-cat={c} aria-pressed="false">
+                  <span class="chip-label">{c}</span>
+                </button>
+              ))}
+            </div>
           </div>
-          <p class="shrink-0 text-xs uppercase tracking-eyebrow text-ink-600" aria-live="polite">
+          <p class="shrink-0 text-xs uppercase tracking-eyebrow text-ink-600 md:max-lg:leading-[3rem]" aria-live="polite">
             Показани <span id="proekti-count" class="text-brand font-semibold tabular-nums">{cards.length}</span>
             от <span class="text-ink-950 font-medium tabular-nums">{cards.length}</span>
           </p>
@@ -244,6 +262,14 @@ const pageDescription = `${company.completedProjects}+ реализирани о
           </article>
         ))}
       </div>
+
+      <!-- Without JS the reveal never runs: show the cards as they are. -->
+      <noscript>
+        <style is:inline>
+          .project-grid-item .card-shell,
+          .project-grid-item .card-caption { opacity: 1 !important; transform: none !important; }
+        </style>
+      </noscript>
 
       <!-- Pagination -->
       <nav
@@ -307,7 +333,7 @@ const pageDescription = `${company.completedProjects}+ реализирани о
 <style>
   /* ─── HERO REEL — auto-scrolling film strip ───────────── */
   .reel-wrap {
-    /* Sized so the transparent header (h-20 = 80px) overlays a dark area
+    /* Sized so the transparent header (72 px) overlays a dark area
        and the headline below has plenty of breathing room. */
     height: clamp(280px, 36vw, 460px);
   }
@@ -412,33 +438,97 @@ const pageDescription = `${company.completedProjects}+ реализирани о
     .card-desc { display: -webkit-box; }
   }
 
-  /* Every category on screen in two even rows (owner, round 3):
-     columns = half the chips. Phone: columns share the width and the
-     labels wrap; from md up the columns take their widest chip. */
-  .filter-chips {
-    display: grid;
-    grid-template-columns: repeat(var(--chip-cols, 3), auto);
-    gap: 0.375rem;
+  /* ─── Category filter ─────────────────────────────────────
+     One set of buttons, one state. Below 1024 they live in a drop-down
+     under the „Филтрирай“ button (phone and tablet: six labels do not fit
+     one row there, and two rows of chips pushed the projects down); from
+     1024 they are chips on one row. */
+  .proekti-filter {
+    position: relative;
+    min-width: 0;
   }
-  .chip { justify-content: center; }
-  @media (max-width: 767px) {
+  .filter-toggle {
+    width: 100%;
+    max-width: 100%;
+    justify-content: space-between;
+  }
+  .filter-toggle__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .filter-toggle__value { color: theme('colors.brand.DEFAULT'); }
+  .filter-toggle__chevron {
+    flex: none;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-filter][data-open='true'] .filter-toggle__chevron { transform: rotate(180deg); }
+  @media (min-width: 768px) {
+    .filter-toggle { width: auto; min-width: 20rem; }
+  }
+
+  /* The list opens in the flow, pushing the projects down: the hero is
+     overflow-hidden and isolated, so a floating panel would be clipped
+     by it and painted under the grid section. */
+  @media (max-width: 1023px) {
+    .filter-chips {
+      display: none;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.375rem;
+      gap: 0.25rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 24px 48px -24px rgba(18, 22, 28, 0.35),
+        0 0 0 1px rgba(18, 22, 28, 0.06);
+    }
+    [data-filter][data-open='true'] .filter-chips {
+      display: grid;
+    }
+    /* Rows of the list: 48 px, label on the left. */
     .chip {
       min-height: 3rem;
-      padding: 0.5rem 0.35rem;
-      border-radius: 12px;
-      font-size: 0.72rem;
-      line-height: 1.3;
-      letter-spacing: 0.02em;
+      justify-content: flex-start;
+      padding: 0.5rem 1.1rem;
       white-space: normal;
-      text-align: center;
+      text-align: start;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
+    .chip.is-active { transform: none; }
   }
-  @media (min-width: 768px) {
+
+  /* From 1024: every chip on one row, no wrap and no sideways scroll.
+     The counter has its own row under it (it does not fit beside the
+     six chips at 1024–1440). Tighter chips at 1024–1279 so the row fits
+     the 928 px content width. */
+  @media (min-width: 1024px) {
+    .filter-toggle { display: none; }
     .filter-chips {
-      grid-template-columns: repeat(var(--chip-cols, 3), max-content);
+      display: flex;
+      flex-wrap: nowrap;
       gap: 0.5rem;
     }
+    .chip { justify-content: center; }
   }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .filter-chips { gap: 0.375rem; }
+    .chip {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+    }
+  }
+
 
   .project-grid-item[hidden] { display: none; }
 
@@ -774,11 +864,25 @@ const pageDescription = `${company.completedProjects}+ реализирани о
       window.history.replaceState({}, '', url.toString());
     };
 
+    // The same buttons are chips from 1024 and a drop-down list below it;
+    // the „Филтрирай: …“ button shows the chosen one.
+    const filter = document.querySelector<HTMLElement>('[data-filter]');
+    const toggle = filter?.querySelector<HTMLButtonElement>('[data-filter-toggle]');
+    const current = filter?.querySelector<HTMLElement>('[data-filter-current]');
+    const isOpen = () => filter?.dataset.open === 'true';
+    const setOpen = (open: boolean) => {
+      if (!filter || !toggle) return;
+      filter.dataset.open = open ? 'true' : 'false';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    const dropdownMode = window.matchMedia('(max-width: 1023px)');
+
     const setActiveChip = (cat: string) => {
       for (const c of chips) {
         const isActive = c.dataset.cat === cat;
         c.classList.toggle('is-active', isActive);
         c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive && current) current.textContent = c.textContent?.trim() ?? '';
       }
     };
 
@@ -787,7 +891,34 @@ const pageDescription = `${company.completedProjects}+ реализирани о
         state.cat = chip.dataset.cat ?? 'all';
         setActiveChip(state.cat);
         apply({ resetPage: true });
+        if (isOpen()) {
+          setOpen(false);
+          toggle?.focus();
+        }
       }, { signal });
+    }
+
+    if (filter && toggle) {
+      toggle.addEventListener('click', () => setOpen(!isOpen()), { signal });
+      filter.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen()) {
+          e.preventDefault();
+          e.stopPropagation();
+          setOpen(false);
+          toggle.focus();
+        }
+      }, { signal });
+      // Click outside, or Tab past the last option, closes the list.
+      document.addEventListener('click', (e) => {
+        if (isOpen() && !filter.contains(e.target as Node)) setOpen(false);
+      }, { signal });
+      filter.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (isOpen() && next && !filter.contains(next)) setOpen(false);
+      }, { signal });
+      // Crossing 1024 shows the chips instead; a list left open would
+      // reappear when the screen narrows again.
+      dropdownMode.addEventListener('change', () => setOpen(false), { signal });
     }
 
     // Pager — event delegation (buttons rendered dynamically).
