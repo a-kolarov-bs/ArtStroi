@@ -21,15 +21,19 @@ const stats = [
 ];
 ---
 
-<!-- Page lift (round 3): on scroll the hero rises like a sheet of paper and
-     uncovers the cream services section underneath. The wrapper keeps the
-     layout box (and the view timeline); only the sheet inside moves. -->
-<div class="hero-lift relative z-[1] bg-cream-100">
-<span aria-hidden="true" class="hero-lift__shadow pointer-events-none absolute inset-0"></span>
+<!-- Scroll effect from the hero to the services (owner, 30.11.2026): three
+     variants on data-hero-fx, see the styles below. The wrapper is the
+     sticky box (А, В) and the surround of the shrinking hero.
+     ВРЕМЕННО: data-hero-fx се сменя от HeroFxSwitch.astro; когато
+     собственикът избере, остава само избраният вариант. -->
+<div class="hero-fx relative bg-cream-100" data-hero-fx="a">
 <section
   class="hero-sheet relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink-950 text-white"
   aria-label="Начало"
 >
+  <!-- Background layer (poster, video, grain, scrim): one box, so variant
+       Б can move and zoom it as a whole. -->
+  <div class="hero-media absolute inset-0 -z-10" aria-hidden="true">
   <!-- Background media: poster behind the video. The video has no `autoplay`
        attribute; src/scripts/motion-video.ts starts it unless the visitor
        asked for reduced motion (then the poster stays). -->
@@ -73,6 +77,10 @@ const stats = [
   <!-- Legibility: darker top (header) and bottom, plus a soft centred pool
        behind the text, because the video has bright concrete/sky frames. -->
   <div class="hero-scrim pointer-events-none absolute inset-0 -z-[5]" aria-hidden="true"></div>
+  </div>
+
+  <!-- Darkens the whole hero as it leaves (opacity only). -->
+  <span aria-hidden="true" class="hero-shade pointer-events-none absolute inset-0 z-20 bg-ink-950"></span>
 
   <!-- Content (owner, round 3b): the words stay in the middle of the screen,
        the two figures sit at the bottom. The text block takes the free space
@@ -106,11 +114,56 @@ const stats = [
       {stats.map((s) => (
         <div class="hero-stats__item flex flex-col items-center">
           <dt class="sr-only">{s.label}</dt>
-          <dd class="hero-stats__num font-display text-white">{s.value}<span class="text-brand">+</span></dd>
+          <dd class="hero-stats__num font-display text-white"><span class="hero-count" data-hero-counter={s.value}><span class="hero-count__final">{s.value}</span><span class="hero-count__live" aria-hidden="true"></span></span><span class="text-brand">+</span></dd>
           <dd aria-hidden="true" class="hero-stats__label mt-2 uppercase text-white/85">{s.label}</dd>
         </div>
       ))}
     </dl>
+    <!-- Count-up (owner, 30.11.2026): 0 → value in ~1.4 s, ease-out, when
+         the figures come into view. The HTML holds the final numbers, so
+         without JS and with reduced motion they simply stand. Inline so it
+         runs during parsing (no frame of the final number before the 0)
+         and again on every ClientRouter visit (data-astro-rerun); data-hero-counted keeps one
+         element from being counted twice. The final number stays in the
+         box (transparent while counting), so the box is always as wide as
+         the result in the loaded font and screen readers read the result. -->
+    <script is:inline data-astro-rerun>
+      (function () {
+        if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+        var els = document.querySelectorAll('[data-hero-counter]:not([data-hero-counted])');
+        if (!els.length) return;
+        var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+        var run = function (el) {
+          var live = el.querySelector('.hero-count__live');
+          var target = parseInt(el.getAttribute('data-hero-counter'), 10) || 0;
+          var start = performance.now();
+          var tick = function (now) {
+            // The first frame's timestamp can be a little before `start`.
+            var p = Math.max(0, Math.min(1, (now - start) / 1400));
+            live.textContent = String(Math.round(target * ease(p)));
+            if (p < 1) requestAnimationFrame(tick);
+            else el.classList.remove('is-counting');
+          };
+          requestAnimationFrame(tick);
+        };
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            run(e.target);
+          });
+        }, { threshold: 0.6 });
+        els.forEach(function (el) {
+          var live = el.querySelector('.hero-count__live');
+          if (!live) return;
+          el.setAttribute('data-hero-counted', '');
+          live.textContent = '0';
+          el.classList.add('is-counting');
+          io.observe(el);
+        });
+      })();
+    </script>
   </div>
 
   <!-- Scroll cue: thin red vertical line at the bottom centre. -->
@@ -176,69 +229,162 @@ const stats = [
     background: rgb(255 255 255 / 0.35);
   }
 
+  /* Figures and their labels stay thin, as before round 3 (owner,
+     30.11.2026): no outline, only a soft shadow. The title and the kicker
+     above keep the denser outline. */
   .hero-stats__num {
-    font-size: clamp(2.5rem, 2rem + 1.8vw, 3.75rem);
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
     line-height: 1;
-    -webkit-text-stroke: 0.035em currentColor;
-    text-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 2px 18px rgb(0 0 0 / 0.55);
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.5);
+  }
+
+  /* Count-up: every digit has the same width and the number box is as wide
+     as the final value, so nothing moves while it counts. */
+  /* The final number sizes the box; the counting number is laid over it,
+     right-aligned to the "+", so its own width (the digits of Poiret One
+     are not all the same width) never moves anything. */
+  .hero-count {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-count__live {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+
+  .hero-count.is-counting .hero-count__final {
+    color: transparent;
+    text-shadow: none;
+  }
+
+  .hero-count.is-counting .hero-count__live {
+    visibility: visible;
   }
 
   .hero-stats__label {
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 0.2em;
-    -webkit-text-stroke: 0.3px currentColor;
-    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 1px 10px rgb(0 0 0 / 0.6);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
   }
 
-  /* Page lift: while the hero scrolls out, the sheet rises a little faster
-     than the page, shrinks towards its top edge and tips back, so the cream
-     section shows around and under it; its shadow falls on that section.
-     Transform and opacity only, driven by the scroll position itself (works
-     with Lenis, which scrolls the window). Browsers without scroll-driven
-     animations, and reduced motion, scroll the hero normally. */
-  .hero-lift__shadow {
+  /* ── Scroll effect, hero → services (owner, 30.11.2026) ────────────────
+     Three variants on data-hero-fx; ВРЕМЕННО all three ship until the
+     owner picks one with the switch (HeroFxSwitch.astro), then the other
+     two blocks are deleted.
+       a „Завеса“    the hero stays put (position: sticky) and the services
+                     slide up over it; under them it shrinks a little and
+                     darkens.
+       b „Дълбочина“ the words rise faster than the page and fade, the
+                     figures a little slower; the video lags behind, zooms
+                     in and darkens (parallax).
+       c „Рамка“     the hero stays put and closes into a card with rounded
+                     corners on the cream page while the services come up
+                     from below and cover it.
+     Driven by the page's scroll position (CSS scroll-driven animation on
+     the root scroller, over the first screen), so it follows Lenis, which
+     scrolls the window. Transform and opacity only; clip-path only in c.
+     Why sticky and not a counter-moving transform: Lenis scrolls inside
+     requestAnimationFrame and scroll timelines are sampled at the start of
+     the frame, so anything that cancels the scroll with a transform runs
+     one frame late and shakes. Sticky is layout, always in step; what is
+     left to the timeline (scale, shade, clip) changes too slowly per frame
+     to show the lag.
+     The sticky hero needs a taller parent: HomeBody wraps the hero and the
+     services in one block, so the hero stops sticking at the end of the
+     services (always under them, they are opaque).
+     Browsers without scroll-driven animations, and reduced motion, scroll
+     the hero normally. */
+  .hero-shade {
     opacity: 0;
-    box-shadow: 0 40px 80px -20px rgb(18 22 28 / 0.55), 0 12px 24px -8px rgb(18 22 28 / 0.35);
-    transform-origin: 50% 0;
   }
 
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .hero-lift {
-        view-timeline: --hero-lift block;
+      .hero-fx[data-hero-fx='a'],
+      .hero-fx[data-hero-fx='c'] {
+        position: sticky;
+        top: 0;
       }
 
-      .hero-sheet,
-      .hero-lift__shadow {
-        transform-origin: 50% 0;
+      .hero-fx :is(.hero-sheet, .hero-media, .hero-main, .hero-stats, .hero-shade) {
         animation-timing-function: linear;
         animation-fill-mode: both;
-        animation-timeline: --hero-lift;
-        animation-range: exit 0% exit 100%;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100svh;
       }
 
-      .hero-sheet {
-        animation-name: hero-lift;
+      /* a „Завеса“ */
+      .hero-fx[data-hero-fx='a'] {
+        background-color: theme('colors.ink.950'); /* the surround of the shrinking hero */
       }
+      .hero-fx[data-hero-fx='a'] .hero-sheet { animation-name: fx-a-sheet; }
+      .hero-fx[data-hero-fx='a'] .hero-shade { animation-name: fx-a-shade; }
 
-      .hero-lift__shadow {
-        animation-name: hero-lift-shadow;
+      /* b „Дълбочина“ */
+      .hero-fx[data-hero-fx='b'] .hero-media { animation-name: fx-b-media; }
+      .hero-fx[data-hero-fx='b'] .hero-main { animation-name: fx-b-main; }
+      .hero-fx[data-hero-fx='b'] .hero-stats { animation-name: fx-b-stats; }
+      .hero-fx[data-hero-fx='b'] .hero-shade { animation-name: fx-b-shade; }
+
+      /* c „Рамка“ */
+      .hero-fx[data-hero-fx='c'] .hero-sheet {
+        clip-path: inset(0 round 0);
+        animation-name: fx-c-sheet;
       }
+      .hero-fx[data-hero-fx='c'] .hero-shade { animation-name: fx-c-shade; }
     }
   }
 
-  @keyframes hero-lift {
+  @keyframes fx-a-sheet {
+    to { transform: scale(0.92); }
+  }
+
+  @keyframes fx-a-shade {
+    to { opacity: 0.6; }
+  }
+
+  @keyframes fx-b-media {
+    to { transform: translateY(35%) scale(1.12); }
+  }
+
+  @keyframes fx-b-main {
+    60% { opacity: 0; }
+    to { opacity: 0; transform: translateY(-45vh); }
+  }
+
+  @keyframes fx-b-stats {
+    55% { opacity: 0; }
+    to { opacity: 0; transform: translateY(-25vh); }
+  }
+
+  @keyframes fx-b-shade {
+    to { opacity: 0.5; }
+  }
+
+  /* c: the edges close in to a card by 60% of the way, then it sinks back
+     a little while the services cover it. */
+  @keyframes fx-c-sheet {
+    60% {
+      clip-path: inset(var(--fx-c-inset) round var(--fx-c-radius));
+      transform: none;
+    }
     to {
-      transform: perspective(1600px) translateY(-8%) rotateX(5deg) scale(0.9);
+      clip-path: inset(var(--fx-c-inset) round var(--fx-c-radius));
+      transform: scale(0.96);
     }
   }
 
-  @keyframes hero-lift-shadow {
-    10% { opacity: 1; }
-    to {
-      opacity: 1;
-      transform: perspective(1600px) translateY(-8%) rotateX(5deg) scale(0.9);
-    }
+  @keyframes fx-c-shade {
+    to { opacity: 0.35; }
+  }
+
+  .hero-fx {
+    --fx-c-inset: clamp(0.75rem, 3.5vw, 3rem);
+    --fx-c-radius: clamp(1rem, 2vw, 1.75rem);
   }
 
   .hero-scroll {
