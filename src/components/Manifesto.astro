@@ -42,7 +42,7 @@ const total = capabilities.length;
     >{String(company.founded).slice(-2)}</span>
   )}
 
-  <div class="container-page relative pt-8 md:pt-10 lg:pt-12">
+  <div class="container-page relative pt-4 md:pt-5 lg:pt-6">
     <Reveal class="max-w-3xl">
       <p class="eyebrow flex items-center gap-3">
         <span aria-hidden="true" class="inline-block h-px w-8 bg-brand"></span>
@@ -427,8 +427,21 @@ const total = capabilities.length;
       position: relative;
       z-index: 1;
       margin-top: -2.5rem;
-      padding-bottom: 3.75rem;
+      /* Half again (owner, 30.11.2026): 60 → 18px, with the next section's
+         own 24px top that makes ~42px from the button to „Работили сме за“. */
+      padding-bottom: 1.125rem;
       text-align: center;
+    }
+    /* Desktop: the stage is as tall as the viewport and its content is
+       centred, so the empty strip under the content (--cap-slack, set by JS
+       from the layout) used to sit above the next section. The wrap gives
+       it back, leaving 10px + the next section's 32px ≈ 42px (owner,
+       30.11.2026: half of the previous ~83px). The stage keeps its height,
+       so the pin itself does not change. */
+    @media (min-width: 1024px) {
+      .cap-pin-wrap {
+        margin-bottom: calc(0.625rem - var(--cap-slack, 0px));
+      }
     }
     /* Narrow phones: the last service wraps to more lines. */
     @media (max-width: 374px) {
@@ -509,6 +522,13 @@ const total = capabilities.length;
         const stageH = stage?.offsetHeight || window.innerHeight;
         pinWrap.style.height = `${stageH + pinDist}px`;
         pinWrap.style.setProperty('--pin-distance', `${pinDist}px`);
+        // Empty strip between the content's bottom and the stage's bottom
+        // (desktop CSS hands it back to the next section).
+        const grid = stage?.querySelector<HTMLElement>('.cap-stage-grid');
+        const slack = stage && grid
+          ? stage.getBoundingClientRect().bottom - grid.getBoundingClientRect().bottom
+          : 0;
+        pinWrap.style.setProperty('--cap-slack', `${Math.max(0, Math.round(slack))}px`);
       };
       applySize();
 
