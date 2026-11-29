@@ -36,7 +36,7 @@ const managerTel = telHref(manager.number);
          ≥ 1024  logo · five links · manager's number
        DOM order follows the visual order (Tab goes left to right), and the
        menu panel follows its toggle so Tab moves straight into it. -->
-  <div class="container-page grid h-20 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-4 lg:gap-6">
+  <div class="container-page grid h-[4.5rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-4 lg:gap-6">
     <div class="col-start-1 row-start-1 justify-self-start lg:hidden">
       <button
         type="button"
@@ -90,15 +90,16 @@ const managerTel = telHref(manager.number);
       class="site-logo group col-start-2 row-start-1 flex items-center justify-self-center transition-transform duration-400 hover:scale-[1.02] focus:outline-none focus-visible:outline-none lg:col-start-1 lg:justify-self-start"
       aria-label="АРТСТРОЙ ООД, начало"
     >
-      <!-- Logo as large as the 80 px bar allows (owner, round 3b). The header
-           files are the same logos cropped to the drawing (no transparent
-           margin), so the CSS height is the height you see. -->
+      <!-- Logo in the 72 px bar (owner, 30.11.2026): 52 px tall from 1024,
+           42 px below. The header files are the same logos cropped to the
+           drawing (no transparent margin, 393:84), so the CSS height is the
+           height you see. -->
       <img
         src="/brand/logo-header.webp"
         alt="АРТСТРОЙ ООД"
         width="393"
         height="84"
-        class="site-logo__img site-logo__img--light h-12 xl:h-[3.75rem] w-auto"
+        class="site-logo__img site-logo__img--light"
         decoding="async"
       />
       <img
@@ -106,17 +107,19 @@ const managerTel = telHref(manager.number);
         alt=""
         width="393"
         height="84"
-        class="site-logo__img site-logo__img--dark absolute inset-0 h-12 xl:h-[3.75rem] w-auto"
+        class="site-logo__img site-logo__img--dark absolute inset-0"
         decoding="async"
         aria-hidden="true"
       />
     </a>
 
+    <!-- px-3 below 1280 keeps a clear gap between the 243 px logo and the
+         first link at 1024 (px-4 left 9 px). -->
     <nav class="col-start-2 row-start-1 hidden items-center gap-1 lg:flex" aria-label="Главна навигация">
       {nav.map((item) => (
         <a
           href={item.href}
-          class="site-nav-link text-ink [--ink:0.03em] rounded-full px-4 py-2 text-[15px] transition-colors duration-300"
+          class="site-nav-link text-ink [--ink:0.03em] rounded-full px-3 xl:px-4 py-2 text-[15px] transition-colors duration-300"
           aria-current={isCurrent(item.href) ? 'page' : undefined}
           data-nav-link
         >
@@ -351,14 +354,21 @@ const managerTel = telHref(manager.number);
     outline-offset: 0.45rem;
   }
 
-  /* Below 1024 px the logo sits between the two 44 px round buttons. It is
-     48 px tall where there is room and shrinks on narrow phones (360, 320)
-     so it keeps a gap to the buttons: 10rem = two gutters + two buttons +
-     two gaps. */
-  @media (max-width: 1023px) {
+  /* Size is set by the width and the file's 393:84 ratio (height auto), so
+     the logo can never be squashed. 52 px tall from 1024 (243 px wide);
+     below 1024 it sits between the two 44 px round buttons, 42 px tall
+     where there is room (196 px wide) and smaller on the narrowest phones
+     (320) so it keeps a gap to the buttons: 10rem = two gutters + two
+     buttons + two gaps. */
+  .site-logo__img {
+    width: min(calc(2.625rem * 393 / 84), calc(100vw - 10rem));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 393 / 84;
+  }
+  @media (min-width: 1024px) {
     .site-logo__img {
-      width: min(14rem, calc(100vw - 10rem));
-      height: auto;
+      width: calc(3.25rem * 393 / 84);
     }
   }
 
@@ -475,7 +485,7 @@ const managerTel = telHref(manager.number);
     display: grid;
     gap: 0.05rem;
     width: min(32.5rem, calc(100vw - 3rem));
-    max-height: calc(100dvh - 6.5rem);
+    max-height: calc(100dvh - 6rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: clamp(0.72rem, 3.2vw, 1.15rem);
@@ -654,7 +664,7 @@ const managerTel = telHref(manager.number);
     };
 
     const fallbackTone = () =>
-      window.scrollY > 80 || document.body.classList.contains('has-solid-header') ? 'light' : 'dark';
+      window.scrollY > 72 || document.body.classList.contains('has-solid-header') ? 'light' : 'dark';
 
     // Tone of the surface under one point of the bar.
     const toneAt = (x: number, y: number) => {
@@ -742,7 +752,7 @@ const managerTel = telHref(manager.number);
       const h = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = h > 0 ? Math.min(y / h, 1) : 0;
       progress.style.width = `${ratio * 100}%`;
-      header.dataset.state = y > 80 ? 'scrolled' : 'top';
+      header.dataset.state = y > 72 ? 'scrolled' : 'top';
       const { tone, mixed } = inferTone();
       header.dataset.tone = tone;
       if (mixed) header.dataset.mixed = '';

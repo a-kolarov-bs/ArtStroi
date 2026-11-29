@@ -38,7 +38,8 @@
       const el = document.querySelector(id);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -80 });
+        // -72: the fixed header is 72 px tall (Header.astro, h-[4.5rem]).
+        lenis.scrollTo(el as HTMLElement, { offset: -72 });
       }
     });
   }
