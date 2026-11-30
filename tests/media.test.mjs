@@ -149,10 +149,21 @@ test('V7: npm run media: photo → .webp, video → .mp4 + poster, a table; --dr
   assert.equal((await probeVideo(join(d, 'klip.mp4'))).vcodec, 'h264');
   assert.ok(rows.every((r) => r.after < r.before));
 
-  const snap = Object.fromEntries(readdirSync(d).map((n) => [n, md5(join(d, n))]));
+  const state = () => Object.fromEntries(readdirSync(d).map((n) => [n, `${md5(join(d, n))} ${statSync(join(d, n)).mtimeMs}`]));
+  const snap = state();
   const again = await cli([d], () => {});
   assert.ok(again.every((r) => r.result === 'skipped'), JSON.stringify(again));
-  assert.deepEqual(Object.fromEntries(readdirSync(d).map((n) => [n, md5(join(d, n))])), snap);
+  assert.deepEqual(state(), snap, 'not even rewritten');
+});
+
+test('V8: an existing .webp next to a photo is never overwritten (hand-made poster in public/hero)', async () => {
+  const d = dir();
+  copyFileSync(join(FIXTURE, B, 'IMG_1001.jpg'), join(d, 'poster.jpg'));
+  await sharp({ create: { width: 10, height: 10, channels: 3, background: '#000' } }).webp().toFile(join(d, 'poster.webp'));
+  const h = md5(join(d, 'poster.webp'));
+  const [row] = await cli([d], () => {});
+  assert.equal(row.result, 'skipped');
+  assert.equal(md5(join(d, 'poster.webp')), h);
 });
 
 // ─── sync-drive with videos ──────────────────────────────────────

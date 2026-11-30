@@ -142,7 +142,8 @@ function ffmpeg(args, { signal } = {}) {
 
 /**
  * What ffmpeg says about a file (`ffmpeg -i`, no ffprobe needed):
- * { format, duration, width, height (as shown, after rotation), fps,
+ * { format, duration, width, height (as stored: a phone video's rotation is
+ *   not applied here; ffmpeg turns it upright while encoding), fps,
  *   vcodec, pixfmt, audio (codec or null), comment }.
  */
 export async function probeVideo(file) {
@@ -150,9 +151,7 @@ export async function probeVideo(file) {
   const v = stderr.match(/Stream #0:\d+[^\n]*?: Video: (\w+)([^\n]*)/);
   if (!v) throw new Error(`no video stream in ${basename(file)}`);
   const dims = v[2].match(/\b(\d{2,5})x(\d{2,5})\b/);
-  let [width, height] = dims ? [Number(dims[1]), Number(dims[2])] : [0, 0];
-  const rot = stderr.match(/rotation of (-?[\d.]+) degrees/);
-  if (rot && Math.abs(Math.round(Number(rot[1]))) % 180 === 90) [width, height] = [height, width];
+  const [width, height] = dims ? [Number(dims[1]), Number(dims[2])] : [0, 0];
   const d = stderr.match(/Duration: (\d+):(\d+):([\d.]+)/);
   const a = stderr.match(/Stream #0:\d+[^\n]*?: Audio: (\w+)/);
   return {
