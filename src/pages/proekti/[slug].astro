@@ -56,7 +56,10 @@ const locationShort = townOf(project);
 const gallery: string[] = project.galleryImageUrls.filter((src) => src !== project.coverImageUrl);
 const framesLabel = (n: number) => (n === 1 ? '1 кадър' : `${n} кадъра`);
 // Videos from the Drive folder come after the photos (never the cover).
-const videos = project.videos;
+// Landscape ones first, portrait (phone) ones after: each keeps its own shape.
+const isTall = (v: { width: number; height: number }) => v.height > v.width;
+const videos = [...project.videos.filter((v) => !isTall(v)), ...project.videos.filter(isTall)];
+const wideCount = videos.filter((v) => !isTall(v)).length;
 const videosLabel = (n: number) => (n === 1 ? '1 видео' : `${n} видеа`);
 // A description up to ~3 short sentences stays whole in the hero; only a
 // longer one gets its own section (and a shortened copy in the hero).
@@ -504,10 +507,10 @@ const schemaBreadcrumb = {
           <div
             class="video-grid px-6 md:px-10 lg:px-0"
             data-count={videos.length}
-            data-odd={videos.length % 2 === 1 ? '' : undefined}
+            data-odd={wideCount % 2 === 1 ? '' : undefined}
           >
             {videos.map((v, i) => (
-              <div class="v-tile" style={`--ar: ${Math.max(v.width / v.height, 0.8).toFixed(4)}`}>
+              <div class="v-tile" data-tall={isTall(v) ? '' : undefined} style={`--ar: ${(v.width / v.height).toFixed(4)}`}>
                 <video
                   controls
                   playsinline
@@ -919,9 +922,11 @@ const schemaBreadcrumb = {
 
   /* ─────────────────────────────────────────────────────────────
      VIDEOS — after the photos. Phones and tablets: one per row in the
-     page gutter, the frame follows the video (a portrait phone video is
-     held at 4:5, letterboxed). Desktop: edge to edge like the photo grid,
-     2 per row at 16:9, a lone or odd lead video across the row at 21:9.
+     page gutter, the frame is the video's own shape (a portrait phone
+     video no taller than 80 % of the screen). Desktop: landscape ones
+     edge to edge like the photo grid, 2 per row at 16:9, a lone or odd
+     lead one across the row at 21:9; portrait ones after them in their
+     own shape, as tall as the screen allows, side by side, centred.
      ───────────────────────────────────────────────────────────── */
   .video-grid {
     display: grid;
@@ -934,6 +939,8 @@ const schemaBreadcrumb = {
     background: #12161C;
     border-radius: 6px;
     aspect-ratio: var(--ar, 16 / 9);
+    justify-self: center;
+    width: min(100%, calc(80svh * var(--ar, 1.7778)));
   }
   .v-tile video {
     display: block;
@@ -948,14 +955,21 @@ const schemaBreadcrumb = {
   }
   @media (min-width: 1024px) {
     .video-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 3px;
       margin-top: 3px;
     }
-    .v-tile { border-radius: 0; aspect-ratio: 16 / 9; }
+    .v-tile { border-radius: 0; aspect-ratio: 16 / 9; width: calc(50% - 1.5px); }
     .video-grid[data-odd] .v-tile:first-child {
-      grid-column: span 2;
+      width: 100%;
       aspect-ratio: 21 / 9;
+    }
+    .v-tile[data-tall] {
+      aspect-ratio: var(--ar);
+      width: auto;
+      height: min(88svh, 900px);
     }
   }
 
