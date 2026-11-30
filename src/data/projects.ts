@@ -38,12 +38,23 @@ export interface Project {
   description: string | null;
   coverImageUrl: string | null;
   galleryImageUrls: string[];
+  /** Videos from the Drive folder (H.264 MP4 + WebP poster), shown after the photos. */
+  videos: ProjectVideo[];
   mapEmbedUrl: string | null;
   partnerUrl: string | null;
   partnerLogoUrl: string | null;
   featured?: boolean;
   /** Brought in from Google Drive (scripts/sync-drive.mjs), not one of the 55 old-site pages. */
   fromDrive?: boolean;
+}
+
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** Seconds. */
+  duration: number;
 }
 
 interface LegacyRecord {
@@ -78,6 +89,7 @@ function fromLegacy(r: LegacyRecord): Project {
     description: r.description,
     coverImageUrl: r.cover_image_url ? localAsset(r.cover_image_url) : null,
     galleryImageUrls: r.gallery_image_urls.map(localAsset),
+    videos: [],
     mapEmbedUrl: r.map_embed_url ?? null,
     partnerUrl: r.partner_url ?? null,
     partnerLogoUrl: r.partner_logo_url ? localAsset(r.partner_logo_url) : null,
@@ -90,6 +102,7 @@ function fromLegacy(r: LegacyRecord): Project {
 // under public/projects/drive/ (WebP with the srcset copies).
 interface DriveRecord extends LegacyRecord {
   featured?: boolean;
+  videos?: ProjectVideo[];
   protocol?: ProjectProtocol | null;
 }
 
@@ -113,6 +126,7 @@ function fromDrive(r: DriveRecord): Project {
     description: r.description,
     coverImageUrl: r.cover_image_url ? driveFile(r.id, r.cover_image_url) : null,
     galleryImageUrls: r.gallery_image_urls.map((p) => driveFile(r.id, p)),
+    videos: (r.videos ?? []).map((v) => ({ ...v, src: driveFile(r.id, v.src), poster: driveFile(r.id, v.poster) })),
     mapEmbedUrl: r.map_embed_url ?? null,
     partnerUrl: r.partner_url ?? null,
     partnerLogoUrl: null,
