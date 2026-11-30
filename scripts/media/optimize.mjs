@@ -29,7 +29,8 @@
 //     „artstroi-media v1 …“). The marker travels with the file (git, copies,
 //     Drive), needs no side list of hashes and is read by the same probe that
 //     gives the size, so a marked file is skipped, whatever its name or path;
-//   - a photo is skipped when its .webp is already there and not older.
+//   - a photo is skipped when its .webp is already there (an existing .webp
+//     is never overwritten; delete it to make a new one).
 // Guard: when the new video is not smaller and the input is already H.264
 // MP4 within the limits, the input's streams are kept (copied, only remuxed
 // with +faststart and the marker), so a well-made file never grows.
@@ -268,12 +269,13 @@ export async function cli(argv, log = console.log) {
         let row;
         if (kind === 'photo') {
           const target = join(outDir ?? dirname(file), `${name}.webp`);
-          const fresh = existsSync(target) && statSync(target).mtimeMs >= statSync(file).mtimeMs;
-          const out = join(dir, `${name}.webp`);
-          if (fresh && !dry) row = { after: statSync(target).size, result: 'skipped' };
+          // An existing x.webp is never overwritten: it may be a hand-made
+          // one the site already uses (public/hero/hero-poster.webp).
+          if (existsSync(target)) row = { after: statSync(target).size, result: 'skipped' };
           else {
+            const out = join(dir, `${name}.webp`);
             await optimizeImage(file, null, out, { variants: false });
-            row = { after: statSync(out).size, result: fresh ? 'skipped' : 'encoded' };
+            row = { after: statSync(out).size, result: 'encoded' };
           }
         } else {
           // x.mov → x.mp4: the .mov stays, so a made x.mp4 (marked, not
@@ -295,7 +297,7 @@ export async function cli(argv, log = console.log) {
   } finally {
     if (scratch) rmSync(scratch, { recursive: true, force: true });
   }
-  const label = { encoded: dry ? 'би станал' : 'направен', kept: 'оставен (входът е по-малък)', skipped: 'вече обработен' };
+  const label = { encoded: dry ? 'би станал' : 'направен', kept: 'оставен (входът е по-малък)', skipped: 'вече обработен (пропуснат)' };
   const w = Math.max(4, ...rows.map((r) => r.file.length));
   log(`${'файл'.padEnd(w)}  ${'преди'.padStart(9)}  ${'след'.padStart(9)}  ${'%'.padStart(5)}  резултат`);
   for (const r of rows) {
