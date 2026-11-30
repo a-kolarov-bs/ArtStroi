@@ -46,6 +46,10 @@ export const DRIVE_FOLDER_ID = '1pXALH0lKNeaUr8oyx1DFjbLex8E7ZYO1';
 export const CATEGORIES = ['Жилищни сгради', 'Хотели и туризъм', 'Обществени сгради', 'Инфраструктура', 'Паркове и детски площадки'];
 export const DEFAULT_CATEGORY = 'Жилищни сгради';
 const MIN_PHOTOS = 2;
+// GitHub refuses a push with a file over 100 MB; the commit holds everything,
+// so one such video would keep every new project off the site every day.
+const MAX_VIDEO_BYTES = 90 * 1024 * 1024;
+const VIDEO_TRIES = 3;
 
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 const GDOC_MIME = 'application/vnd.google-apps.document';
@@ -317,7 +321,7 @@ async function driveSource(rootId) {
     do {
       const q = new URLSearchParams({
         q: `'${parent}' in parents and trashed = false`,
-        fields: 'nextPageToken, files(id, name, mimeType, md5Checksum, modifiedTime)',
+        fields: 'nextPageToken, files(id, name, mimeType, md5Checksum, modifiedTime, size)',
         pageSize: '1000', supportsAllDrives: 'true', includeItemsFromAllDrives: 'true',
         ...(pageToken && { pageToken }),
       });
@@ -360,7 +364,7 @@ export function localSource(dir) {
       return [...subfolders, ...names.filter((n) => statSync(join(folder.path, n)).isFile()).map((n) => {
         const buf = readFileSync(join(folder.path, n));
         const ext = extname(n).toLowerCase();
-        return { id: `local:${folder.name}/${n}`, name: n, mimeType: IMAGE_EXT[ext] ?? VIDEO_EXT[ext] ?? null, md5Checksum: createHash('md5').update(buf).digest('hex'), path: join(folder.path, n) };
+        return { id: `local:${folder.name}/${n}`, name: n, mimeType: IMAGE_EXT[ext] ?? VIDEO_EXT[ext] ?? null, md5Checksum: createHash('md5').update(buf).digest('hex'), size: String(buf.length), path: join(folder.path, n) };
       })];
     },
     async download(file) { return readFileSync(file.path); },
@@ -430,8 +434,15 @@ export async function jevCategory(name, coverFile) {
  * for Drive. maxProjects / maxMinutes: stop cleanly after that many changed
  * projects or before starting a folder after that time; every finished
  * project is already written, the next run goes on with the rest.
+ * maxVideoBytes: no video file over it (GitHub refuses a push with a file
+ * over 100 MB); videoTries: runs a video may be stopped by the time limit
+ * before it is given up (until the file in Drive changes).
  */
-export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, maxProjects = Infinity, maxMinutes = Infinity } = {}) {
+export async function sync({
+  source, out = REPO, folderId = DRIVE_FOLDER_ID, maxProjects = Infinity, maxMinutes = Infinity,
+  maxVideoBytes = MAX_VIDEO_BYTES, videoTries = VIDEO_TRIES,
+} = {}) {
+  const pendingVideos = [];
   warnings.length = 0;
   const started = Date.now();
   const src = typeof source === 'string' ? localSource(source) : source ?? await driveSource(folderId);
@@ -480,6 +491,19 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
     save();
   }
   if (stoppedAt >= 0) console.log(`sync-drive: спрях на лимита; ${folders.length - stoppedAt} папки остават за следващия пуск`);
+
+  // Videos only now, after the photos of every folder (a long video never
+  // keeps the photos of the next folders off the site), the smallest first
+  // (one that does not fit keeps no shorter one waiting).
+  const live = pendingVideos.filter((j) => records.includes(j.rec));
+  for (const j of live) noteMissingVideos(j);
+  const videoJobs = live
+    .flatMap((j) => j.videos.map((f) => ({ ...j, f })))
+    .sort((a, b) => (Number(a.f.size) || Infinity) - (Number(b.f.size) || Infinity) || byName(a.f, b.f));
+  for (const job of videoJobs) {
+    await fillVideo(job);
+    save();
+  }
 
   async function syncFolder(folder) {
     const entries = (await src.files(folder)).filter((f) => !f.name.startsWith('.')).sort(byName);
@@ -576,7 +600,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
       warn(`„${folder.name}“: под ${MIN_PHOTOS} четими снимки; проектът чака`);
       return 0;
     }
-    await fillVideos(folder, rec, videos);
+    pendingVideos.push({ folder, rec, videos });
 
     if (fields) {
       const f = fields;
@@ -626,64 +650,85 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
   }
 
   /**
-   * Videos: after the photos, never the cover, not counted for MIN_PHOTOS.
-   * Same rules as the photos (new or changed only, nothing deleted). A video
-   * is downloaded to a temp file as it comes; one that does not fit in the
-   * time left is not started (or is stopped) and waits for the next run.
+   * Videos: after the photos of all folders, never the cover, not counted
+   * for MIN_PHOTOS. Same rules as the photos (new or changed only, nothing
+   * deleted). A video is downloaded to a temp file as it comes; one that does
+   * not fit in the time left is not started (or is stopped) and waits for the
+   * next run. A video that cannot be made under maxVideoBytes, or was stopped
+   * by the time limit in videoTries runs, is given up with one warning and
+   * remembered in drive_videos (failed: { version, reason, tries }), so it is
+   * not tried again every day; a new file in Drive (new version) is.
    */
-  async function fillVideos(folder, rec, videos) {
-    const had = rec.drive_videos ?? [];
-    const known = new Map(had.map((v) => [v.id, v]));
+  function noteMissingVideos({ folder, rec, videos }) {
     const listed = new Set(videos.map((f) => f.id));
-    for (const v of had) {
-      if (!listed.has(v.id)) warn(`„${folder.name}/${v.name}“ я няма в Drive; видеото остава на сайта`);
+    for (const v of rec.drive_videos ?? []) {
+      if (!listed.has(v.id) && v.video) warn(`„${folder.name}/${v.name}“ я няма в Drive; видеото остава на сайта`);
     }
-    let next = Math.max(0, ...had.map((v) => Number(v.video.match(/v(\d+)\.mp4$/)[1]))) + 1;
-    for (const f of videos) {
-      const old = known.get(f.id);
-      const version = fileVersion(f);
-      const video = old?.video ?? `/projects/drive/${rec.slug}/v${String(next).padStart(2, '0')}.mp4`;
-      const abs = join(publicDir, video);
-      if (old && old.version === version && existsSync(abs)) {
-        old.name = f.name;
-        continue;
-      }
-      const left = deadline - Date.now();
-      if (left <= 0) {
-        videosLeft++;
-        console.log(`  ${folder.name}/${f.name}: видеото остава за следващия пуск (лимит на времето)`);
-        continue;
-      }
-      const signal = Number.isFinite(left) ? AbortSignal.timeout(left) : undefined;
-      const tmp = mkdtempSync(join(tmpdir(), 'sync-video-'));
-      let made;
-      try {
-        const raw = join(tmp, `in${extname(f.name).toLowerCase() || '.mp4'}`);
-        if (src.downloadTo) await src.downloadTo(f, raw, signal);
-        else writeFileSync(raw, await src.download(f));
-        made = await optimizeVideo(raw, abs, { audio: true, signal });
-      } catch (e) {
-        if (signal?.aborted) {
-          videosLeft++;
-          console.log(`  ${folder.name}/${f.name}: видеото не стигна до лимита на времето; остава за следващия пуск`);
-        } else warn(`„${folder.name}/${f.name}“ не се чете като видео (${e.message}); пропуснато`);
-        continue;
-      } finally {
-        rmSync(tmp, { recursive: true, force: true });
-      }
-      videosWritten++;
-      const entry = { name: f.name, version, video, poster: video.replace(/\.mp4$/, '.webp'), width: made.width, height: made.height, duration: made.duration };
-      if (old) Object.assign(old, entry);
-      else {
-        had.push({ id: f.id, ...entry });
-        next++;
-      }
-      console.log(`  ${folder.name}/${f.name} → ${video} (${(made.before / 1048576).toFixed(1)} → ${(made.bytes / 1048576).toFixed(1)} MB)`);
+  }
+  async function fillVideo({ folder, rec, f }) {
+    const had = (rec.drive_videos ??= []);
+    const old = had.find((v) => v.id === f.id);
+    const version = fileVersion(f);
+    if (old?.video && old.version === version && existsSync(join(publicDir, old.video))) {
+      old.name = f.name;
+      return;
     }
-    if (!had.length) return;
-    had.sort(byName);
-    rec.drive_videos = had;
-    rec.videos = had.map((v) => ({ src: v.video, poster: v.poster, width: v.width, height: v.height, duration: v.duration }));
+    if (old?.failed?.version === version && (old.failed.reason === 'size' || old.failed.tries >= videoTries)) {
+      console.log(`  ${folder.name}/${f.name}: пропуснато (${old.failed.reason === 'size' ? 'твърде голямо' : 'не се побира в лимита на времето'}), докато файлът в Drive не се смени`);
+      return;
+    }
+    const left = deadline - Date.now();
+    if (left <= 0) {
+      videosLeft++;
+      console.log(`  ${folder.name}/${f.name}: видеото остава за следващия пуск (лимит на времето)`);
+      return;
+    }
+    // Remembered as failed; warns once: when it is given up.
+    const fail = (reason, message) => {
+      const tries = reason === 'time' && old?.failed?.reason === 'time' && old.failed.version === version ? old.failed.tries + 1 : 1;
+      const failed = { version, reason, ...(reason === 'time' && { tries }) };
+      if (old) Object.assign(old, { name: f.name, failed });
+      else had.push({ id: f.id, name: f.name, failed });
+      if (reason === 'size' || tries >= videoTries) warn(message(tries));
+      else videosLeft++;
+      publishVideos(rec);
+    };
+    const signal = Number.isFinite(left) ? AbortSignal.timeout(left) : undefined;
+    const tmp = mkdtempSync(join(tmpdir(), 'sync-video-'));
+    const n = Math.max(0, ...had.filter((v) => v.video).map((v) => Number(v.video.match(/v(\d+)\.mp4$/)[1]))) + 1;
+    const video = old?.video ?? `/projects/drive/${rec.slug}/v${String(n).padStart(2, '0')}.mp4`;
+    let made;
+    try {
+      const raw = join(tmp, `in${extname(f.name).toLowerCase() || '.mp4'}`);
+      if (src.downloadTo) await src.downloadTo(f, raw, signal);
+      else writeFileSync(raw, await src.download(f));
+      made = await optimizeVideo(raw, join(publicDir, video), { audio: true, signal, maxBytes: maxVideoBytes });
+    } catch (e) {
+      if (e.code === 'VIDEO_TOO_BIG') {
+        fail('size', () => `„${folder.name}/${f.name}“: видеото е твърде голямо за сайта (${e.message}); пропуснато, докато файлът в Drive не се смени. Качете по-кратко видео (до ~10 мин) или го разделете`);
+      } else if (signal?.aborted) {
+        console.log(`  ${folder.name}/${f.name}: видеото не стигна до лимита на времето; остава за следващия пуск`);
+        fail('time', (tries) => `„${folder.name}/${f.name}“: видеото не се побира в лимита на времето (${tries} пуска); пропуснато, докато файлът в Drive не се смени. Качете по-кратко видео`);
+      } else warn(`„${folder.name}/${f.name}“ не се чете като видео (${e.message}); пропуснато`);
+      return;
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+    videosWritten++;
+    const entry = { name: f.name, version, video, poster: video.replace(/\.mp4$/, '.webp'), width: made.width, height: made.height, duration: made.duration };
+    if (old) {
+      Object.assign(old, entry);
+      delete old.failed;
+    } else had.push({ id: f.id, ...entry });
+    publishVideos(rec);
+    console.log(`  ${folder.name}/${f.name} → ${video} (${(made.before / 1048576).toFixed(1)} → ${(made.bytes / 1048576).toFixed(1)} MB)`);
+  }
+  /** rec.videos (the page) from the made ones; no key while there are none. */
+  function publishVideos(rec) {
+    rec.drive_videos.sort(byName);
+    const made = rec.drive_videos.filter((v) => v.video);
+    if (made.length) rec.videos = made.map((v) => ({ src: v.video, poster: v.poster, width: v.width, height: v.height, duration: v.duration }));
+    else delete rec.videos;
   }
 
   // Stable key order, so the same data always gives the same text.
