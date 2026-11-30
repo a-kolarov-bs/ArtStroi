@@ -1,1 +1,3026 @@
-[]
+[
+  {
+    "id": 56,
+    "slug": "smolyan-nevyasta",
+    "title": "Смолян Невяста",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "Смолян Невяста",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/smolyan-nevyasta/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/smolyan-nevyasta/02.webp",
+      "/projects/drive/smolyan-nevyasta/03.webp",
+      "/projects/drive/smolyan-nevyasta/04.webp",
+      "/projects/drive/smolyan-nevyasta/05.webp",
+      "/projects/drive/smolyan-nevyasta/06.webp",
+      "/projects/drive/smolyan-nevyasta/07.webp",
+      "/projects/drive/smolyan-nevyasta/08.webp",
+      "/projects/drive/smolyan-nevyasta/09.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1DeXwdrJ9_OwvSd6b0qCPZ2eUe6KRIZMQ",
+    "drive_folder_name": "Смолян Невяста",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1NryuhztsvMDAE0EQkLcT1qqJRwdPLUaZ",
+        "name": "IMG_1692.JPG",
+        "version": "89947b2a5d9674e11ae9148004146d45",
+        "image": "/projects/drive/smolyan-nevyasta/01.webp"
+      },
+      {
+        "id": "1e7kq177WGY-3CkBnfLpmnCS4lRIhnWoI",
+        "name": "IMG_1693.JPG",
+        "version": "4de8ea9d9f7b44618b2d2bc4b2c86993",
+        "image": "/projects/drive/smolyan-nevyasta/02.webp"
+      },
+      {
+        "id": "1pVTOSSmMuybEprsyuRupLMWRP1ZLq0kG",
+        "name": "IMG_1695.JPG",
+        "version": "0ab015adaeccecfaf8d22879e4667f0d",
+        "image": "/projects/drive/smolyan-nevyasta/03.webp"
+      },
+      {
+        "id": "1oYuyvwA3WJv6wZ_bbn3CwxeIOJ2xX70w",
+        "name": "IMG_1697.JPG",
+        "version": "6c05ba07e6b17385d2f6abfd56ee3014",
+        "image": "/projects/drive/smolyan-nevyasta/04.webp"
+      },
+      {
+        "id": "1EYAc8lPGFqYzFL4xgR6TNwjnHzUCK0cw",
+        "name": "IMG_1698.JPG",
+        "version": "cf03c2fc0ab98152058427790ec406ff",
+        "image": "/projects/drive/smolyan-nevyasta/05.webp"
+      },
+      {
+        "id": "1Ss7pfuyhF99gMEAa_diBlja5pdPRukKR",
+        "name": "IMG_1699.JPG",
+        "version": "e57e7c9a40cdc73bae2d55a716ce4907",
+        "image": "/projects/drive/smolyan-nevyasta/06.webp"
+      },
+      {
+        "id": "1B3nTQd9yTWogZ_fL0U72cIOGPzpMXg01",
+        "name": "IMG_1701.JPG",
+        "version": "7d9e07ba224fcd9687556fbd3205b37a",
+        "image": "/projects/drive/smolyan-nevyasta/07.webp"
+      },
+      {
+        "id": "1TOEzlT_mZ5e7CLQdERaLidPPqZalXvrg",
+        "name": "IMG_1702.JPG",
+        "version": "08bf9eee75a206b1fc472a7201c86ee9",
+        "image": "/projects/drive/smolyan-nevyasta/08.webp"
+      },
+      {
+        "id": "1Kcedhx8qc23KtemoSHvX_oXusqBaICUy",
+        "name": "IMG_1703.JPG",
+        "version": "4a262b40e6f83d285fded44f3010fc18",
+        "image": "/projects/drive/smolyan-nevyasta/09.webp"
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "sofiya-boyana",
+    "title": "София, Бояна",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Бояна",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-boyana/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-boyana/02.webp",
+      "/projects/drive/sofiya-boyana/03.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "17kUM8cYC8ao_RdOkeYAj2b0-oc-POUMD",
+    "drive_folder_name": "София, Бояна",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1SG5ZS4eLKTk1IxlgyZAdXXDyv_OUZoap",
+        "name": "IMG_2715.HEIC",
+        "version": "a17989218d87b170d9d1fa020591660a",
+        "image": "/projects/drive/sofiya-boyana/01.webp"
+      },
+      {
+        "id": "1ErdU7tJDmUAd-YQVQt-Ceb7myzOvVNB-",
+        "name": "IMG_2856.HEIC",
+        "version": "5cd59d20b80ff44706562e059bfb9fcc",
+        "image": "/projects/drive/sofiya-boyana/02.webp"
+      },
+      {
+        "id": "19cleF5FiXdYbXZFCdpPUPZfT3A8ZMx_r",
+        "name": "IMG_2864.HEIC",
+        "version": "9b4499eeafc88577fe4f86c02b588172",
+        "image": "/projects/drive/sofiya-boyana/03.webp"
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "sofiya-dg-slaviya",
+    "title": "София, ДГ Славия",
+    "category": "Обществени сгради",
+    "category_source": "jev",
+    "location": "София, ДГ Славия",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-dg-slaviya/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-dg-slaviya/02.webp",
+      "/projects/drive/sofiya-dg-slaviya/03.webp",
+      "/projects/drive/sofiya-dg-slaviya/04.webp",
+      "/projects/drive/sofiya-dg-slaviya/05.webp",
+      "/projects/drive/sofiya-dg-slaviya/06.webp",
+      "/projects/drive/sofiya-dg-slaviya/07.webp",
+      "/projects/drive/sofiya-dg-slaviya/08.webp",
+      "/projects/drive/sofiya-dg-slaviya/09.webp",
+      "/projects/drive/sofiya-dg-slaviya/10.webp",
+      "/projects/drive/sofiya-dg-slaviya/11.webp",
+      "/projects/drive/sofiya-dg-slaviya/12.webp",
+      "/projects/drive/sofiya-dg-slaviya/13.webp",
+      "/projects/drive/sofiya-dg-slaviya/14.webp",
+      "/projects/drive/sofiya-dg-slaviya/15.webp",
+      "/projects/drive/sofiya-dg-slaviya/16.webp",
+      "/projects/drive/sofiya-dg-slaviya/17.webp",
+      "/projects/drive/sofiya-dg-slaviya/18.webp",
+      "/projects/drive/sofiya-dg-slaviya/19.webp",
+      "/projects/drive/sofiya-dg-slaviya/20.webp",
+      "/projects/drive/sofiya-dg-slaviya/21.webp",
+      "/projects/drive/sofiya-dg-slaviya/22.webp",
+      "/projects/drive/sofiya-dg-slaviya/23.webp",
+      "/projects/drive/sofiya-dg-slaviya/24.webp",
+      "/projects/drive/sofiya-dg-slaviya/25.webp",
+      "/projects/drive/sofiya-dg-slaviya/26.webp",
+      "/projects/drive/sofiya-dg-slaviya/27.webp",
+      "/projects/drive/sofiya-dg-slaviya/28.webp",
+      "/projects/drive/sofiya-dg-slaviya/29.webp",
+      "/projects/drive/sofiya-dg-slaviya/30.webp",
+      "/projects/drive/sofiya-dg-slaviya/31.webp",
+      "/projects/drive/sofiya-dg-slaviya/32.webp",
+      "/projects/drive/sofiya-dg-slaviya/33.webp",
+      "/projects/drive/sofiya-dg-slaviya/34.webp",
+      "/projects/drive/sofiya-dg-slaviya/35.webp",
+      "/projects/drive/sofiya-dg-slaviya/36.webp",
+      "/projects/drive/sofiya-dg-slaviya/37.webp",
+      "/projects/drive/sofiya-dg-slaviya/38.webp",
+      "/projects/drive/sofiya-dg-slaviya/39.webp",
+      "/projects/drive/sofiya-dg-slaviya/40.webp",
+      "/projects/drive/sofiya-dg-slaviya/41.webp",
+      "/projects/drive/sofiya-dg-slaviya/42.webp",
+      "/projects/drive/sofiya-dg-slaviya/43.webp",
+      "/projects/drive/sofiya-dg-slaviya/44.webp",
+      "/projects/drive/sofiya-dg-slaviya/45.webp",
+      "/projects/drive/sofiya-dg-slaviya/46.webp",
+      "/projects/drive/sofiya-dg-slaviya/47.webp",
+      "/projects/drive/sofiya-dg-slaviya/48.webp",
+      "/projects/drive/sofiya-dg-slaviya/49.webp",
+      "/projects/drive/sofiya-dg-slaviya/50.webp",
+      "/projects/drive/sofiya-dg-slaviya/51.webp",
+      "/projects/drive/sofiya-dg-slaviya/52.webp",
+      "/projects/drive/sofiya-dg-slaviya/53.webp",
+      "/projects/drive/sofiya-dg-slaviya/54.webp",
+      "/projects/drive/sofiya-dg-slaviya/55.webp",
+      "/projects/drive/sofiya-dg-slaviya/56.webp",
+      "/projects/drive/sofiya-dg-slaviya/57.webp",
+      "/projects/drive/sofiya-dg-slaviya/58.webp",
+      "/projects/drive/sofiya-dg-slaviya/59.webp",
+      "/projects/drive/sofiya-dg-slaviya/60.webp",
+      "/projects/drive/sofiya-dg-slaviya/61.webp",
+      "/projects/drive/sofiya-dg-slaviya/62.webp",
+      "/projects/drive/sofiya-dg-slaviya/63.webp",
+      "/projects/drive/sofiya-dg-slaviya/64.webp",
+      "/projects/drive/sofiya-dg-slaviya/65.webp",
+      "/projects/drive/sofiya-dg-slaviya/66.webp",
+      "/projects/drive/sofiya-dg-slaviya/67.webp",
+      "/projects/drive/sofiya-dg-slaviya/68.webp",
+      "/projects/drive/sofiya-dg-slaviya/69.webp",
+      "/projects/drive/sofiya-dg-slaviya/70.webp",
+      "/projects/drive/sofiya-dg-slaviya/71.webp",
+      "/projects/drive/sofiya-dg-slaviya/72.webp",
+      "/projects/drive/sofiya-dg-slaviya/73.webp",
+      "/projects/drive/sofiya-dg-slaviya/74.webp",
+      "/projects/drive/sofiya-dg-slaviya/75.webp",
+      "/projects/drive/sofiya-dg-slaviya/76.webp",
+      "/projects/drive/sofiya-dg-slaviya/77.webp",
+      "/projects/drive/sofiya-dg-slaviya/78.webp",
+      "/projects/drive/sofiya-dg-slaviya/79.webp",
+      "/projects/drive/sofiya-dg-slaviya/80.webp",
+      "/projects/drive/sofiya-dg-slaviya/81.webp",
+      "/projects/drive/sofiya-dg-slaviya/82.webp",
+      "/projects/drive/sofiya-dg-slaviya/83.webp",
+      "/projects/drive/sofiya-dg-slaviya/84.webp",
+      "/projects/drive/sofiya-dg-slaviya/85.webp",
+      "/projects/drive/sofiya-dg-slaviya/86.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1WDudeVvksH87dGyzMeUPpRHpdB0a0-pn",
+    "drive_folder_name": "София, ДГ Славия",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "12CxOtx6FLhEr9kbhdZshjeYcUrZoO8iJ",
+        "name": "IMG_0352.HEIC",
+        "version": "bd917ee867cbc578ca31fea7fe98c026",
+        "image": "/projects/drive/sofiya-dg-slaviya/01.webp"
+      },
+      {
+        "id": "1sj-StsIUqVxVhnZGmaHfdpeQISv2wKGD",
+        "name": "IMG_0575.HEIC",
+        "version": "2ab1657d83082dca8feee135a0878ea3",
+        "image": "/projects/drive/sofiya-dg-slaviya/02.webp"
+      },
+      {
+        "id": "1NaLH3Nn0_NL2YbOzpX-nT-p7zfnxCZNz",
+        "name": "IMG_0576.HEIC",
+        "version": "83908bc80ef9b829d8e8422088c797cd",
+        "image": "/projects/drive/sofiya-dg-slaviya/03.webp"
+      },
+      {
+        "id": "16WeubH47FZn3WtbKLm2to22f-O5vJrcx",
+        "name": "IMG_0577.HEIC",
+        "version": "248a8b2e86506a0e1012cd94e86b508a",
+        "image": "/projects/drive/sofiya-dg-slaviya/04.webp"
+      },
+      {
+        "id": "19jw_1aS5OpHHMMWyeaQLqejTy0CAycBw",
+        "name": "IMG_0845.HEIC",
+        "version": "b9244108542ccad0fe13b85bb1a01cd4",
+        "image": "/projects/drive/sofiya-dg-slaviya/05.webp"
+      },
+      {
+        "id": "16Tq_QRrQGeXx8SzHPwsOvG1dGzGXvM3g",
+        "name": "IMG_0904.HEIC",
+        "version": "a5111aaef919de7f64fb0d1ad4fedbc5",
+        "image": "/projects/drive/sofiya-dg-slaviya/06.webp"
+      },
+      {
+        "id": "1x6kUkSi436NM6Ln71qrCScYkDeSLtBJl",
+        "name": "IMG_0906.HEIC",
+        "version": "873d4046251431dba8fec9e99525b0d9",
+        "image": "/projects/drive/sofiya-dg-slaviya/07.webp"
+      },
+      {
+        "id": "1wSyyV68zuWmsU-_7NCHb4eSHdM9tyRuf",
+        "name": "IMG_0937.HEIC",
+        "version": "8f0b2ce8365449aef33294c6bb1f7ffe",
+        "image": "/projects/drive/sofiya-dg-slaviya/08.webp"
+      },
+      {
+        "id": "18GSMOTbu5N5jp55Sm81vXaw8gVDPwIuQ",
+        "name": "IMG_0954.HEIC",
+        "version": "6b488928f383aa55d6cd543b2273a761",
+        "image": "/projects/drive/sofiya-dg-slaviya/09.webp"
+      },
+      {
+        "id": "1z4Lse8QwR-bhrDLnXrQU8Skl_yIgIsS5",
+        "name": "IMG_0979.HEIC",
+        "version": "3f0cebcb82db74a78aa0a0b2e581cdb0",
+        "image": "/projects/drive/sofiya-dg-slaviya/10.webp"
+      },
+      {
+        "id": "1LVn6BMLMzVDERl0IlgDdcjG41zkbMY5m",
+        "name": "IMG_1013.HEIC",
+        "version": "c7e1c908cf054335b484dfd82478c587",
+        "image": "/projects/drive/sofiya-dg-slaviya/11.webp"
+      },
+      {
+        "id": "1VSD9yKhDYXCl8fgOZWc8r-grvvc7vshm",
+        "name": "IMG_1035.HEIC",
+        "version": "a1f0c3cf405245046ad633655a4b2433",
+        "image": "/projects/drive/sofiya-dg-slaviya/12.webp"
+      },
+      {
+        "id": "1BiXzdZBe_Hz_Tp9Wr_1fPcvm-3GukENq",
+        "name": "IMG_1081.HEIC",
+        "version": "110dcd79e551ea2f1e91a0d7037f5985",
+        "image": "/projects/drive/sofiya-dg-slaviya/13.webp"
+      },
+      {
+        "id": "1mNnypKmFPcbJjH8jFLKAnzbtgA4CNezD",
+        "name": "IMG_1098.HEIC",
+        "version": "3042d4af6fa1a9bd4b54d8491132448f",
+        "image": "/projects/drive/sofiya-dg-slaviya/14.webp"
+      },
+      {
+        "id": "1VALQwHyHFh9B_HlXG_gMCZkLljVwNX0f",
+        "name": "IMG_1375.HEIC",
+        "version": "9f9dd740d2e639cc29cb12eda7de94ed",
+        "image": "/projects/drive/sofiya-dg-slaviya/15.webp"
+      },
+      {
+        "id": "1MhMT39hKf2xs0vC19MpmLhe8NIXsxkVR",
+        "name": "IMG_1377.HEIC",
+        "version": "3f603c81aea85dd072e282e00682620f",
+        "image": "/projects/drive/sofiya-dg-slaviya/16.webp"
+      },
+      {
+        "id": "1kFpm3GwEMGI74R_cDxhquZ8XTjHy0c53",
+        "name": "IMG_1378.HEIC",
+        "version": "acb1d28ddb933d826cebc2c6af5b0c34",
+        "image": "/projects/drive/sofiya-dg-slaviya/17.webp"
+      },
+      {
+        "id": "17OdxaB3gJV9V2vqY-Mq8i3EQtZ6vt8m3",
+        "name": "IMG_1561.HEIC",
+        "version": "d2f89a10dacccfc18bb4dc3951ae7d64",
+        "image": "/projects/drive/sofiya-dg-slaviya/18.webp"
+      },
+      {
+        "id": "1IQZGD3PGczdrrX8VVu9PEscprCYB5-8o",
+        "name": "IMG_1562.HEIC",
+        "version": "f5df8bf129459e947a080b006460cb63",
+        "image": "/projects/drive/sofiya-dg-slaviya/19.webp"
+      },
+      {
+        "id": "1BrWLC9H83VHlXKPCc4wKexoT1eLys2ZA",
+        "name": "IMG_1563.HEIC",
+        "version": "600c94b6d32f5ca6c3598789785877e4",
+        "image": "/projects/drive/sofiya-dg-slaviya/20.webp"
+      },
+      {
+        "id": "12YOirLyukNwvUs7gD8Pu7pHL-nQhARCB",
+        "name": "IMG_1732.HEIC",
+        "version": "b58177aed9d529bde4ee0697241928c7",
+        "image": "/projects/drive/sofiya-dg-slaviya/21.webp"
+      },
+      {
+        "id": "1lY4Aks7yGlIf7Hcnjc5nN_35Y-D3og3s",
+        "name": "IMG_1733.HEIC",
+        "version": "b76fb883cd09ceb1ce0f7b78c7953f45",
+        "image": "/projects/drive/sofiya-dg-slaviya/22.webp"
+      },
+      {
+        "id": "1vDJKuCfZEzTWkRC-Q0Ec9rK4NjyOfoHh",
+        "name": "IMG_1735.HEIC",
+        "version": "a621cf6bbc58ee0b0e48e288307267b8",
+        "image": "/projects/drive/sofiya-dg-slaviya/23.webp"
+      },
+      {
+        "id": "1fUuke0MJBHh0hc0N8EAyDT2gXWWv5ro8",
+        "name": "IMG_1736.HEIC",
+        "version": "0271ac1a3b7f8945a0c4a7ecf2084aa9",
+        "image": "/projects/drive/sofiya-dg-slaviya/24.webp"
+      },
+      {
+        "id": "1NF1LLPtKzrDdrP8TDXSTlLJd4zpXAagc",
+        "name": "IMG_1737.HEIC",
+        "version": "a91aeaa9d50013580bec7ab5cd7656de",
+        "image": "/projects/drive/sofiya-dg-slaviya/25.webp"
+      },
+      {
+        "id": "1hu-p22pdDdqlrS89pRcHYwKaSUaWRLp3",
+        "name": "IMG_1738.HEIC",
+        "version": "2595eab67fe720f2a45fc93ff0296eae",
+        "image": "/projects/drive/sofiya-dg-slaviya/26.webp"
+      },
+      {
+        "id": "1oPq-c8Qsq5bQ0KYcRylpKSLeZ8k6W3Y9",
+        "name": "IMG_1739.HEIC",
+        "version": "9efc85f3d88ccc187fd5deea69d14a68",
+        "image": "/projects/drive/sofiya-dg-slaviya/27.webp"
+      },
+      {
+        "id": "1sM2QZ9iOztKlW-f70ILXKLz_FIERrnT_",
+        "name": "IMG_1793.HEIC",
+        "version": "ad96a987c502641e6fe42e01ed5fe2c6",
+        "image": "/projects/drive/sofiya-dg-slaviya/28.webp"
+      },
+      {
+        "id": "1AhooEo1lOGi6SLJhUjvDvhc89XRHY5Ic",
+        "name": "IMG_1824.HEIC",
+        "version": "2156c03e5f9eb004b0a077315a0c7285",
+        "image": "/projects/drive/sofiya-dg-slaviya/29.webp"
+      },
+      {
+        "id": "1FpQsYOWsAGnCr-__fbC9vwJTc53jufqb",
+        "name": "IMG_1825.HEIC",
+        "version": "1e4d0531ab6c6001e5494f9c3bee8ce6",
+        "image": "/projects/drive/sofiya-dg-slaviya/30.webp"
+      },
+      {
+        "id": "1J4ZkOWffFTX732gmFYvCYQYKkvSn4JtN",
+        "name": "IMG_1827.HEIC",
+        "version": "3fbe3926c35760968594c5fdbe6f3a67",
+        "image": "/projects/drive/sofiya-dg-slaviya/31.webp"
+      },
+      {
+        "id": "1H_yvaJZuV7D9t4jYuBraL88ApBcvKljH",
+        "name": "IMG_1829.HEIC",
+        "version": "eaa6a28f0c2f5fa351b877a6f159c713",
+        "image": "/projects/drive/sofiya-dg-slaviya/32.webp"
+      },
+      {
+        "id": "1A73r9y9oBz0XjvPEKLG4AC2Thyv1V00f",
+        "name": "IMG_1846.HEIC",
+        "version": "6e57bf0d2244cd555906fbe88a986380",
+        "image": "/projects/drive/sofiya-dg-slaviya/33.webp"
+      },
+      {
+        "id": "1zs2GQPmOtQxoJ2n_IxBFglhMmsXUvMFy",
+        "name": "IMG_1852.HEIC",
+        "version": "e44b5e8ab4016f5aa147265d3a1dd676",
+        "image": "/projects/drive/sofiya-dg-slaviya/34.webp"
+      },
+      {
+        "id": "19jrS45WKXRLJwI6CRDwYCiBrpyqSYS8P",
+        "name": "IMG_2510.HEIC",
+        "version": "749392579588ed26c2e461dced9f70d4",
+        "image": "/projects/drive/sofiya-dg-slaviya/35.webp"
+      },
+      {
+        "id": "1U6y_4xMdrIv9Axl-qEPn0u681PPpEbDO",
+        "name": "IMG_2511.HEIC",
+        "version": "4e55c5fbce1bfbf217930d8d1f7f4cd5",
+        "image": "/projects/drive/sofiya-dg-slaviya/36.webp"
+      },
+      {
+        "id": "1c2QHSVFrFKlfBpTr5gNlrb0cki9ZLE8h",
+        "name": "IMG_2513.HEIC",
+        "version": "3edc7acf0604c466754cf70f9406f385",
+        "image": "/projects/drive/sofiya-dg-slaviya/37.webp"
+      },
+      {
+        "id": "1F17uc-gcf0y49-nHPkY1FE_yvIeK09Nf",
+        "name": "IMG_2529.HEIC",
+        "version": "5f9b1937671296e61c85e92bac6b4bb3",
+        "image": "/projects/drive/sofiya-dg-slaviya/38.webp"
+      },
+      {
+        "id": "1j2V2HB2H3xnCBXNEHSw748WTWCJvRY4F",
+        "name": "IMG_2555.HEIC",
+        "version": "778c434ebf0e31a6023242228c3670bc",
+        "image": "/projects/drive/sofiya-dg-slaviya/39.webp"
+      },
+      {
+        "id": "12ynJztWihRr4ZSJXFjwbQtnki9x84nX9",
+        "name": "IMG_2576.HEIC",
+        "version": "ad03336a91315b2755af1eea596aee03",
+        "image": "/projects/drive/sofiya-dg-slaviya/40.webp"
+      },
+      {
+        "id": "1JzuL8eTcA9ujGD4ww2yoTyo0A1XM4uKL",
+        "name": "IMG_2601.HEIC",
+        "version": "46bd8ae7fa32ee01cdbe2393b3e6f53c",
+        "image": "/projects/drive/sofiya-dg-slaviya/41.webp"
+      },
+      {
+        "id": "1mpRm7b-Xrp58QweFyjk7XOLULxRsrR8N",
+        "name": "IMG_2603.HEIC",
+        "version": "4f2c2fe747119eea0ab4d0f476ffb7fe",
+        "image": "/projects/drive/sofiya-dg-slaviya/42.webp"
+      },
+      {
+        "id": "1hC_GX-SJJgrb50VgufSB31HlREgSe9kl",
+        "name": "IMG_2604.HEIC",
+        "version": "3b83783ba87f2c85f3c30fb78ca622a9",
+        "image": "/projects/drive/sofiya-dg-slaviya/43.webp"
+      },
+      {
+        "id": "1ARxZEIlP_QTiOOLWIMqsxVysrE-l5O9L",
+        "name": "IMG_2629.HEIC",
+        "version": "e69f4ab23679c0e8e50e3977ffe7c526",
+        "image": "/projects/drive/sofiya-dg-slaviya/44.webp"
+      },
+      {
+        "id": "1BNOxZ6819crNVWvq8m-lWS0VtHF59W7G",
+        "name": "IMG_2635.HEIC",
+        "version": "0a8aa969c63ff3702ec19d11f20038ab",
+        "image": "/projects/drive/sofiya-dg-slaviya/45.webp"
+      },
+      {
+        "id": "1lQNH6_nGVIA2nWuRM9yzLhimoliOJoQb",
+        "name": "IMG_2636.HEIC",
+        "version": "f3ff5ddc18311902441a85033a8865fe",
+        "image": "/projects/drive/sofiya-dg-slaviya/46.webp"
+      },
+      {
+        "id": "1qe_v0erQqTPoOH7bPCNqPE2T-45k4Iee",
+        "name": "IMG_2740.HEIC",
+        "version": "9c6175680dd169b3f43a87de1a1b8add",
+        "image": "/projects/drive/sofiya-dg-slaviya/47.webp"
+      },
+      {
+        "id": "1a079SS27iHFbcBgFkZbXFX02dTyeZ3bK",
+        "name": "IMG_2743.HEIC",
+        "version": "3c46f0e09531b29f35137099777f0f6c",
+        "image": "/projects/drive/sofiya-dg-slaviya/48.webp"
+      },
+      {
+        "id": "1tgUhI8buVW3ufIZ-gHXZfcgrEU2O5WhU",
+        "name": "IMG_2814.HEIC",
+        "version": "3ac17605ac8b7af5f3591128f0dd3744",
+        "image": "/projects/drive/sofiya-dg-slaviya/49.webp"
+      },
+      {
+        "id": "1kE5AhPqA2Fto7x54bFaQUQiyHMRp4iAY",
+        "name": "IMG_2815.HEIC",
+        "version": "b8c3b576fde2a7268a68bcfa76ae6b0e",
+        "image": "/projects/drive/sofiya-dg-slaviya/50.webp"
+      },
+      {
+        "id": "1Zeb4CZOKSfGqGV27MJ2V6uYO5ot1EPqU",
+        "name": "IMG_3053.HEIC",
+        "version": "7b37acdd9687e2c078f66f8c81e21824",
+        "image": "/projects/drive/sofiya-dg-slaviya/51.webp"
+      },
+      {
+        "id": "13Q0NLmHJyvl6fHJAZz7KLaNtHzH9-vnI",
+        "name": "IMG_3054.HEIC",
+        "version": "0880bdfd39c8ef2f610d83d0b0124aac",
+        "image": "/projects/drive/sofiya-dg-slaviya/52.webp"
+      },
+      {
+        "id": "10QF5NFb23pvIvFLVvVCa-vMDMRqj2J2P",
+        "name": "IMG_3060.HEIC",
+        "version": "782543f043018f714d08bacad60c445b",
+        "image": "/projects/drive/sofiya-dg-slaviya/53.webp"
+      },
+      {
+        "id": "1sfqF1ZPkNHtz9twujht0083wfGLi-xNi",
+        "name": "IMG_3061.HEIC",
+        "version": "771769bd9609342e273523c7bccc60bc",
+        "image": "/projects/drive/sofiya-dg-slaviya/54.webp"
+      },
+      {
+        "id": "1CsCMGcJMj1nD5yjB_OPEriQxwB-rMjSt",
+        "name": "IMG_3072.HEIC",
+        "version": "6e80633c20ac780132a51837d075f3e9",
+        "image": "/projects/drive/sofiya-dg-slaviya/55.webp"
+      },
+      {
+        "id": "1TFr6xKYe8uGYSMb-RPRwoPoB2gJeRT69",
+        "name": "IMG_3073.HEIC",
+        "version": "57f107e36484afedf75236f65c09499d",
+        "image": "/projects/drive/sofiya-dg-slaviya/56.webp"
+      },
+      {
+        "id": "1DedHcpNV8-eDEaDFijgWV7E94Rj8oFJe",
+        "name": "IMG_3086.JPG",
+        "version": "d432b127d1c2766416e7b8cb86439ebb",
+        "image": "/projects/drive/sofiya-dg-slaviya/57.webp"
+      },
+      {
+        "id": "1DARbsz-Rq4kUOm_OGYd9Nzl1tpXkiRW9",
+        "name": "IMG_3087.JPG",
+        "version": "215d5f3af363aabb5af9d2319a00279b",
+        "image": "/projects/drive/sofiya-dg-slaviya/58.webp"
+      },
+      {
+        "id": "1O1Ok-Xg1Gr9cIoRAQoGBZICHbqvH8BAV",
+        "name": "IMG_3088.JPG",
+        "version": "5fea4ee236628f8f74ca1a3260a026ff",
+        "image": "/projects/drive/sofiya-dg-slaviya/59.webp"
+      },
+      {
+        "id": "1VH-sEIQkUDl_eqphVKRZsEv_IYo7_4r-",
+        "name": "IMG_3089.JPG",
+        "version": "bf0bcd1fb714da59ba1ec65b66a6c309",
+        "image": "/projects/drive/sofiya-dg-slaviya/60.webp"
+      },
+      {
+        "id": "1xF-7pWr6V4f7lI6iu3ObPPGYulqKy1-D",
+        "name": "IMG_3090.JPG",
+        "version": "af830d9740a5ba45752ae01ba45861f0",
+        "image": "/projects/drive/sofiya-dg-slaviya/61.webp"
+      },
+      {
+        "id": "1Ine3gZKeA-AUsYzO3MAT0oDy172e3UTv",
+        "name": "IMG_3091.JPG",
+        "version": "3a2e0bb067aab8084d15f207a95541c4",
+        "image": "/projects/drive/sofiya-dg-slaviya/62.webp"
+      },
+      {
+        "id": "1PWN-wh4ERX-9uZ5DImRB6in5hAu1vqAy",
+        "name": "IMG_3092.JPG",
+        "version": "e615d072757be0a8c112036245b2c424",
+        "image": "/projects/drive/sofiya-dg-slaviya/63.webp"
+      },
+      {
+        "id": "1nOHvFml7PYYyErOKDaP4qB_1F9Pn1ul4",
+        "name": "IMG_3093.JPG",
+        "version": "59195d2d1e1885ceb22118284a1937e9",
+        "image": "/projects/drive/sofiya-dg-slaviya/64.webp"
+      },
+      {
+        "id": "193LzJO2xJ2Or_SwkCVrEWZucxuX0Q0RC",
+        "name": "IMG_3094.JPG",
+        "version": "d58dd0c7de50c4ccbfc858ef4b672d06",
+        "image": "/projects/drive/sofiya-dg-slaviya/65.webp"
+      },
+      {
+        "id": "1rKmwH-Ps6GPSLMBtM83YF7Unw_x8Q8EH",
+        "name": "IMG_3095.JPG",
+        "version": "2c37f8262f15f3e52934ae1169bce84d",
+        "image": "/projects/drive/sofiya-dg-slaviya/66.webp"
+      },
+      {
+        "id": "1HGHS3ILrKHweied5kZna2qcNARcCFslO",
+        "name": "IMG_3096.JPG",
+        "version": "b9eef74696cec0a4018b840ab16e452b",
+        "image": "/projects/drive/sofiya-dg-slaviya/67.webp"
+      },
+      {
+        "id": "1j5crnsYD0GLxC2qowjzyM67LSu8z6sf7",
+        "name": "IMG_3108.JPG",
+        "version": "0ddedef36ca26e42eadcca8f4c40666d",
+        "image": "/projects/drive/sofiya-dg-slaviya/68.webp"
+      },
+      {
+        "id": "1ZqjFmHJFKvFVAVlaI1Qhsk1r1NxG6RJ_",
+        "name": "IMG_3109.JPG",
+        "version": "fdc658beceee1ef0ba29e3d4b7e68c3a",
+        "image": "/projects/drive/sofiya-dg-slaviya/69.webp"
+      },
+      {
+        "id": "1V0l0ggwdx9oy_PChinMsaohy1VdHwipE",
+        "name": "IMG_3110.JPG",
+        "version": "50fa2ebd0bd98889c2c5ecdc65bfa2ff",
+        "image": "/projects/drive/sofiya-dg-slaviya/70.webp"
+      },
+      {
+        "id": "1X37zkQzGo-eY2Lxw6edRlMFCSU3FZwBg",
+        "name": "IMG_3111.JPG",
+        "version": "bca1aae417d65f49cf7b551ccf439ca3",
+        "image": "/projects/drive/sofiya-dg-slaviya/71.webp"
+      },
+      {
+        "id": "1LIcvxiXD1bi5KpuV6kRZMmMFrCggos8g",
+        "name": "IMG_3112.JPG",
+        "version": "8a466ecb28f3785864d3f0d4e19432fa",
+        "image": "/projects/drive/sofiya-dg-slaviya/72.webp"
+      },
+      {
+        "id": "1nPfHJWeAMwEbK4TqlIejo1Z8idCeY1nh",
+        "name": "IMG_3158.HEIC",
+        "version": "883b58aeb03bbebc568e8bc3f6be42e1",
+        "image": "/projects/drive/sofiya-dg-slaviya/73.webp"
+      },
+      {
+        "id": "1-3OnLyodu6xsk4hvBq3jITM8tn_qemzU",
+        "name": "IMG_3159.HEIC",
+        "version": "e2f8758254ecee2006f9a70331397314",
+        "image": "/projects/drive/sofiya-dg-slaviya/74.webp"
+      },
+      {
+        "id": "1hgdw5JpZCwkbNG9-7BV-Vw_cgb1qJups",
+        "name": "IMG_3161.HEIC",
+        "version": "81971dd46dadecd2dfd00bc6d73e14c8",
+        "image": "/projects/drive/sofiya-dg-slaviya/75.webp"
+      },
+      {
+        "id": "12Yo6tc1YFRUs6nPEw-F9wk6qDlKz1zrQ",
+        "name": "IMG_3162.HEIC",
+        "version": "cbf15a8ada0296897ce8e024878900fd",
+        "image": "/projects/drive/sofiya-dg-slaviya/76.webp"
+      },
+      {
+        "id": "1GnJ9mdyYeRP99nCivNBN8G0FUDndxc3h",
+        "name": "IMG_3163.HEIC",
+        "version": "d284eddef06991507a9a1682c91e3e96",
+        "image": "/projects/drive/sofiya-dg-slaviya/77.webp"
+      },
+      {
+        "id": "1KodzEsQKt7hv-p6eYFgV166ARKk3d6rl",
+        "name": "IMG_3164.HEIC",
+        "version": "9f19864fdf0966a0cbdd8f71f3c51188",
+        "image": "/projects/drive/sofiya-dg-slaviya/78.webp"
+      },
+      {
+        "id": "15vg-vdlwJsH4Q-beCJTlUYxt51UwAzmU",
+        "name": "IMG_3167.HEIC",
+        "version": "d167db31f361fcbb7db2bad2852b3ad1",
+        "image": "/projects/drive/sofiya-dg-slaviya/79.webp"
+      },
+      {
+        "id": "11IwCM6TezY6CJQZa6TQufTC97tk1qc52",
+        "name": "IMG_3168.HEIC",
+        "version": "ab5893674958a5595ce024f270ff710a",
+        "image": "/projects/drive/sofiya-dg-slaviya/80.webp"
+      },
+      {
+        "id": "1cBi2bFpR7Fk7-fuz2JfIbnIxkMsIXwoL",
+        "name": "IMG_3218.HEIC",
+        "version": "ae00a2b6a847f144818d2a55befbbb0f",
+        "image": "/projects/drive/sofiya-dg-slaviya/81.webp"
+      },
+      {
+        "id": "1Jqx8_yTSEI7jYLp53sl33FSCRbxiVFmg",
+        "name": "IMG_3219.HEIC",
+        "version": "07dd22458a1103dca3cab4ce8ac50cac",
+        "image": "/projects/drive/sofiya-dg-slaviya/82.webp"
+      },
+      {
+        "id": "1WqX4sqD2dSqT3MJ2PnWic64Fs4ldxtSJ",
+        "name": "IMG_3220.HEIC",
+        "version": "4f637c8d12ea0b3fcead22f0e13a290a",
+        "image": "/projects/drive/sofiya-dg-slaviya/83.webp"
+      },
+      {
+        "id": "1cUA4n2zLi69S4DLbjDM3AyLrbbeC1U9C",
+        "name": "IMG_3242.HEIC",
+        "version": "8bd8d031b5432167725e203d75654f44",
+        "image": "/projects/drive/sofiya-dg-slaviya/84.webp"
+      },
+      {
+        "id": "106kPBo7QiQCtLgYjvMZ6qftIgzem8wTa",
+        "name": "IMG_3243.HEIC",
+        "version": "97ce605acb14f24efd089b7e0650d694",
+        "image": "/projects/drive/sofiya-dg-slaviya/85.webp"
+      },
+      {
+        "id": "1U6LChjUuj8YsV18XbUWXso2JRjugrqF4",
+        "name": "IMG_3245.HEIC",
+        "version": "98767d4e997d02db291397595d921339",
+        "image": "/projects/drive/sofiya-dg-slaviya/86.webp"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "sofiya-malinova-dolina",
+    "title": "София, Малинова Долина",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Малинова Долина",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-malinova-dolina/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-malinova-dolina/02.webp",
+      "/projects/drive/sofiya-malinova-dolina/03.webp",
+      "/projects/drive/sofiya-malinova-dolina/04.webp",
+      "/projects/drive/sofiya-malinova-dolina/05.webp",
+      "/projects/drive/sofiya-malinova-dolina/06.webp",
+      "/projects/drive/sofiya-malinova-dolina/07.webp",
+      "/projects/drive/sofiya-malinova-dolina/08.webp",
+      "/projects/drive/sofiya-malinova-dolina/09.webp",
+      "/projects/drive/sofiya-malinova-dolina/10.webp",
+      "/projects/drive/sofiya-malinova-dolina/11.webp",
+      "/projects/drive/sofiya-malinova-dolina/12.webp",
+      "/projects/drive/sofiya-malinova-dolina/13.webp",
+      "/projects/drive/sofiya-malinova-dolina/14.webp",
+      "/projects/drive/sofiya-malinova-dolina/15.webp",
+      "/projects/drive/sofiya-malinova-dolina/16.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "15dwqdrcKncRBnRDQ9Z4B1HphB0U-OO_f",
+    "drive_folder_name": "София, Малинова Долина",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1nhTPDAH2eIGlWamER-YN-Eb4bV-dK5-H",
+        "name": "IMG_1028.HEIC",
+        "version": "204629f2efefcaf4511ed863a7325c08",
+        "image": "/projects/drive/sofiya-malinova-dolina/01.webp"
+      },
+      {
+        "id": "1PcSteJhMkoBUQxaTNZgGt5bqUalFTtHC",
+        "name": "IMG_1029.HEIC",
+        "version": "a3558973cd69c0d32110fc2fad78ff09",
+        "image": "/projects/drive/sofiya-malinova-dolina/02.webp"
+      },
+      {
+        "id": "1H5UOgswQPMwVlWQuzh5gYK303zPJMj1o",
+        "name": "IMG_2496.HEIC",
+        "version": "c700e087f4005b69de2a10c5ad30c685",
+        "image": "/projects/drive/sofiya-malinova-dolina/03.webp"
+      },
+      {
+        "id": "1lJZ1i2PXpajPIlDqZzfFaTe4FZ85ke__",
+        "name": "IMG_2497.HEIC",
+        "version": "6a7cac8664f5b8d197d9e2542650ae3a",
+        "image": "/projects/drive/sofiya-malinova-dolina/04.webp"
+      },
+      {
+        "id": "1aj2Z-x7uXaQZA_CcadaT-aE9flHXMqPc",
+        "name": "IMG_3520.HEIC",
+        "version": "97bd7016b4d9f1f3dfef8695df810e44",
+        "image": "/projects/drive/sofiya-malinova-dolina/05.webp"
+      },
+      {
+        "id": "1O-GEIK_2mZJmc_XSfhLoQvn7R50SsYK-",
+        "name": "IMG_4765.HEIC",
+        "version": "f953ac702b5f8d218379b900a2e81967",
+        "image": "/projects/drive/sofiya-malinova-dolina/06.webp"
+      },
+      {
+        "id": "1GiJM67UuaDYPVFT7d4oJl6zQJyzitvKA",
+        "name": "IMG_4767.HEIC",
+        "version": "f3b75cdc60ec0c007cbb1902658152de",
+        "image": "/projects/drive/sofiya-malinova-dolina/07.webp"
+      },
+      {
+        "id": "1S9axd075gcAK4vs4ercf_3RcSO-Jwxip",
+        "name": "IMG_6518.HEIC",
+        "version": "6d7136a9acef60abeb2bc685e6d58d99",
+        "image": "/projects/drive/sofiya-malinova-dolina/08.webp"
+      },
+      {
+        "id": "1zCcxdeis_bCvPB_DjEFuiulxNS43u7WW",
+        "name": "IMG_6519.HEIC",
+        "version": "46543e120f68654f0c24146ad9df1d59",
+        "image": "/projects/drive/sofiya-malinova-dolina/09.webp"
+      },
+      {
+        "id": "15rmhY5GSj3J8fHabSC-WwuxJW7Lf1RGV",
+        "name": "IMG_6795.HEIC",
+        "version": "2ff8c4c78e75fa89efe6c1e625f168cd",
+        "image": "/projects/drive/sofiya-malinova-dolina/10.webp"
+      },
+      {
+        "id": "17e9OZfeNVDDxMfgNHlk6tBhMR13I81hK",
+        "name": "IMG_6799.HEIC",
+        "version": "f4021e700373f9db0075e351ef69743d",
+        "image": "/projects/drive/sofiya-malinova-dolina/11.webp"
+      },
+      {
+        "id": "1r48nEZ5VPBKOEbBHJgC-P0FbJD8JbFA4",
+        "name": "IMG_6800.HEIC",
+        "version": "a10a829af391d6cdfc55732f63dbcda0",
+        "image": "/projects/drive/sofiya-malinova-dolina/12.webp"
+      },
+      {
+        "id": "1d1P4w_232LpRZbqYhaiMAjjwCJcxpjqq",
+        "name": "IMG_7887.HEIC",
+        "version": "2a611a198691dc0421ee3443619ee69a",
+        "image": "/projects/drive/sofiya-malinova-dolina/13.webp"
+      },
+      {
+        "id": "1a8KhRRZcDFZEOdquVEMidGTx5_qe4FgE",
+        "name": "IMG_7888.heic",
+        "version": "26fe96137b30a8b054762f53d81716f7",
+        "image": "/projects/drive/sofiya-malinova-dolina/14.webp"
+      },
+      {
+        "id": "1c6GATsPDBL_VjFv_1sXpo4HbbmUAhyx7",
+        "name": "IMG_7889.heic",
+        "version": "df8852d0985b4ed7f6e6bcba69a824b0",
+        "image": "/projects/drive/sofiya-malinova-dolina/15.webp"
+      },
+      {
+        "id": "1_zDaau8v_R2ExHUFwjkvuIZzQfPg93u3",
+        "name": "IMG_7890.heic",
+        "version": "534fa80342484231edf53b316b0c1c97",
+        "image": "/projects/drive/sofiya-malinova-dolina/16.webp"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "sofiya-mladost",
+    "title": "София, Младост",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Младост",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-mladost/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-mladost/02.webp",
+      "/projects/drive/sofiya-mladost/03.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1eVRfZO3BIxOypgW-xIkpqjOI9FW0bPrU",
+    "drive_folder_name": "София, Младост",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1Z-tegZvz7FHswbBewyhd0Nv5THeV4_wW",
+        "name": "IMG_6482.HEIC",
+        "version": "a3a8609ceb25e85cecf22d55fb58073f",
+        "image": "/projects/drive/sofiya-mladost/01.webp"
+      },
+      {
+        "id": "1lyoxFlGQ30tXGNe0vM7NojQGak9VSDdu",
+        "name": "IMG_6483.HEIC",
+        "version": "28f3d130382076a74c8c268e593cc320",
+        "image": "/projects/drive/sofiya-mladost/02.webp"
+      },
+      {
+        "id": "1fYAtREWztQTC5-zFoD8G3oWccamTe8u1",
+        "name": "IMG_6484.HEIC",
+        "version": "be73eb632f01187d6171d17dc17c4db2",
+        "image": "/projects/drive/sofiya-mladost/03.webp"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "sofiya-ovcha-kupel-2-ab-kalekshan",
+    "title": "София, Овча Купел 2 - АБ Кълекшън",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Овча Купел 2 - АБ Кълекшън",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/02.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/03.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/04.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/05.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/06.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/07.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/08.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/09.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/10.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/11.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/12.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/13.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/14.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/15.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/16.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/17.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/18.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/19.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/20.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/21.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/22.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/23.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/24.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/25.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/26.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/27.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/28.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/29.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/30.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/31.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/32.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/33.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/34.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/35.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/36.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/37.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/38.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/39.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/40.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/41.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/42.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/43.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/44.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/45.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/46.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/47.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/48.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/49.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/50.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/51.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/52.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/53.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/54.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/55.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/56.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/57.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/58.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/59.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/60.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/61.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/62.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/63.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/64.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/65.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/66.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/67.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/68.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/69.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/70.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/71.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/72.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/73.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/74.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/75.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/76.webp",
+      "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/77.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1v5D9iPSMbokZf_EEPrpFCaUCffyDbUTP",
+    "drive_folder_name": "София, Овча Купел 2 - АБ Кълекшън",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "174EpZUZUVHSF2DbhyeXB_J_wGQSwkeRO",
+        "name": "CBC37E3E430CFEB8BFA79DDA2DF2131D.JPG",
+        "version": "ecebd48900b21cff7e66ebe2034c5e34",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/01.webp"
+      },
+      {
+        "id": "1g-u3PQ9AMMIRQ5jowSXOl_uFyUXkmyST",
+        "name": "IMG_0426.HEIC",
+        "version": "ff6b024f8028cdb2e0416820fc8c5a89",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/02.webp"
+      },
+      {
+        "id": "1LMNE0CAlwlLg-yK2vNfQ7MMn4kHMpboa",
+        "name": "IMG_0543.HEIC",
+        "version": "309238f8b3cb9757bb2cb0d321120c6e",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/03.webp"
+      },
+      {
+        "id": "17iUzQ4wcDJ9EB3S5f_GK-ohV0CI7tsoY",
+        "name": "IMG_0730.HEIC",
+        "version": "4e496062626036a816b83931e1309758",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/04.webp"
+      },
+      {
+        "id": "1Vr3zjXw3Sj--EiQ6W4l6UvVW60ae0ulA",
+        "name": "IMG_0731.HEIC",
+        "version": "5d9746f8949a32d20eabf5f6cec9a2dc",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/05.webp"
+      },
+      {
+        "id": "1dAdytYVYtFcvYcxdDUuWc9Pk6qCNaPVi",
+        "name": "IMG_0976.HEIC",
+        "version": "e279fc123c7e38557b2846efd19beb1b",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/06.webp"
+      },
+      {
+        "id": "1haGlUwUVlhgaM6qyidZ0uPpb3dZ9K9nm",
+        "name": "IMG_0977.HEIC",
+        "version": "c7fbcb6cc50ae4c97f8950e38a7044e4",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/07.webp"
+      },
+      {
+        "id": "1QGNWnrtZoxfbAk7iXySuHjTTnHeIFGXx",
+        "name": "IMG_0978.HEIC",
+        "version": "31f55120a45a00ca4b110ca78c32cd0c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/08.webp"
+      },
+      {
+        "id": "17AI4JUaNORIILOn7YZNiexI0yRed7Jxf",
+        "name": "IMG_2507.HEIC",
+        "version": "3d576a8eed2dc59237165c91208e9e4b",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/09.webp"
+      },
+      {
+        "id": "1JatklksS4fqcWKf38c7ZhlAqDQabzmqJ",
+        "name": "IMG_2841.HEIC",
+        "version": "e58ea0d5560ae7bd53e770882996bf7f",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/10.webp"
+      },
+      {
+        "id": "1_hYf8WZHU1k3qVFaNfq0jzbtpfNaKJFO",
+        "name": "IMG_2903.HEIC",
+        "version": "78092e7e3eeeb229520c6996c46ad0b7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/11.webp"
+      },
+      {
+        "id": "1wjmUVv1tnDDETxKiz4oOhMuT8MxNgbyK",
+        "name": "IMG_2939.HEIC",
+        "version": "8af7c5e2c08f37dfbf951376e91b60ff",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/12.webp"
+      },
+      {
+        "id": "11I2eCBB2qRjuAcCaqLG7DWdggvKsSfz0",
+        "name": "IMG_3115.HEIC",
+        "version": "5694d550d68756e5deebe4d1ac49707a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/13.webp"
+      },
+      {
+        "id": "18wX9PIbcsRAUSuZRJIzDBcoUDSxuww-e",
+        "name": "IMG_3116.HEIC",
+        "version": "71323beea9f53b1b957eff5ad04716fe",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/14.webp"
+      },
+      {
+        "id": "1viugloEpiWl9LxPsZ1YD0UpOL5EoiwnQ",
+        "name": "IMG_3170.HEIC",
+        "version": "d9b85caa2962263c66bd8a4d2f02fa72",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/15.webp"
+      },
+      {
+        "id": "1yUeK2iF7iaN_S0353tYQD0niHokEqtHC",
+        "name": "IMG_3206.JPG",
+        "version": "91cd0ea5b386d2defb11c6040f5aec19",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/16.webp"
+      },
+      {
+        "id": "1weNgkl8RVsY6-xBkDb5y04LlsX7hVL5r",
+        "name": "IMG_3266.JPG",
+        "version": "42a4c56bf5849b3a4892371a030b987f",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/17.webp"
+      },
+      {
+        "id": "1iJ_fpiPMby9-2TeFF2NJs2i4mD5pPeh8",
+        "name": "IMG_3267.JPG",
+        "version": "3c65d94414d18344b4ff1c2e68fc211f",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/18.webp"
+      },
+      {
+        "id": "1Mkne-Q7IBjn-iaL-gh4nZAfiuDLbT1_L",
+        "name": "IMG_3268.JPG",
+        "version": "4285f77445cc972573b5e3e094e47381",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/19.webp"
+      },
+      {
+        "id": "10UF5TDHjAnbtViT-tGV6iLFgYrYQwuTT",
+        "name": "IMG_3269.JPG",
+        "version": "f071847cc3ce0157c68b17b72900adfc",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/20.webp"
+      },
+      {
+        "id": "1mbw4THJdLh38QYyycPqWeDNwYGPCeadM",
+        "name": "IMG_3270.JPG",
+        "version": "6468d4aeab5ac157cbfe0ba18d74cdbd",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/21.webp"
+      },
+      {
+        "id": "1mbGitXVnq8Ebcy7woBN-VtaOZps9CjHU",
+        "name": "IMG_3271.JPG",
+        "version": "3d05f7f8f3c5c9ee7191d540272367c4",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/22.webp"
+      },
+      {
+        "id": "1CoQC7GAkhV5aFF2l3OSJvCBLTSCwPKc6",
+        "name": "IMG_3272.JPG",
+        "version": "2b079357ffd9fba8357778ce1c07d558",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/23.webp"
+      },
+      {
+        "id": "1ODttdBdot74zYMfrSaiQrr7vNJ6eeEdO",
+        "name": "IMG_3273.JPG",
+        "version": "e26b83b5bd92853f437ce72767d18951",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/24.webp"
+      },
+      {
+        "id": "1GnD1O6hIWqam9ZS2zbuwlqEE6Z9aM0q1",
+        "name": "IMG_3274.JPG",
+        "version": "38b6c564777897797d5c8fa6b01764bc",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/25.webp"
+      },
+      {
+        "id": "1xh6VZJE7KFBWvFWYMq9m8mJt2-6_c9Cb",
+        "name": "IMG_3275.JPG",
+        "version": "72d5dba50c6b656d00d3e99bc4ea64dd",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/26.webp"
+      },
+      {
+        "id": "1XbtkE4zjZZfpGWixzDzO8jUXAnUSdUF6",
+        "name": "IMG_3276.JPG",
+        "version": "496539dc09efa7a4827cd69a3089aa22",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/27.webp"
+      },
+      {
+        "id": "1m3czMUNi1jBYfHUN83DUVdbPEm5P3tJ6",
+        "name": "IMG_3277.JPG",
+        "version": "730221542bad6c44a0ddd160ae45b451",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/28.webp"
+      },
+      {
+        "id": "1g7OD1thVsICCW87jBV5iGI8pbtECqttZ",
+        "name": "IMG_3278.JPG",
+        "version": "9f51948f3eadb1c1a2d3dc2b4b10e30f",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/29.webp"
+      },
+      {
+        "id": "1Fc_NtOXITOuW-JG-lJ3rLy32f1ae3Tn1",
+        "name": "IMG_3279.JPG",
+        "version": "6227a7e578acb573c25cbd51f525fce7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/30.webp"
+      },
+      {
+        "id": "1cstSd0tOwSw6GyWFGJ3CQIguFHhuPsIF",
+        "name": "IMG_3280.JPG",
+        "version": "c6f8ceb7a11b0565f5853b589d2cc959",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/31.webp"
+      },
+      {
+        "id": "1Kx6KrzyIHK9wdxENqcc5mkZw91rZoQLS",
+        "name": "IMG_3281.JPG",
+        "version": "86cd2758c9f46c5d89b242e0d877360d",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/32.webp"
+      },
+      {
+        "id": "1vcJsgAFUg6-lO41o_aMV_InMl0PXksHR",
+        "name": "IMG_3282.JPG",
+        "version": "6a510d16b782aaba2b532d303eeb57d1",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/33.webp"
+      },
+      {
+        "id": "1fX-Z3LgnF__YtU-NptmoBDIiULLAV87E",
+        "name": "IMG_3283.JPG",
+        "version": "b0d5464e87857dc6ddfae8d49525fd63",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/34.webp"
+      },
+      {
+        "id": "1G2Mxd-2D92xwpCn_lCkUlo6EYT6dIsvg",
+        "name": "IMG_3284.JPG",
+        "version": "1d664655fa7aac6a787b456c6c54ad54",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/35.webp"
+      },
+      {
+        "id": "1bQolauTz3QZ_oTkdV9q8rwEKMwfz-SYV",
+        "name": "IMG_3285.JPG",
+        "version": "e5ee00eb2a49c5fb377471171f64537d",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/36.webp"
+      },
+      {
+        "id": "13HVsRzPBWeVER-ftO6cygmD3yJx50gz0",
+        "name": "IMG_3286.JPG",
+        "version": "90f27faa0ef00c14d4f0562c31198bc3",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/37.webp"
+      },
+      {
+        "id": "1-E8xTjM6yejlLVWueHcPqwApjb7Otogu",
+        "name": "IMG_3287.JPG",
+        "version": "ae73d43d3679f9a587c4dd90ffb9fea9",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/38.webp"
+      },
+      {
+        "id": "1zWjWWGQWh9HKmGks8dX4HtnTB427MiW5",
+        "name": "IMG_3288.JPG",
+        "version": "07eeb34e3035a09bf69cfc9f810b4b03",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/39.webp"
+      },
+      {
+        "id": "1znH5nSwjVPBwEpJSwReCSfun5r9JXkIE",
+        "name": "IMG_3289.JPG",
+        "version": "ca0d08a51f680ffaf83550d6935d4080",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/40.webp"
+      },
+      {
+        "id": "1-_P696NxwOYUa3g9Myc1Mbnrh3TzeEFT",
+        "name": "IMG_3290.JPG",
+        "version": "1a5fa132f7e7ecfa204c66a1d6447806",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/41.webp"
+      },
+      {
+        "id": "1JQKjamilXOpXenHCmqvNaQnCJw8x0AZt",
+        "name": "IMG_3291.JPG",
+        "version": "59ef07ac3d4023f4e8861aab566c50c0",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/42.webp"
+      },
+      {
+        "id": "1frdrdcmGbSSq6tg5czh4q5_p-poS6WoN",
+        "name": "IMG_3292.JPG",
+        "version": "3063c4fa6d3ff013fa65029ee56611e1",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/43.webp"
+      },
+      {
+        "id": "1VCXGBHikka_c9iXmF0gHuC0iv44Z3LXe",
+        "name": "IMG_3293.JPG",
+        "version": "30c5c75eb4dfc3c23132bca6ad25e63c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/44.webp"
+      },
+      {
+        "id": "1g3yrLpo2zawNi4OA-F1l5FsF6XQuyQtU",
+        "name": "IMG_7021.HEIC",
+        "version": "630888dfa14c78b1d69071e2665c4418",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/45.webp"
+      },
+      {
+        "id": "18VYS0vJUK8-KE9YmfvHzsinFDNixHPvE",
+        "name": "IMG_7022.heic",
+        "version": "18cccc19d9a7ef75897af3b76f6821a3",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/46.webp"
+      },
+      {
+        "id": "1h5UAZzpFMWl0RGGnM4dZn-uhlnj4F73s",
+        "name": "IMG_7274.HEIC",
+        "version": "72dc6e5353b2f90b58e63b60f077dae8",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/47.webp"
+      },
+      {
+        "id": "19MxuwwUt9_1_SWVzi7HumcmtpKkRD6uh",
+        "name": "IMG_7277.HEIC",
+        "version": "b91e22a96e103743bdd0bfcaf52612b5",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/48.webp"
+      },
+      {
+        "id": "1GFwA85jy0EitdBDZOgk1nv1dgY8gFpLa",
+        "name": "IMG_7316.HEIC",
+        "version": "4f33887a1dfef3ebf8da8c7f48c6bdda",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/49.webp"
+      },
+      {
+        "id": "1ku7WUk6-2Vck_PC12TPqj7aSXHaeivYX",
+        "name": "IMG_7347.HEIC",
+        "version": "4ca7ed7506be37cab3fdd614050bf906",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/50.webp"
+      },
+      {
+        "id": "1LFX0vuj3hRxi78oz3THlRX7pr-6FDGKT",
+        "name": "IMG_7364.HEIC",
+        "version": "5f22af4d53f64bbc7d817a3466f48e25",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/51.webp"
+      },
+      {
+        "id": "1yXxRMpo743-QIUhNKI2fuRTo-S3BYZUj",
+        "name": "IMG_7365.HEIC",
+        "version": "c83c273701d33f8d2d97ae989261e960",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/52.webp"
+      },
+      {
+        "id": "153ApTfGJVzaXSfohbFDVLJKkydY_GvID",
+        "name": "IMG_7418.HEIC",
+        "version": "9e86ccf89ae4c37b1ffcb44d38e3b178",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/53.webp"
+      },
+      {
+        "id": "1TMCLcMt-lbJITb-IhqdnHTjjgbblIA76",
+        "name": "IMG_7427.HEIC",
+        "version": "08208988c1bde1364e30cbd7559e9120",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/54.webp"
+      },
+      {
+        "id": "1BXB9BjY9jdsMtXgBcn-GSs-IdSFv6c4g",
+        "name": "IMG_7475.HEIC",
+        "version": "df69ee450308d64b67928b5f5f343dda",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/55.webp"
+      },
+      {
+        "id": "1X8Z8q8TKz7mzvPWfyRP5jG_Pfou_6y-h",
+        "name": "IMG_7476.HEIC",
+        "version": "3ef58ae1848c16885738444dddd7635d",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/56.webp"
+      },
+      {
+        "id": "1psWyBVr2ssuEkuZAsJDTBu10ONCqqgeI",
+        "name": "IMG_7487.HEIC",
+        "version": "f6f11e33bd502142c6ed74b267704aa6",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/57.webp"
+      },
+      {
+        "id": "1KdwmuAUN5tUDhx5M95oWT3vf0xp-VSz3",
+        "name": "IMG_7488.HEIC",
+        "version": "57520d829bcbb4710a4c16c459148fbc",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/58.webp"
+      },
+      {
+        "id": "17zQCdr-0r4OnxKtbgHZ_Sb5JJVPf466N",
+        "name": "IMG_7503.HEIC",
+        "version": "4544ad785eb941a0567c034501f79186",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/59.webp"
+      },
+      {
+        "id": "1ppe04NQTu2Go_Rdh6pj6h1ixw_gnST6u",
+        "name": "IMG_7504.HEIC",
+        "version": "925d8756df35c56f10e5d4d20396c736",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/60.webp"
+      },
+      {
+        "id": "1BmqBWDLHnCQ16pQ9TW7XYf7Gs3dnBKiT",
+        "name": "IMG_7505.HEIC",
+        "version": "6ae03918d9074dab04ab3bc04f160f82",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/61.webp"
+      },
+      {
+        "id": "1tZocjtM90XIqe-A4CJJD2RMx93F8aRBq",
+        "name": "IMG_7724.heic",
+        "version": "6f7ef1c9b35622c67cf32ac1c0d23571",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/62.webp"
+      },
+      {
+        "id": "14nkl_LN1OTYaczjM9ciuY3RKZon4F4EM",
+        "name": "IMG_7885.heic",
+        "version": "07c66330af5c5fb0948f12384e1cf725",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/63.webp"
+      },
+      {
+        "id": "1OfYj_R1VIS4PGnwixdLLkgypKWPVCDgJ",
+        "name": "IMG_7950.HEIC",
+        "version": "c1491e048d4132f517da174b6a9ccb82",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/64.webp"
+      },
+      {
+        "id": "1kiYysvRaslqnRwB8VDN5P-Nec2M55Ado",
+        "name": "IMG_7951.HEIC",
+        "version": "5eb07f9c604c1ff74a2ca4280893a1fd",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/65.webp"
+      },
+      {
+        "id": "1fNscgNi-QATF0Xj-p2GC2O2QnohFTzVU",
+        "name": "IMG_8105.HEIC",
+        "version": "e8c107f00f5b05e5db4f34534b12775a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/66.webp"
+      },
+      {
+        "id": "1UgFUhhHKXDSG-ySwOj82HW8Pj5OAq9Da",
+        "name": "IMG_8444.HEIC",
+        "version": "44d9cee47d42bc9e1ffc0f263abf770d",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/67.webp"
+      },
+      {
+        "id": "1nbP44B5CkCaaBm3faXyzBa2rRYrVz5Qx",
+        "name": "IMG_9039.HEIC",
+        "version": "41b9a7d9bbe523ab8fc5c122d9f4daa7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/68.webp"
+      },
+      {
+        "id": "1HSzY-Lf3FCakwwbQrhwS22DnLztYgD4g",
+        "name": "IMG_9643.HEIC",
+        "version": "f7c773b75c06a7b3d56d8886ceb0b4b3",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/69.webp"
+      },
+      {
+        "id": "1IEJoeSIJCOWyQF1qqXWt2fV1rs187qo7",
+        "name": "IMG_9644.HEIC",
+        "version": "5c4a59a2eb5c58a44e044056e672576a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/70.webp"
+      },
+      {
+        "id": "1yAYDLCwXWo-UK5zN4NNpE8gmjTJPl26l",
+        "name": "IMG_9663.HEIC",
+        "version": "11dac7b1bba74950159be3f6e8c8cae7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/71.webp"
+      },
+      {
+        "id": "1PMy7wGy_essyW4kruTGPQqZ2pLu8T8S5",
+        "name": "IMG_9664.HEIC",
+        "version": "44cc2b3e13263a013991e9c3cca5c8de",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/72.webp"
+      },
+      {
+        "id": "145QSrAE1ONS2pJ9fPSLg1zR_rj6pc2uC",
+        "name": "IMG_9665.HEIC",
+        "version": "e2f26cddc71e1964d014133e0b1277ac",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/73.webp"
+      },
+      {
+        "id": "14xxe3a4XuOUOtNgsvylCGn-ZC_fqUDtB",
+        "name": "IMG_9722.HEIC",
+        "version": "dc40403ea9b9ac0d6699a45f94d4dc7c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/74.webp"
+      },
+      {
+        "id": "1-ySDg25-41WOTizk2OnFXh3_bIYsfMYZ",
+        "name": "IMG_9772.HEIC",
+        "version": "9c7bd3f33845f7484ddd4d6f64373180",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/75.webp"
+      },
+      {
+        "id": "1TyEaa26sqgf4hxM-ZDXTyaJkGGrlog69",
+        "name": "IMG_9809.HEIC",
+        "version": "0765925617003b051d1c388c8191ac6a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/76.webp"
+      },
+      {
+        "id": "1Aex-_yxGyxSsk5JR52piJt8yfujnpizi",
+        "name": "IMG_9841.HEIC",
+        "version": "e89261b24416bf5c72aa243d73f1a39c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-2-ab-kalekshan/77.webp"
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "sofiya-ovcha-kupel-kukuryak",
+    "title": "София, Овча Купел, Кукуряк",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Овча Купел, Кукуряк",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-ovcha-kupel-kukuryak/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/02.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/03.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/04.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/05.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/06.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/07.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/08.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/09.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/10.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/11.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/12.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/13.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/14.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/15.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/16.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/17.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/18.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/19.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/20.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/21.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/22.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/23.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/24.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/25.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/26.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/27.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/28.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/29.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/30.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/31.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/32.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/33.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/34.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/35.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/36.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/37.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/38.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/39.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/40.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/41.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/42.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/43.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/44.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/45.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/46.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/47.webp",
+      "/projects/drive/sofiya-ovcha-kupel-kukuryak/48.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "12DvZ8MQqkAMu9QgDQfg7R1oQigYIrKE3",
+    "drive_folder_name": "София, Овча Купел, Кукуряк",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "165TxDZLTHS7CvAXLnhgdelClgBoV5sQC",
+        "name": "IMG_2499.HEIC",
+        "version": "5354915b44f8ea69a59bd5b6be983658",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/01.webp"
+      },
+      {
+        "id": "1xpRKFz8mcLd_0Lexc2IGUG3PwCfabXaz",
+        "name": "IMG_2505.HEIC",
+        "version": "7b05d444cfc44af2c474de9937d0167e",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/02.webp"
+      },
+      {
+        "id": "19sMtF_C2hSygQ3vD0EIykLgBl9jwcZaY",
+        "name": "IMG_2519.HEIC",
+        "version": "84ac10a25d90d67295a7e42cdfcb7330",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/03.webp"
+      },
+      {
+        "id": "1lMF00JGv4s5nTFwGjAf6IqYZvYzTEWDj",
+        "name": "IMG_2523.HEIC",
+        "version": "a21ed15675b5b876a6848d5afe592de1",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/04.webp"
+      },
+      {
+        "id": "19sw8KfKGohI6Us6eA2Sw_ILUrDyKueT7",
+        "name": "IMG_2523.HEIC",
+        "version": "a21ed15675b5b876a6848d5afe592de1",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/05.webp"
+      },
+      {
+        "id": "1Bv7xKP8jRsA4WQ-pxBdMvFzEEpPoWxxs",
+        "name": "IMG_2525.HEIC",
+        "version": "1ea5bba6ad04d1d51a0a5de3224de13b",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/06.webp"
+      },
+      {
+        "id": "1SXeCURkbk0onuGhAdjUbHdgLKpyJ9BEH",
+        "name": "IMG_2526.HEIC",
+        "version": "d97ac78fd45feb3ffecc472a6e41e2b9",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/07.webp"
+      },
+      {
+        "id": "1jeX0pjgMP4iXIpIPRSvwjYwkk8OhM-03",
+        "name": "IMG_2526.HEIC",
+        "version": "d97ac78fd45feb3ffecc472a6e41e2b9",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/08.webp"
+      },
+      {
+        "id": "1s6M0FOdmdiWchGlXYvLG0t71exZ07J9M",
+        "name": "IMG_2532.HEIC",
+        "version": "c2cdc6f6f66e9b9e22ff22a1fd05a13b",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/09.webp"
+      },
+      {
+        "id": "1EiaabGV1oDK2FL3XABlJjFL6bqiDK__9",
+        "name": "IMG_2532.HEIC",
+        "version": "c2cdc6f6f66e9b9e22ff22a1fd05a13b",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/10.webp"
+      },
+      {
+        "id": "1A-pL51y0k5Dah29r8U58sdL7s9BM2l0V",
+        "name": "IMG_2539.HEIC",
+        "version": "904856ec80120639a9267cc49da900c2",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/11.webp"
+      },
+      {
+        "id": "15r8n-IT8i2eMsTFKXk2MtHI8E2FrZRYb",
+        "name": "IMG_2540.HEIC",
+        "version": "6bd3d3da4c7a32f28555866b5f73e6c7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/12.webp"
+      },
+      {
+        "id": "1rI2aSvvIVbXoLt9asNtf0RfyOyo4KSwZ",
+        "name": "IMG_2540.HEIC",
+        "version": "6bd3d3da4c7a32f28555866b5f73e6c7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/13.webp"
+      },
+      {
+        "id": "1wLrA6n-cQ5aeVx1Dzg2ANGMAgR1Ws2Wg",
+        "name": "IMG_2567.HEIC",
+        "version": "ae6c212f023d04abaa7249b2a10efc60",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/14.webp"
+      },
+      {
+        "id": "1Ur2AAm694IC_hoWyQJ-shMYPRtohJi36",
+        "name": "IMG_2568.HEIC",
+        "version": "090b503e98c65789e0451bc5f33f27b0",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/15.webp"
+      },
+      {
+        "id": "1hpQcAa5KVz3fAd816au0c5FBy5cyf7c8",
+        "name": "IMG_2568.HEIC",
+        "version": "090b503e98c65789e0451bc5f33f27b0",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/16.webp"
+      },
+      {
+        "id": "1cCt1mohx8OygFyJPTw-R5sjSd3s3D4F3",
+        "name": "IMG_2573.HEIC",
+        "version": "8c80bb8ce661699cf6290549a9760afa",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/17.webp"
+      },
+      {
+        "id": "1OCqSxRt_8jbAi-96MkFtOlP9nMhu4r7S",
+        "name": "IMG_2573.HEIC",
+        "version": "8c80bb8ce661699cf6290549a9760afa",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/18.webp"
+      },
+      {
+        "id": "1-KDGm0xbz0BecXJAex8IpJzlhs44C_1H",
+        "name": "IMG_2575.HEIC",
+        "version": "19c869b3022f12bcd257e43f61d0e33a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/19.webp"
+      },
+      {
+        "id": "1XhKAyNCHc-UMp-XnXILolB2CNGbdRvT3",
+        "name": "IMG_2575.HEIC",
+        "version": "19c869b3022f12bcd257e43f61d0e33a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/20.webp"
+      },
+      {
+        "id": "1EczbbCbSzsCJXm0rWQNFABgwZ4SpwKlb",
+        "name": "IMG_2589.HEIC",
+        "version": "fec74dd709a403bec9b12607ff4020b7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/21.webp"
+      },
+      {
+        "id": "1Shbxi8cpROYeMsfj9OfuKfa36DFGM8RT",
+        "name": "IMG_2683.HEIC",
+        "version": "c87ad8f3cfc26b43469f1a31ed568c90",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/22.webp"
+      },
+      {
+        "id": "1BDXend4XOMHaIFyzFgwdyIzH7KQIbWgE",
+        "name": "IMG_2683.HEIC",
+        "version": "c87ad8f3cfc26b43469f1a31ed568c90",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/23.webp"
+      },
+      {
+        "id": "1nmPKeDZr3YyNpqDB4XOUaodnAGvOclyA",
+        "name": "IMG_2684.HEIC",
+        "version": "2c613cd551e332bee1bab05cc56141fe",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/24.webp"
+      },
+      {
+        "id": "1jCu_8dptT1K4d5gU7yH1JjC3LKIQCXD1",
+        "name": "IMG_2684.HEIC",
+        "version": "2c613cd551e332bee1bab05cc56141fe",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/25.webp"
+      },
+      {
+        "id": "1T2YL3seRnsXXnCR5nxJwAI09T9b44LQ2",
+        "name": "IMG_2686.HEIC",
+        "version": "5db1a355d1688dfd2b78a15c890a0232",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/26.webp"
+      },
+      {
+        "id": "1aknW95mHU6YCYe0rII_L4Yb0oC53bOI6",
+        "name": "IMG_2686.HEIC",
+        "version": "5db1a355d1688dfd2b78a15c890a0232",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/27.webp"
+      },
+      {
+        "id": "1GqvtwOzclcyuiwXUQpCKEWLyzB71cvPK",
+        "name": "IMG_2692.HEIC",
+        "version": "6ae6a6d09cb9231bd450d2bfef467f79",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/28.webp"
+      },
+      {
+        "id": "1XeAKacX4NEtDBceSJomNjPHosqnSGkTo",
+        "name": "IMG_2693.HEIC",
+        "version": "9b5cbee8587a2760424759743e5cdd7a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/29.webp"
+      },
+      {
+        "id": "1n4NaBdijCrbFWT8p1SXRpZnsecnyDbkC",
+        "name": "IMG_2699.HEIC",
+        "version": "c5674ac86c172b6b8fecb75918bc2a7a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/30.webp"
+      },
+      {
+        "id": "1t0bDMTIZc_t3X7WHnHo2YIYIek5YY4KI",
+        "name": "IMG_2699.HEIC",
+        "version": "c5674ac86c172b6b8fecb75918bc2a7a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/31.webp"
+      },
+      {
+        "id": "1nIeJ2_GtuQ3GXVBm-JjKc34LM1EjFJJw",
+        "name": "IMG_2700.HEIC",
+        "version": "6278878e0d9fde32f87f17d96188221c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/32.webp"
+      },
+      {
+        "id": "1ifT0d-H6xzLpfogQ2F-8i7N_UsDWhZDt",
+        "name": "IMG_2705.HEIC",
+        "version": "17118054d73b770591a934a85ec79e22",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/33.webp"
+      },
+      {
+        "id": "1oI9vv8CUdKXgx91fqDf3WD6dYxnR5NZQ",
+        "name": "IMG_2705.HEIC",
+        "version": "17118054d73b770591a934a85ec79e22",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/34.webp"
+      },
+      {
+        "id": "15cAA___tf6cjVAIFf4Cb30sT4yE5xAkw",
+        "name": "IMG_2707.HEIC",
+        "version": "17aeb243083a3b2a6c5185888de71289",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/35.webp"
+      },
+      {
+        "id": "121s7kZiByxDyzaw1PE4bkXa0UPjsyQYu",
+        "name": "IMG_2712.HEIC",
+        "version": "4099ddbaf4ed4f705c9395eb3337902d",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/36.webp"
+      },
+      {
+        "id": "1VWMKu3umwT8fsGGZZt7shG6PycKurAj0",
+        "name": "IMG_3350.JPG",
+        "version": "a8200abbcc1c163edacae219503a878b",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/37.webp"
+      },
+      {
+        "id": "137QXPI91H9ukNxA1FBX9dPqaAAPg4FMx",
+        "name": "IMG_3351.jpg",
+        "version": "93d59a4092ef91571e07a407c2c6510c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/38.webp"
+      },
+      {
+        "id": "1IzGtA6FzYEdxFUUVf-igfUwbytVMl1QW",
+        "name": "IMG_3352.JPG",
+        "version": "ab2a82413afd76e9fee8936b6cc369d2",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/39.webp"
+      },
+      {
+        "id": "1EMd1LAkeuq1KxTb7ECGFVmI2ScCIuo6X",
+        "name": "IMG_3353.JPG",
+        "version": "e8fa338af01ac10b17c6222704db80d4",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/40.webp"
+      },
+      {
+        "id": "1oEQLyZK5KrId5D_w8JCpLUHnQXmUAK8d",
+        "name": "IMG_3354.JPG",
+        "version": "6d06d42814a57dfde990fb2fee9d9139",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/41.webp"
+      },
+      {
+        "id": "1LNexKsn3gau6KnNnmrWzVSyk4GAUlpiW",
+        "name": "IMG_3355.JPG",
+        "version": "c1c107d1d2fe7fca262de8de3c81f599",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/42.webp"
+      },
+      {
+        "id": "1lv2-golu0t2vMm8jVD4XidLjW9J2Y-Zg",
+        "name": "IMG_3356.JPG",
+        "version": "207cef83a4bd8a2773f6c1164428c1e4",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/43.webp"
+      },
+      {
+        "id": "1Zhtz3o9sI2i3_m0wngUQiZLxDL63DvNI",
+        "name": "IMG_3357.jpg",
+        "version": "cd47adeda4489f656e2b537220894fb5",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/44.webp"
+      },
+      {
+        "id": "1vIMj6aHvtC_wkwxtkQdcdT4iXduG1vVm",
+        "name": "IMG_3358.JPG",
+        "version": "c025ba151f440b56d1caa1b7d92c5a69",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/45.webp"
+      },
+      {
+        "id": "1HkouAAmUZYh5qibXpEfdczW8Rm5d3uwx",
+        "name": "IMG_3359.JPG",
+        "version": "1b52e2ecbe3c8a996cdff6b53c657a96",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/46.webp"
+      },
+      {
+        "id": "1d1EoCRimg7oEuMgCtNngcGJUWWEzbqAv",
+        "name": "IMG_3360.jpg",
+        "version": "40026fffcd337ee696d749db8e6348bf",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/47.webp"
+      },
+      {
+        "id": "1vUof2fM2qpocmF_vSKN-Rh5Lmh7Rdmc2",
+        "name": "IMG_3361.JPG",
+        "version": "9ba9394397f013660558be66e2cf37dd",
+        "image": "/projects/drive/sofiya-ovcha-kupel-kukuryak/48.webp"
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "sofiya-ovcha-kupel-livada",
+    "title": "София, Овча Купел, Ливада",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Овча Купел, Ливада",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-ovcha-kupel-livada/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-ovcha-kupel-livada/02.webp",
+      "/projects/drive/sofiya-ovcha-kupel-livada/03.webp",
+      "/projects/drive/sofiya-ovcha-kupel-livada/04.webp",
+      "/projects/drive/sofiya-ovcha-kupel-livada/05.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "18ApdfU1uuzySaD-O3gA_kQGcExTScA7j",
+    "drive_folder_name": "София, Овча Купел, Ливада",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1FkFuA_ggArD4l-HDNMASVijX-Tw8n040",
+        "name": "IMG_3228.JPG",
+        "version": "b6387b7ce389bf3967b42eaba78c3c99",
+        "image": "/projects/drive/sofiya-ovcha-kupel-livada/01.webp"
+      },
+      {
+        "id": "1TEbsL-HJUAeo5NGd_MqfrziYG0QZuOnh",
+        "name": "IMG_3229.JPG",
+        "version": "a35ee1bc062d79c3e144593b359b5fd1",
+        "image": "/projects/drive/sofiya-ovcha-kupel-livada/02.webp"
+      },
+      {
+        "id": "1WXUD7ucShl1QeMIPGpNH_dpG8VBg6vCe",
+        "name": "IMG_3230.JPG",
+        "version": "b79b59df8ac79246772d8f82bd238083",
+        "image": "/projects/drive/sofiya-ovcha-kupel-livada/03.webp"
+      },
+      {
+        "id": "1Sduv-j16TD7eDUQSpCX800BoH-knjJfN",
+        "name": "IMG_3231.JPG",
+        "version": "d363bf98acd55dc367c13671488a747d",
+        "image": "/projects/drive/sofiya-ovcha-kupel-livada/04.webp"
+      },
+      {
+        "id": "1tRJgyMZeXE-DbtrX7XwBUyK46rOPrf8R",
+        "name": "IMG_3232.JPG",
+        "version": "058c0ed87fc0d91aafcb5519834b765b",
+        "image": "/projects/drive/sofiya-ovcha-kupel-livada/05.webp"
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "sofiya-simeonovsko-shose-21",
+    "title": "София, Симеоновско Шосе 21",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Симеоновско Шосе 21",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-simeonovsko-shose-21/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-simeonovsko-shose-21/02.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/03.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/04.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/05.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/06.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/07.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/08.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/09.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/10.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/11.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/12.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/13.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/14.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/15.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/16.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/17.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/18.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/19.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/20.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/21.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/22.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/23.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/24.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/25.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/26.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/27.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/28.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/29.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/30.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/31.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/32.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/33.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/34.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/35.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/36.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/37.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/38.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/39.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/40.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/41.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/42.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/43.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/44.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/45.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-21/46.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "19nEyOY_en8aPcAX8wPbnrDO2cyFlU7yv",
+    "drive_folder_name": "София, Симеоновско Шосе 21",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1UFzfVf9MYn7RiDCGrgf-Zmnhf4JKL8xB",
+        "name": "2D349504-7105-4B83-B0AB-1D85F784FAD5.jpg",
+        "version": "1cfc6beb4657d0d0b2977a6add373244",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/01.webp"
+      },
+      {
+        "id": "1yjLcFFJaTkDaolWVD7MueHTG4d0wtRGN",
+        "name": "3D56E260-8E75-479F-A347-1AE6B63FCE7C.jpg",
+        "version": "f24bac3a1df04877c9126bc771d80639",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/02.webp"
+      },
+      {
+        "id": "12aeRKbspaysa8YKhmUknIvELHXU9ox_E",
+        "name": "IMG_0445.HEIC",
+        "version": "9a919e1356e13d1dce4e71695a6a868e",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/03.webp"
+      },
+      {
+        "id": "1l1nVvFcUAMHMNUSzqJthl2zP3KNA0CTl",
+        "name": "IMG_0446.HEIC",
+        "version": "7f0e673e4dcf08dc3b2fedc3e1266b2b",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/04.webp"
+      },
+      {
+        "id": "1xc_r3nONZcDrpQqYBmBKSXQaS1VtCy7y",
+        "name": "IMG_0447.HEIC",
+        "version": "640bba12f03d55e7f4ef7ffedeefecfe",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/05.webp"
+      },
+      {
+        "id": "1_tZ0AFdnGkYW9NGBvGyCjZ4O7z1aJ8NL",
+        "name": "IMG_0764.HEIC",
+        "version": "6d799b9ad0486100e8e4b1848ac28b64",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/06.webp"
+      },
+      {
+        "id": "1cEtsG-XMAhkkM59MloDNpLeMDRXDQDQN",
+        "name": "IMG_0777.HEIC",
+        "version": "6971dfda1208588ac9235a1d9be52e9d",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/07.webp"
+      },
+      {
+        "id": "1mKpRArlclFEhK6bKNM46p8p0vlpYfDP7",
+        "name": "IMG_0778.HEIC",
+        "version": "381fac5b8c67788de5a532b35973bede",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/08.webp"
+      },
+      {
+        "id": "1XDh84frjSVlaoVE8LBDAny30dBt7qnmV",
+        "name": "IMG_0779.HEIC",
+        "version": "98619fe137b3a7316e6d42faa0abae57",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/09.webp"
+      },
+      {
+        "id": "1qrFsV4ualm9vTZ-yb4drBprrqkrYEU0z",
+        "name": "IMG_0788.heic",
+        "version": "847a27a2cf0dff3c83caa2753d612874",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/10.webp"
+      },
+      {
+        "id": "1209YxYIW4M2urh2i6d-M1GToHEQG07Tq",
+        "name": "IMG_0921.HEIC",
+        "version": "e6e1fa7786688768dd1804e842aa1f6c",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/11.webp"
+      },
+      {
+        "id": "1s39UlgsjV5whiDCoIxMAJd9uKn7UK02d",
+        "name": "IMG_0925.HEIC",
+        "version": "a97d6655a8980ee9fd2026577ffa034d",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/12.webp"
+      },
+      {
+        "id": "1BjZVOAR7rg8XsSh7BV17SEcf1zGZAbKW",
+        "name": "IMG_0928.HEIC",
+        "version": "ad527ff030cbf087b494921e585a4cb3",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/13.webp"
+      },
+      {
+        "id": "1xLx3JmmS2AvD_KdVs4bF8kt-GUigQMR8",
+        "name": "IMG_1058.HEIC",
+        "version": "b45c770ecf6b79077c802e921dfe318d",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/14.webp"
+      },
+      {
+        "id": "1gORQAkcc3HEAQgNTwmG7WWmg18e9GYdm",
+        "name": "IMG_1060.HEIC",
+        "version": "d7bf0dcd35f3c85caf1d96b9c2af92bc",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/15.webp"
+      },
+      {
+        "id": "18YZJjf5d3B9rLm71JOxrZKpszGfW1kLI",
+        "name": "IMG_1062.HEIC",
+        "version": "0a8b96c8694b6534f75d688e64ad1a50",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/16.webp"
+      },
+      {
+        "id": "1A32mXb4n9h5LDkdy3RC9qoMlhizfHmB4",
+        "name": "IMG_1109.HEIC",
+        "version": "849be78348c74511310333dfd033847d",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/17.webp"
+      },
+      {
+        "id": "1HwzkhNEP5lkzKYxwCHY8fO5XrejWfS9o",
+        "name": "IMG_1200.HEIC",
+        "version": "c0943e655f20daa32c44b83219214c52",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/18.webp"
+      },
+      {
+        "id": "1hsyGqB0n0w2GFquuKwCr3dQLynTAXYrq",
+        "name": "IMG_2892.HEIC",
+        "version": "acc5d54e40815c1f4f276290866969e6",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/19.webp"
+      },
+      {
+        "id": "1e_VfNRWX6TfjbVwnOD0_AiZtjlffkNd5",
+        "name": "IMG_2895.HEIC",
+        "version": "321df3884bb9fa0060c27d95fadaeb86",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/20.webp"
+      },
+      {
+        "id": "1r2FDmwx1Pa0kff49nneGnwtOA0YFR4KD",
+        "name": "IMG_3198.JPG",
+        "version": "7c2620208d3730f681666d87c00c0406",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/21.webp"
+      },
+      {
+        "id": "1J-x3XEpdgQ__gEC8IRJCBwQKzji7GRKi",
+        "name": "IMG_3199.JPG",
+        "version": "ebe500fc79020eb1c012e44d3dcfa945",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/22.webp"
+      },
+      {
+        "id": "1hmugrvif_aA-quW4_PAP3GgPU-a-aqIi",
+        "name": "IMG_3200.JPG",
+        "version": "52de1024fc52c843dddbfa59e79359d5",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/23.webp"
+      },
+      {
+        "id": "1Ls3WEJu6lk63TSvQhm9NL_pwiX5LFWfW",
+        "name": "IMG_3201.JPG",
+        "version": "80804b5d767a9d9e219260c05ea43368",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/24.webp"
+      },
+      {
+        "id": "1YqUY84Z-2Irh0qy3NsXg8pR6n9BjFlVO",
+        "name": "IMG_3202.JPG",
+        "version": "02e4f4b8fc706f6d176bcf1a9c6562e2",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/25.webp"
+      },
+      {
+        "id": "1Gdfg2YW5zq1QFZZdu-B3CSuu69Y_Fe4d",
+        "name": "IMG_3203.JPG",
+        "version": "8040e7411e7fc8d76c9e3d3b14fbce88",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/26.webp"
+      },
+      {
+        "id": "10TAZkQ5wOeCz10_QI5Si4blqG4CJiHAC",
+        "name": "IMG_3204.JPG",
+        "version": "80c356ee831e535e20070572d5251527",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/27.webp"
+      },
+      {
+        "id": "18l6CDed53hGelNXse1cH12_2U8cWM_Ma",
+        "name": "IMG_3205.JPG",
+        "version": "3a29b046c1c4d1729e530bb727968eba",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/28.webp"
+      },
+      {
+        "id": "1bMZ-5f_yHRU3Ydk0juBEll5gAY1V_WXO",
+        "name": "IMG_3207.JPG",
+        "version": "bc961470f79b98c679b405a99abdb94d",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/29.webp"
+      },
+      {
+        "id": "1iEI7EkL8CbatbcH6lKlMCE72seNSvE_K",
+        "name": "IMG_3208.JPG",
+        "version": "2ff683dc4d7ca972d8f3925befa6a1bd",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/30.webp"
+      },
+      {
+        "id": "1u5_dF3xqwoLhEltE6792uQ-lCIMN3Bd-",
+        "name": "IMG_3209.JPG",
+        "version": "b2ac22b763330b6bda1f238e464da5ff",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/31.webp"
+      },
+      {
+        "id": "1aDDT0v56TRQPTYXtNgq-Ern4W-X6nwqG",
+        "name": "IMG_3210.JPG",
+        "version": "1495189b38744e3ff12bdc2b5316b69a",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/32.webp"
+      },
+      {
+        "id": "1w05h58u-PU72ioklv644ig3ingKPjdRV",
+        "name": "IMG_3211.JPG",
+        "version": "2d9af925a0e873fe780a8b5e52856c2b",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/33.webp"
+      },
+      {
+        "id": "1NtTH7BW9aWjo7a2r9G1P94oYvJMfHUWf",
+        "name": "IMG_3212.JPG",
+        "version": "c6a201e6cd3adb1bfc4048683d1234e5",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/34.webp"
+      },
+      {
+        "id": "16EjCyszmQeRiG2Xu0e3VryKS938Eo1pi",
+        "name": "IMG_3213.JPG",
+        "version": "a2ba7b489b2352e4de958465ce3ccda3",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/35.webp"
+      },
+      {
+        "id": "1Q7FldFEq6XLublnuQOh-NR4ntDjRnmY2",
+        "name": "IMG_3214.JPG",
+        "version": "b1a04c10e01043ffde88ec2dbb416685",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/36.webp"
+      },
+      {
+        "id": "1jManQDImGzXgjBfSFAfZXW3xreYb3xfx",
+        "name": "IMG_3215.JPG",
+        "version": "f07a6ed2d81f70efb94fc65a210b2970",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/37.webp"
+      },
+      {
+        "id": "18Q1WFK7Q7xyt1ZmNsvEtaV_E5EafFBaN",
+        "name": "IMG_5694.HEIC",
+        "version": "e7dd0768d077c3e27a1630e336e5d736",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/38.webp"
+      },
+      {
+        "id": "1wAfE1ldxSruwGhx9OFIzGdqaLzGtsUKA",
+        "name": "IMG_6482.HEIC",
+        "version": "b6d4a7dc90bf7f250f7c472347dd35d5",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/39.webp"
+      },
+      {
+        "id": "1TKzVM2pvchMVPRYA2j5GnJ6TEMKzAccz",
+        "name": "IMG_6483.HEIC",
+        "version": "f1cb372c87356654c9450e2bd5615ebf",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/40.webp"
+      },
+      {
+        "id": "1YAJo-PdpCdj4_NUDCbAYqs8ttybyrEQi",
+        "name": "IMG_7288.HEIC",
+        "version": "77f03167ba35acd1c1492da3c4f596e3",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/41.webp"
+      },
+      {
+        "id": "1LkNpKL55Apr-ucHgFqtOkmg8IqOudKu0",
+        "name": "IMG_7289.HEIC",
+        "version": "54b36a5c8e661060baa2fa8073c4f3a6",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/42.webp"
+      },
+      {
+        "id": "1enTniTbQlM6CjigsQn7VCf_EcWTlbFWW",
+        "name": "IMG_7359.HEIC",
+        "version": "df415dc3cb33139805072ba8b56b154f",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/43.webp"
+      },
+      {
+        "id": "1Ujfsys1A_DTA8ZFoo-7ocNc2_Pwxcfd-",
+        "name": "IMG_7490.HEIC",
+        "version": "2f37c36fc4e1d72759489a82d09e6926",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/44.webp"
+      },
+      {
+        "id": "1u-8edUA8fEMiNn4WIfIpwu--NZy31_V3",
+        "name": "IMG_8835.HEIC",
+        "version": "523037c5d08a251e9fa4f7742548bbe5",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/45.webp"
+      },
+      {
+        "id": "1CxGFJJlV10jfLk7RKv24RW3hiAbk4vZZ",
+        "name": "IMG_8905.HEIC",
+        "version": "e6f764e78c15b665d5e6129098d761fb",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-21/46.webp"
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "sofiya-ovcha-kupel-barzaritsa",
+    "title": "София, Овча Купел, Бързарица",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Овча Купел, Бързарица",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/02.webp",
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/03.webp",
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/04.webp",
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/05.webp",
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/06.webp",
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/07.webp",
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/08.webp",
+      "/projects/drive/sofiya-ovcha-kupel-barzaritsa/09.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1GjoKWGQWC8a26WJUBZqOlSDO-HD3zaIx",
+    "drive_folder_name": "София,Овча Купел, Бързарица ",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1sQ413F9pGWJB5D2b0ngeEB1RC0ovY4Xr",
+        "name": "IMG_3327.JPG",
+        "version": "a35c32f338f2e8db4b241af9cd6fe4f9",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/01.webp"
+      },
+      {
+        "id": "1lhqOo6GHUEK4IEC7qE1N3fj0VMI-kVJw",
+        "name": "IMG_3328.JPG",
+        "version": "e2034632e8d9e1e1687a465e5540b359",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/02.webp"
+      },
+      {
+        "id": "1_eIerO_QZmpjiuCmOq68QqIOtDQaLL10",
+        "name": "IMG_3329.JPG",
+        "version": "20ee630645b5786d52f40ba70602ae0c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/03.webp"
+      },
+      {
+        "id": "1YCBiX3k6dhDsK8J1IlO9yE_Rbh7iufSb",
+        "name": "IMG_3330.JPG",
+        "version": "8a25329e4e8656000eab2ed103552341",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/04.webp"
+      },
+      {
+        "id": "1mfdKjADqKrV6De_xiAPWr_NVq00WWvkX",
+        "name": "IMG_3331.JPG",
+        "version": "ad514d67c9a61ff6318d692ababc0bfb",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/05.webp"
+      },
+      {
+        "id": "1MZr2Dn5a5GM2buxc8zRt6cTReE06CTV6",
+        "name": "IMG_3332.JPG",
+        "version": "2c33d1cb998f8aa9f9695e8b335057ac",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/06.webp"
+      },
+      {
+        "id": "10UWLyJX7dwthJAaVI2_BavsFHcEEKvk3",
+        "name": "IMG_3333.JPG",
+        "version": "27cc68a1081e37d3f0fa2363e4267eff",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/07.webp"
+      },
+      {
+        "id": "1h8CWNGjuoBYLzjoY4XISlUc_8bFkYtrk",
+        "name": "IMG_3334.JPG",
+        "version": "d08fb60679903a1ee1180012fcf265a4",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/08.webp"
+      },
+      {
+        "id": "143dWbFJQYuUcMJCHgdcU3cLXi9wk9DU7",
+        "name": "IMG_3335.JPG",
+        "version": "f62a2ea6d3c20b1e909e742227658ed5",
+        "image": "/projects/drive/sofiya-ovcha-kupel-barzaritsa/09.webp"
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "sofiya-ovcha-kupel-maestro-kanev",
+    "title": "София, Овча Купел, Маестро Кънев",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Овча Купел, Маестро Кънев",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/02.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/03.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/04.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/05.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/06.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/07.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/08.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/09.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/10.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/11.webp",
+      "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/12.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1AwBd3mjR1bk85dlt9ouJIKQ6A05Dzliu",
+    "drive_folder_name": "София,Овча Купел, Маестро Кънев",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1FnCoUXL3cJ1ljCq_aN_UsWvVVa6fvKL3",
+        "name": "IMG_3336.HEIC",
+        "version": "c768958ee6294fdaced80310f41056a7",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/01.webp"
+      },
+      {
+        "id": "1LC0fj8waskx49Z0c1aO-wt2xUSmtx3iL",
+        "name": "IMG_3337.HEIC",
+        "version": "f10c5a3f88f9128a1728161828fa3dac",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/02.webp"
+      },
+      {
+        "id": "1b3Czks-rHExCq9MQWnzcc3xBQmLdWSQZ",
+        "name": "IMG_3338.HEIC",
+        "version": "2f9d5dbf80c1cfea293f8a71b974706f",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/03.webp"
+      },
+      {
+        "id": "1kiL4B02eCYWaJ2hf2EcN8hke7cchWTbP",
+        "name": "IMG_3339.HEIC",
+        "version": "0797682226184d027ea7a7fbba53b8dd",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/04.webp"
+      },
+      {
+        "id": "1ufNdTxmO-01SV3sqe0w6fAxGqhh5dwQ7",
+        "name": "IMG_3340.HEIC",
+        "version": "82f9ef02f35c078d16cf54d1fc60695f",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/05.webp"
+      },
+      {
+        "id": "1bT0jfxKShchvgronQvPcZF75R3ywTlFZ",
+        "name": "IMG_3341.HEIC",
+        "version": "566b56f4bee4b70f6d40a44df1b253c0",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/06.webp"
+      },
+      {
+        "id": "1SloWG3LsuN8ozR8pcBe7iPBBKgZOMk6i",
+        "name": "IMG_3342.JPG",
+        "version": "e0780f23ceb3d9fa913dbdfb6dace04a",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/07.webp"
+      },
+      {
+        "id": "13U_k1TvBkmR3OdIto3KhjN8Y_1VP7iwB",
+        "name": "IMG_3343.JPG",
+        "version": "c0b3f8353012dbba81874653f0f9e8c0",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/08.webp"
+      },
+      {
+        "id": "1YGjzcHWzZtVEMfFl29xgUdAI7xXg8aIm",
+        "name": "IMG_3344.JPG",
+        "version": "1c3c5eff7fcd2b397eae6df1a7f72101",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/09.webp"
+      },
+      {
+        "id": "1HeKfThyohrWChIeKhj-l5d-S-tcUL_Fe",
+        "name": "IMG_3345.JPG",
+        "version": "3034d19014fd959edf3d98bdc6610f32",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/10.webp"
+      },
+      {
+        "id": "1g8Qfpnf_yY6VEZrkYlaw6OcXMyu3LNs8",
+        "name": "IMG_3346.JPG",
+        "version": "7b89e0436d0b2f7e8157f732a08608a3",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/11.webp"
+      },
+      {
+        "id": "12xH1WWGPS5goGQ0fd4Q6-64cs5lZFXG1",
+        "name": "IMG_3347.JPG",
+        "version": "bd6f297dc0b1519c212326908ea33449",
+        "image": "/projects/drive/sofiya-ovcha-kupel-maestro-kanev/12.webp"
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "sofiya-ovcha-kupel-obshtina-sredets-stroy",
+    "title": "София, Овча Купел, Община - Средец строй",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Овча Купел, Община - Средец строй",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/02.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/03.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/04.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/05.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/06.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/07.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/08.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/09.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/10.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/11.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/12.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/13.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/14.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/15.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/16.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/17.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/18.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/19.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/20.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/21.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/22.webp",
+      "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/23.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1WonGb1yVUFJu0Tn3pJCpJ2h0ZCsfk98k",
+    "drive_folder_name": "София,Овча Купел,Община - Средец строй",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1yopnlmkbNUsIQ_A8wfsCiMf9_iZCRglE",
+        "name": "IMG_3306.JPG",
+        "version": "8f4e0ffa88ee1895fdfd5137226cd9b3",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/01.webp"
+      },
+      {
+        "id": "1V3f1oeN3v_ShD2gN5_WFjrk0SskQTaM-",
+        "name": "IMG_3307.JPG",
+        "version": "a14db6bdea6be23a3733db1e9979a1e0",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/02.webp"
+      },
+      {
+        "id": "1cbSvK38vEmz4lk_aAT1hKiYXs9CIeOWz",
+        "name": "IMG_3308.JPG",
+        "version": "82f24dc910c7ce8f0aa523ffe85d0cd2",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/03.webp"
+      },
+      {
+        "id": "14yffTHNjW_B9t-0kvbXTP_NTDiRT_ews",
+        "name": "IMG_3309.JPG",
+        "version": "03cd52fbbeacfe7bebd26bf8d824ff4c",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/04.webp"
+      },
+      {
+        "id": "1kbxSWQCKZo5dfhIfxVR6pyGtNn3NeN_W",
+        "name": "IMG_3310.JPG",
+        "version": "ca3132dc14fb3b3a7f54755811dea865",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/05.webp"
+      },
+      {
+        "id": "1pDBH1llXYzvJIzsjpRd2IzYjeLYxQpBL",
+        "name": "IMG_3311.JPG",
+        "version": "001707cf9cf2e41c278ce3df24941b1e",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/06.webp"
+      },
+      {
+        "id": "1Sxg21THI7lUkFNswy2c1Br5SDUnSajPM",
+        "name": "IMG_3312.JPG",
+        "version": "447230a6454cbab0579f24e710c83de8",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/07.webp"
+      },
+      {
+        "id": "1WmzN97fI5lVemt3E9Tw6bkWN8-v0zkvA",
+        "name": "IMG_3313.JPG",
+        "version": "74bf9fec5a06bcdb04ef88f08d1ec98e",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/08.webp"
+      },
+      {
+        "id": "1Q49cQlIbtENZSQ8z55xmfkKg-3V4axfx",
+        "name": "IMG_3314.JPG",
+        "version": "75836ecf6a9a31db2e6ffba9f8c8761f",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/09.webp"
+      },
+      {
+        "id": "1WS5Psowy890PhL3oK48RAj15TKcMQeS0",
+        "name": "IMG_3315.JPG",
+        "version": "7956fb94eb1aad47fee99105fc407e54",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/10.webp"
+      },
+      {
+        "id": "1nlt31_j_Cn6nIl8vd1bEwztsZ7BcPDe6",
+        "name": "IMG_3316.JPG",
+        "version": "e25fcf2815b24a82a58a67b4f1847da9",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/11.webp"
+      },
+      {
+        "id": "1w7ZlyBsCjtJ_EQnZ_3e190vIbJNxm1WB",
+        "name": "IMG_3317.JPG",
+        "version": "ced50011db4117422cfcb7107cd62452",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/12.webp"
+      },
+      {
+        "id": "1yxPQ6RyKMRoTnYE2yr7GI67aD_1PRkcV",
+        "name": "IMG_3318.JPG",
+        "version": "e284d160eb34c91730beca15dafc87fb",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/13.webp"
+      },
+      {
+        "id": "1JIZ9vtpn_E44ar0R4p6NcUgEKaCbAJQU",
+        "name": "IMG_3321.JPG",
+        "version": "928a0d92c8795295304e5803fbff12fc",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/14.webp"
+      },
+      {
+        "id": "13L29ScHiqq2CxP5fCXDnoefFKP4vNG3G",
+        "name": "IMG_4733.HEIC",
+        "version": "2ffb29db2a9a035a23485408e2de0933",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/15.webp"
+      },
+      {
+        "id": "1kagtPwu8mNsdLJAO4th7IWoig62AD4vK",
+        "name": "IMG_4735.HEIC",
+        "version": "1de4984d48f332495fb31cb76bbaa5ed",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/16.webp"
+      },
+      {
+        "id": "193NfmJeif_g7pze1lrPwDqfJfjNq0POI",
+        "name": "IMG_9938.HEIC",
+        "version": "5af5f634f9733cbbb3072739992260d0",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/17.webp"
+      },
+      {
+        "id": "1vPWtL6NcqWoL3bId5PLiZAb0mA5no6QB",
+        "name": "IMG_9939.HEIC",
+        "version": "790e142264dd25dbe18e79322c132ce8",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/18.webp"
+      },
+      {
+        "id": "1GGMoA8WFtzE5U-IIzoMBiE5bgTvfotih",
+        "name": "IMG_9940.HEIC",
+        "version": "178f3fbe36e3c303297ac2a633b22c36",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/19.webp"
+      },
+      {
+        "id": "1RnwfmAC-bVgHNNjpysUttkwGMflQ-eFA",
+        "name": "IMG_9941.HEIC",
+        "version": "3de8a0b14ddab8156d863e6d1818c2c2",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/20.webp"
+      },
+      {
+        "id": "196Hb2RkViF16Dv93XidIrtXGWtBjv1Vb",
+        "name": "IMG_9942.HEIC",
+        "version": "09cd4e70f11d7c46e46c655827243e51",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/21.webp"
+      },
+      {
+        "id": "1KlJfybYAuP6r74L1qN1Dqou_S8Y5tBB7",
+        "name": "IMG_9943.HEIC",
+        "version": "fbf6d679bebdf2732468f1b4075dfef5",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/22.webp"
+      },
+      {
+        "id": "1qt7AKpHJCAbuei8vFyYoKs2nsHJFphGn",
+        "name": "IMG_9946.HEIC",
+        "version": "d40dfe53afd35f27eb8e7bfbcd2fd180",
+        "image": "/projects/drive/sofiya-ovcha-kupel-obshtina-sredets-stroy/23.webp"
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "slug": "sofiya-simeonovsko-shose-19-2",
+    "title": "София, Симеоновско Шосе 19, 2",
+    "category": "Жилищни сгради",
+    "category_source": "jev",
+    "location": "София, Симеоновско Шосе 19, 2",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/sofiya-simeonovsko-shose-19-2/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/02.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/03.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/04.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/05.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/06.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/07.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/08.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/09.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/10.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/11.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/12.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/13.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/14.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/15.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/16.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/17.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/18.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/19.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/20.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/21.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/22.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/23.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/24.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/25.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/26.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/27.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/28.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/29.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/30.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/31.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/32.webp",
+      "/projects/drive/sofiya-simeonovsko-shose-19-2/33.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1rJzoB3UEv4XRpm7yyfGfXBsGqBxvqkfg",
+    "drive_folder_name": "София,Симеоновско Шосе 19,2",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1n7pq2_3W51lmAnmfYF6PvFr-cmUvgN94",
+        "name": "IMG_0410.HEIC",
+        "version": "9dc09ae07d5c540b9f2992907b03b272",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/01.webp"
+      },
+      {
+        "id": "1UP-RAjzQLC2tdNI3RLiJx8hhBJLiTd6o",
+        "name": "IMG_0411.HEIC",
+        "version": "e0583d74fb3f9440a7225dbeb43c14dc",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/02.webp"
+      },
+      {
+        "id": "1y1Ml1R5LOKbiZbGgNC59cXWGcwWQ4B_E",
+        "name": "IMG_0412.HEIC",
+        "version": "57ecea98a3f35246d92c230316d1d629",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/03.webp"
+      },
+      {
+        "id": "1vpmix3mWeohbNX_L7zB32q0PAOk1eVqP",
+        "name": "IMG_0547.HEIC",
+        "version": "a77aa984ec39e813496ad2d45b9a5cf8",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/04.webp"
+      },
+      {
+        "id": "1IL2qqpJQ1aTi5LP41cEv4SSqYoCNsxed",
+        "name": "IMG_0548.HEIC",
+        "version": "8fa490262d42de9a41818f7b9f10a84b",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/05.webp"
+      },
+      {
+        "id": "1SOBxYUt4FdLzDlOMYYTXV2G3yfN-DP6T",
+        "name": "IMG_0549.HEIC",
+        "version": "6baae29a2d9122e5d7ada25cb36b1e90",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/06.webp"
+      },
+      {
+        "id": "1Nx9ePF_67cOoslnxFJGcl5mB2gyYa8hZ",
+        "name": "IMG_0582.HEIC",
+        "version": "161d89bc41be79d34d22490e87edb0dd",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/07.webp"
+      },
+      {
+        "id": "1H_D9rP9qd1vgC3PLmrqkWDYbBkzKv028",
+        "name": "IMG_0587.HEIC",
+        "version": "bcbfceba50394230a8d6742c26f93340",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/08.webp"
+      },
+      {
+        "id": "1b9wXOdy8BkjbZ_mq35FRk_K7CYzzk_gz",
+        "name": "IMG_0857.HEIC",
+        "version": "50ec04bc15c0dd6e4649a98df32576d4",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/09.webp"
+      },
+      {
+        "id": "1dVtKkcjfiKeusfqT7e_1sVjFNeZLFUDi",
+        "name": "IMG_0858.HEIC",
+        "version": "5db4bcfc43c67f237530e8b854b40c75",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/10.webp"
+      },
+      {
+        "id": "1i5LUGoAP8A6UcxRQs11zjD4gsaF6yZOh",
+        "name": "IMG_1107.HEIC",
+        "version": "cf03db9e02e4b43f2932781fb8857245",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/11.webp"
+      },
+      {
+        "id": "1aJ5h8dGxwQh05Rp3xvT2DMR9PMwVyJdP",
+        "name": "IMG_1108.HEIC",
+        "version": "7b26daef71bbc35542de863f00766197",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/12.webp"
+      },
+      {
+        "id": "1h-tP0c6wD4pBHmFvjkQG-1qbeGnJ7ir_",
+        "name": "IMG_1564.HEIC",
+        "version": "ef0b907f91dd767f8d74265185a542fe",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/13.webp"
+      },
+      {
+        "id": "1AISRovfPx0dvkfdgQMRESqQOuQDR82tJ",
+        "name": "IMG_1565.HEIC",
+        "version": "f14b1037be9c305971c81051b42a7718",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/14.webp"
+      },
+      {
+        "id": "1GI2zKzjZXRN9BlZjTDsEFe8ODA5UnP_8",
+        "name": "IMG_1566.HEIC",
+        "version": "6af01857518695791928be653d03be7d",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/15.webp"
+      },
+      {
+        "id": "1a4h9OUQb1XtMa17z5ELYvIAT4qiWYE57",
+        "name": "IMG_1567.HEIC",
+        "version": "e62750e16b01c1bf34324da3dd468f81",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/16.webp"
+      },
+      {
+        "id": "1G3qQeMjlm3Hus5QbY3nHgQbbNfGHSFNz",
+        "name": "IMG_1633.HEIC",
+        "version": "d154021c2cc8a9b69e0618bb68cba0f9",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/17.webp"
+      },
+      {
+        "id": "1BV3EHjK9CLtzUWoRbET-yTM6yPa_JG6Q",
+        "name": "IMG_1713.HEIC",
+        "version": "03bc8d5f492132825c5249cb3085decd",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/18.webp"
+      },
+      {
+        "id": "14mQu-Lj12MPkWBX847uWiRGRHlFK3aEt",
+        "name": "IMG_2744.HEIC",
+        "version": "193e14feb10e668b01f0d620a1b5d703",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/19.webp"
+      },
+      {
+        "id": "1VH96xH3T1nWZFtcDK4qa1XDQ17VWk2mb",
+        "name": "IMG_2745.HEIC",
+        "version": "75bab2b5a9d1f98076ff2f65570e5bef",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/20.webp"
+      },
+      {
+        "id": "1wWLRdKWmK4DmEcAm3d6ka6tNBEeQeH0S",
+        "name": "IMG_2767.HEIC",
+        "version": "8331ceba7627ed9995e11c887c86af0c",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/21.webp"
+      },
+      {
+        "id": "1NulLwjQaix00RWDX1HpBbCgZWLZyGmX1",
+        "name": "IMG_2800.HEIC",
+        "version": "8edd186267abecc53e1226794715b8cd",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/22.webp"
+      },
+      {
+        "id": "1aNwBlHZ3MJ9wslmRpvNN_rPqkBTX7QFG",
+        "name": "IMG_3187.JPG",
+        "version": "2a1dc57f78b2ea98c92b62531047b437",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/23.webp"
+      },
+      {
+        "id": "1_LGhANWIYxWtxn7Yk5E0GIv29mwTC1ax",
+        "name": "IMG_3188.JPG",
+        "version": "7d4100d8ac94a607409ae8db655efce8",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/24.webp"
+      },
+      {
+        "id": "1FD2eR7wk2sl9oftIJS4l9yg-v_v1oTB8",
+        "name": "IMG_3189.JPG",
+        "version": "eeef37ab5a5d6cf44422fd88c1141a2c",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/25.webp"
+      },
+      {
+        "id": "1WfN4JHmRmyXgp-4LfyDanpN95N-W07DE",
+        "name": "IMG_3190.JPG",
+        "version": "71cfafd272b768bee4a94d7bae08d5fd",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/26.webp"
+      },
+      {
+        "id": "1e_fQsOZhhtWpEnGmA62GfPm9Pw2Z8N-5",
+        "name": "IMG_3191.JPG",
+        "version": "e82c0d5a851d73b375bd013c4493425b",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/27.webp"
+      },
+      {
+        "id": "12SorOzWS3P5hw1AlPnfPUx45toe_LX1d",
+        "name": "IMG_3192.JPG",
+        "version": "53399465fe5c7a96e5f6536e58ed2323",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/28.webp"
+      },
+      {
+        "id": "1bUG63MOXQcEKiFTSj9NEcsIRCM8hNbvp",
+        "name": "IMG_3193.JPG",
+        "version": "8a0eed9078624a15180bac3d3917ea95",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/29.webp"
+      },
+      {
+        "id": "175Tuq7eKlZvG6VkyXtKwdqnbq1EJWKu2",
+        "name": "IMG_3194.JPG",
+        "version": "aa8ba47d8d8422e116f24b6b044c8f5f",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/30.webp"
+      },
+      {
+        "id": "1OjAyiu_mbWgoxeerpY2dro1bLykSdqHP",
+        "name": "IMG_3195.JPG",
+        "version": "21436a6b00e84eaa834f2850a9449e00",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/31.webp"
+      },
+      {
+        "id": "1TzQj-tWzyJSPxHHaI31JUWUwbP4ygeHI",
+        "name": "IMG_3196.JPG",
+        "version": "2d0c6f64135da78986f6fb1f5a159092",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/32.webp"
+      },
+      {
+        "id": "1XpZOmYBU5y5FQ9IM5oi22tWjbXBikFq6",
+        "name": "IMG_3197.JPG",
+        "version": "c97d024ebaafdea106936dc28684ed88",
+        "image": "/projects/drive/sofiya-simeonovsko-shose-19-2/33.webp"
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "slug": "starosel-hotel-2",
+    "title": "Старосел, Хотел 2",
+    "category": "Хотели и туризъм",
+    "category_source": "jev",
+    "location": "Старосел, Хотел 2",
+    "client": null,
+    "scope": null,
+    "description": null,
+    "cover_image_url": "/projects/drive/starosel-hotel-2/01.webp",
+    "gallery_image_urls": [
+      "/projects/drive/starosel-hotel-2/02.webp",
+      "/projects/drive/starosel-hotel-2/03.webp",
+      "/projects/drive/starosel-hotel-2/04.webp",
+      "/projects/drive/starosel-hotel-2/05.webp",
+      "/projects/drive/starosel-hotel-2/06.webp",
+      "/projects/drive/starosel-hotel-2/07.webp",
+      "/projects/drive/starosel-hotel-2/08.webp",
+      "/projects/drive/starosel-hotel-2/09.webp",
+      "/projects/drive/starosel-hotel-2/10.webp",
+      "/projects/drive/starosel-hotel-2/11.webp",
+      "/projects/drive/starosel-hotel-2/12.webp",
+      "/projects/drive/starosel-hotel-2/13.webp",
+      "/projects/drive/starosel-hotel-2/14.webp",
+      "/projects/drive/starosel-hotel-2/15.webp",
+      "/projects/drive/starosel-hotel-2/16.webp",
+      "/projects/drive/starosel-hotel-2/17.webp",
+      "/projects/drive/starosel-hotel-2/18.webp"
+    ],
+    "map_embed_url": null,
+    "partner_url": null,
+    "featured": false,
+    "protocol": null,
+    "drive_folder_id": "1-75eo6mU1_5trHQ5f98ZelfZPEW3CDV7",
+    "drive_folder_name": "Старосел,Хотел 2",
+    "drive_description": null,
+    "drive_files": [
+      {
+        "id": "1mFUzlJhLFyK3JTWDaYfq2X4UV1LscQii",
+        "name": "IMG_0557.HEIC",
+        "version": "812dc735fbe2cfaa391d51922a3d9ed9",
+        "image": "/projects/drive/starosel-hotel-2/01.webp"
+      },
+      {
+        "id": "1rCu-Mf2Cmcl3yQv3f4VR0W184JUd06b_",
+        "name": "IMG_0558.HEIC",
+        "version": "27293f90996f4a2a77d183d67f030dbc",
+        "image": "/projects/drive/starosel-hotel-2/02.webp"
+      },
+      {
+        "id": "1m7CMPL8RnCJHVfImCcjNjrcnEbq0uqK7",
+        "name": "IMG_0559.HEIC",
+        "version": "7b68f704b5648dc936416a7d8fdcc97d",
+        "image": "/projects/drive/starosel-hotel-2/03.webp"
+      },
+      {
+        "id": "1Rc-o2NC4Cmd0dgUfLtbIp3Suh9nrh7ek",
+        "name": "IMG_1086.HEIC",
+        "version": "27be734d247c76cb0691b7889b4eadd1",
+        "image": "/projects/drive/starosel-hotel-2/04.webp"
+      },
+      {
+        "id": "1iFWx6o7jeEIZz4L21cztHnBYdLr3nM_5",
+        "name": "IMG_1091.HEIC",
+        "version": "3343a3db5d2be0aeab249493374c28df",
+        "image": "/projects/drive/starosel-hotel-2/05.webp"
+      },
+      {
+        "id": "1J-YcJmHetiDubJoiCUuWfLyItOjfzO2X",
+        "name": "IMG_1124.HEIC",
+        "version": "e8c162461fe6753731778978fd6b7823",
+        "image": "/projects/drive/starosel-hotel-2/06.webp"
+      },
+      {
+        "id": "1ToHWmf9804SU08gcwXdakGE0d5uARRR0",
+        "name": "IMG_1350.HEIC",
+        "version": "01dc593d82698db278dba4d87846ac86",
+        "image": "/projects/drive/starosel-hotel-2/07.webp"
+      },
+      {
+        "id": "1KduNLfLltfe_u4G2SOCE4gWni9_3Gof-",
+        "name": "IMG_1351.HEIC",
+        "version": "9081d67ec1d2cd7720861ca69f0e0aab",
+        "image": "/projects/drive/starosel-hotel-2/08.webp"
+      },
+      {
+        "id": "1GiXa2-82-AGXytpLVBQIR_PHZySj3sGZ",
+        "name": "IMG_1352.HEIC",
+        "version": "caf29987f4d043ae56a22bbd4c15e299",
+        "image": "/projects/drive/starosel-hotel-2/09.webp"
+      },
+      {
+        "id": "1ugSK5ooeYyjJLngt3CoJ2UuQjNznpN5L",
+        "name": "IMG_1353.HEIC",
+        "version": "f7d8aa8bf57599bbf5693d6dec89737a",
+        "image": "/projects/drive/starosel-hotel-2/10.webp"
+      },
+      {
+        "id": "1u6WavcZCA8G5fp3v05_NhXC2k9gTa0J4",
+        "name": "IMG_1354.HEIC",
+        "version": "990a0c0d1187e47fcb855b7dba2fe5c8",
+        "image": "/projects/drive/starosel-hotel-2/11.webp"
+      },
+      {
+        "id": "1CK0-zuwVhbVCjsNQGkKUd5ArM92Ne4qM",
+        "name": "IMG_1355.HEIC",
+        "version": "867dfe1e533450939aedede308e8be48",
+        "image": "/projects/drive/starosel-hotel-2/12.webp"
+      },
+      {
+        "id": "15mL7vkA_uihC2_KJPZJrCy66tiG1mY5I",
+        "name": "IMG_1386.HEIC",
+        "version": "499eb87c637f12611f142203349c27c1",
+        "image": "/projects/drive/starosel-hotel-2/13.webp"
+      },
+      {
+        "id": "1rJtSf9Kg9_5k96HonR3b69wrNsr36qES",
+        "name": "IMG_1396.HEIC",
+        "version": "c7ff026c556757a5bc35fce21a5c3077",
+        "image": "/projects/drive/starosel-hotel-2/14.webp"
+      },
+      {
+        "id": "1WETCXTDZJ3pf9S54peLtSe0iWqLlG2M1",
+        "name": "IMG_1397.HEIC",
+        "version": "3b0f80d27072e79c08ffa5dcb849426d",
+        "image": "/projects/drive/starosel-hotel-2/15.webp"
+      },
+      {
+        "id": "17JohPaHuLblPhjgDQuj7iZk0vCXt3FtP",
+        "name": "IMG_1398.HEIC",
+        "version": "55bb01ad7e7496f0be6d1abe78508a79",
+        "image": "/projects/drive/starosel-hotel-2/16.webp"
+      },
+      {
+        "id": "1E7YpRWQW31QZjoqV21T7qsIJqNUd-6ll",
+        "name": "IMG_1419.HEIC",
+        "version": "a7b6ed9e9a1f55abcc9a83514e6a637e",
+        "image": "/projects/drive/starosel-hotel-2/17.webp"
+      },
+      {
+        "id": "1SmgOrt3RVuVF1r36XDa1nj4vstkfkJ_0",
+        "name": "IMG_1428.HEIC",
+        "version": "028a00b4ce7313a7533644a24f4db465",
+        "image": "/projects/drive/starosel-hotel-2/18.webp"
+      }
+    ]
+  }
+]
