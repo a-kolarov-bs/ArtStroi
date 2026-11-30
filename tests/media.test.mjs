@@ -302,6 +302,9 @@ test('V11: size cap: a video over maxBytes is made again smaller (≤ 1280 px); 
   mkdirSync(e);
   await assert.rejects(optimizeVideo(BIG, join(e, 'v.mp4'), { maxBytes: 20_000 }), { code: 'VIDEO_TOO_BIG' });
   assert.deepEqual(readdirSync(e), [], 'no files left');
+  // Over the bitrate floor, but the second try still does not fit: refused too.
+  await assert.rejects(optimizeVideo(BIG, join(e, 'v.mp4'), { maxBytes: 35_000, minKbps: 1 }), { code: 'VIDEO_TOO_BIG' });
+  assert.deepEqual(readdirSync(e), []);
 });
 
 test('V12: a rotated phone H.264 that is kept as it is reports its upright size', async () => {
@@ -436,4 +439,14 @@ test('S5: videos come after the photos of all folders; a video that never fits t
   assert.equal(r4.changed, false);
   assert.equal(r4.done, true);
   assert.equal(data(out).find((r) => r.drive_folder_name === A).videos, undefined);
+});
+
+test('V17: a small H.264 tagged HLG is not "kept" as it is: it is tone-mapped like any HDR video', async () => {
+  const d = dir();
+  const hlg = join(d, 'hlg.mp4');
+  ff('-i', SMALL, '-c', 'copy', '-bsf:v', 'h264_metadata=colour_primaries=9:transfer_characteristics=18:matrix_coefficients=9', hlg);
+  assert.ok((await probeVideo(hlg)).hdr, 'the fixture is seen as HDR');
+  const r = await optimizeVideo(hlg, join(d, 'v.mp4'));
+  assert.equal(r.result, 'encoded');
+  assert.equal((await probeVideo(join(d, 'v.mp4'))).hdr, false);
 });

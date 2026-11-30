@@ -52,10 +52,10 @@ export const WEBP_QUALITY = 80;
 export const VIDEO = { crf: 26, preset: 'slow', maxSide: 1920, maxFps: 30, audioBitrate: '96k', capSide: 1280, minKbps: 600 };
 // HDR (iPhone: HLG, BT.2020, 10 bit) → SDR BT.709: to linear light, BT.709
 // primaries, tone-mapped (mobius keeps the mid tones and rolls off the
-// highlights; desat=0 keeps the colours), BT.709 curve, 8 bit. Without it the
-// video is only re-labelled and the poster comes out washed out.
+// highlights; desat=0 keeps the colours), BT.709 curve, 8 bit; zscale marks
+// the frames BT.709 and x264 writes that into the file. Without it the video
+// is only re-labelled and the poster comes out washed out.
 const TONEMAP = 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p';
-const BT709 = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709'];
 /** Thrown when a video cannot be made under maxBytes (err.code). */
 export class VideoTooBig extends Error {
   code = 'VIDEO_TOO_BIG';
@@ -234,8 +234,7 @@ export async function optimizeVideo(inPath, outPath, {
     const tail = ['-map_metadata', '-1', '-metadata', `comment=${marker(audio)}`, '-movflags', '+faststart', '-f', 'mp4', tmp];
     const encode = async (L, rate = []) => {
       const r = await ffmpeg(['-y', '-i', inPath, '-map', '0:v:0', ...sound, '-vf', filters(L),
-        '-c:v', 'libx264', '-preset', VIDEO.preset, '-crf', String(VIDEO.crf), ...rate, '-pix_fmt', 'yuv420p',
-        ...(info.hdr ? BT709 : []), ...tail], { signal });
+        '-c:v', 'libx264', '-preset', VIDEO.preset, '-crf', String(VIDEO.crf), ...rate, '-pix_fmt', 'yuv420p', ...tail], { signal });
       if (r.code !== 0) throw new Error(`ffmpeg: ${r.stderr.trim().split('\n').slice(-2).join(' ')}`);
     };
     await encode(VIDEO.maxSide);
