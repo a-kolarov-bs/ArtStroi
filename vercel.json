@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "FFMPEG_BIN=/bin/sh npm install",
   "headers": [
     {
       "source": "/(.*)",

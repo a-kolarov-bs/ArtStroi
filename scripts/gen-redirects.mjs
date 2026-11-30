@@ -85,6 +85,11 @@ const text = [
 const vercelOut = join(root, 'vercel.json');
 const vercelText = JSON.stringify({
   $schema: 'https://openapi.vercel.sh/vercel.json',
+  // The site build needs no ffmpeg (only scripts/sync-drive.mjs and
+  // `npm run media` do, in GitHub Actions and locally). ffmpeg-static's
+  // install script skips its ~75 MB download when FFMPEG_BIN names an
+  // existing file, so a failed download can never break a deploy.
+  installCommand: 'FFMPEG_BIN=/bin/sh npm install',
   // The *.vercel.app demo stays out of search results; the real domain is
   // indexed normally once it points here (no code change needed).
   headers: [
