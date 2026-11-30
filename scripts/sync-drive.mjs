@@ -30,27 +30,26 @@
 //      OPENROUTER_API_KEY (optional, for the category), JEV_URL (optional, tests).
 // Exit: 0 done (also with warnings), 1 setup error or the Drive folder cannot be read.
 import { createHash, sign } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, rmSync } from 'node:fs';
+import { copyFileSync, createWriteStream, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 import sharp from 'sharp';
-import heicDecode from 'heic-decode';
-import { makeVariants } from './make-image-variants.mjs';
+import { optimizeImage, optimizeVideo, IMAGE_EXT, VIDEO_EXT, isVideoMime } from './media/optimize.mjs';
 import { VARIANT_WIDTHS, variantPath } from '../src/data/image-variants.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DRIVE_FOLDER_ID = '1pXALH0lKNeaUr8oyx1DFjbLex8E7ZYO1';
 export const CATEGORIES = ['Жилищни сгради', 'Хотели и туризъм', 'Обществени сгради', 'Инфраструктура', 'Паркове и детски площадки'];
 export const DEFAULT_CATEGORY = 'Жилищни сгради';
-const MAX_SIDE = 2400;
-const WEBP_QUALITY = 80;
 const MIN_PHOTOS = 2;
 
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 const GDOC_MIME = 'application/vnd.google-apps.document';
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-const IMAGE_EXT = { '.heic': 'image/heic', '.heif': 'image/heif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' };
 
 // ─── small helpers ───────────────────────────────────────────────
 
@@ -100,6 +99,8 @@ const imageMime = (f) => {
   if (IMAGE_EXT[ext]) return IMAGE_EXT[ext];
   return /^image\/(heic|heif|jpeg|png)$/.test(f.mimeType ?? '') ? f.mimeType : null;
 };
+/** MP4, MOV or M4V (by name, else by Drive's mime type). */
+const videoMime = (f) => VIDEO_EXT[extname(f.name).toLowerCase()] ?? (isVideoMime(f.mimeType) ? f.mimeType : null);
 const descriptionKind = (f) => {
   const ext = extname(f.name).toLowerCase();
   if (f.mimeType === GDOC_MIME) return 'gdoc';
@@ -302,9 +303,9 @@ async function driveSource(rootId) {
   if (!tr.ok) throw new Error(`Google token: HTTP ${tr.status}`);
   const { access_token: token } = await tr.json();
   const api = 'https://www.googleapis.com/drive/v3/files';
-  const get = async (url) => {
+  const get = async (url, signal = AbortSignal.timeout(120_000)) => {
     for (let attempt = 1; ; attempt++) {
-      const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(120_000) });
+      const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal });
       if (r.ok) return r;
       if (attempt >= 3 || (r.status < 500 && r.status !== 429)) throw new Error(`Drive: HTTP ${r.status} for ${url.replace(/\?.*/, '')}`);
       await new Promise((res) => setTimeout(res, 2000 * attempt));
@@ -337,6 +338,11 @@ async function driveSource(rootId) {
         : `${api}/${file.id}?alt=media&supportsAllDrives=true`;
       return Buffer.from(await (await get(url)).arrayBuffer());
     },
+    /** A video (200 MB–1 GB from a phone) goes to a file as it comes, not into memory. */
+    async downloadTo(file, path, signal) {
+      const r = await get(`${api}/${file.id}?alt=media&supportsAllDrives=true`, signal);
+      await pipeline(Readable.fromWeb(r.body), createWriteStream(path));
+    },
   };
 }
 
@@ -353,77 +359,18 @@ export function localSource(dir) {
         .map((n) => ({ id: `local:${folder.name}/${n}`, name: n, mimeType: FOLDER_MIME }));
       return [...subfolders, ...names.filter((n) => statSync(join(folder.path, n)).isFile()).map((n) => {
         const buf = readFileSync(join(folder.path, n));
-        return { id: `local:${folder.name}/${n}`, name: n, mimeType: IMAGE_EXT[extname(n).toLowerCase()] ?? null, md5Checksum: createHash('md5').update(buf).digest('hex'), path: join(folder.path, n) };
+        const ext = extname(n).toLowerCase();
+        return { id: `local:${folder.name}/${n}`, name: n, mimeType: IMAGE_EXT[ext] ?? VIDEO_EXT[ext] ?? null, md5Checksum: createHash('md5').update(buf).digest('hex'), path: join(folder.path, n) };
       })];
     },
     async download(file) { return readFileSync(file.path); },
+    async downloadTo(file, path) { copyFileSync(file.path, path); },
   };
 }
 
-// ─── photos ──────────────────────────────────────────────────────
+// ─── photos and videos: scripts/media/optimize.mjs ──────────────
 
-/**
- * True when a HEIC file says its colours are Display P3 (iPhone photos):
- * an nclx colour box with primaries 11/12, or an ICC profile named P3.
- */
-export function heicIsP3(buf) {
-  const head = buf.subarray(0, Math.min(buf.length, 1 << 20));
-  for (let i = head.indexOf('colr'); i >= 0; i = head.indexOf('colr', i + 4)) {
-    const type = head.toString('latin1', i + 4, i + 8);
-    if (type === 'nclx') return [11, 12].includes(head.readUInt16BE(i + 8));
-    if (type === 'prof' || type === 'rICC') {
-      const icc = head.subarray(i + 8, i + 8 + Math.max(0, head.readUInt32BE(i - 4) - 16));
-      return icc.includes('P3', 0, 'latin1') || icc.includes(Buffer.from('\0P\x003', 'latin1'));
-    }
-  }
-  return false;
-}
-
-// Display P3 → sRGB: both use the sRGB curve; the primaries differ (linear
-// 3×3 matrix). Out-of-gamut values are clipped. libheif gives raw pixels
-// without the profile, so the conversion is done here.
-const toLinear = Float32Array.from({ length: 256 }, (_, v) => {
-  const c = v / 255;
-  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-});
-const ENC_STEPS = 4096;
-const fromLinear = Uint8Array.from({ length: ENC_STEPS + 1 }, (_, i) => {
-  const c = i / ENC_STEPS;
-  return Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055));
-});
-const enc = (x) => fromLinear[Math.round(Math.min(1, Math.max(0, x)) * ENC_STEPS)];
-/** In place, on RGBA bytes. */
-export function p3ToSrgb(px) {
-  for (let i = 0; i < px.length; i += 4) {
-    const r = toLinear[px[i]], g = toLinear[px[i + 1]], b = toLinear[px[i + 2]];
-    px[i] = enc(1.2249401 * r - 0.2249404 * g);
-    px[i + 1] = enc(-0.0420569 * r + 1.0420571 * g);
-    px[i + 2] = enc(-0.0196376 * r - 0.0786361 * g + 1.0982735 * b);
-  }
-  return px;
-}
-
-/** Any photo → WebP, upright, sRGB, long side ≤ 2400 px, no metadata. */
-export async function toWebp(buf, mime, outFile) {
-  let img;
-  if (mime === 'image/heic' || mime === 'image/heif') {
-    // libheif applies the HEIC rotation (irot/imir) while decoding; the
-    // pixels come out upright and carry no EXIF, so nothing turns them twice.
-    const { width, height, data } = await heicDecode({ buffer: buf });
-    const px = Buffer.from(data.buffer, data.byteOffset, data.byteLength);
-    if (heicIsP3(buf)) p3ToSrgb(px);
-    img = sharp(px, { raw: { width, height, channels: 4 } }).removeAlpha();
-  } else {
-    img = sharp(buf).rotate(); // EXIF orientation
-  }
-  mkdirSync(dirname(outFile), { recursive: true });
-  await img
-    .flatten({ background: '#ffffff' })
-    .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: WEBP_QUALITY })
-    .toFile(outFile);
-  await makeVariants(outFile);
-}
+export { optimizeImage as toWebp, heicIsP3, p3ToSrgb } from './media/optimize.mjs';
 
 // ─── category by Jev ─────────────────────────────────────────────
 
@@ -494,6 +441,10 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
   const records = before ? JSON.parse(before) : [];
   const legacy = JSON.parse(readFileSync(join(REPO, 'src/data/legacy-projects.json'), 'utf8'));
   let imagesWritten = 0;
+  let videosWritten = 0;
+  let videosLeft = 0;
+  // Past this time no folder and no video is started; a video under way is stopped.
+  const deadline = started + maxMinutes * 60_000;
 
   const folders = (await src.folders()).sort(byName);
   // An unshared folder lists as empty, not as an error.
@@ -540,7 +491,8 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
     let rec = records.find((r) => r.drive_folder_id === folder.id);
     const photos = files.filter(imageMime);
     const descFiles = files.filter(descriptionKind);
-    for (const f of files) if (!imageMime(f) && !descriptionKind(f)) warn(`„${folder.name}/${f.name}“ не е снимка или описание; пропуснат`);
+    const videos = files.filter(videoMime);
+    for (const f of files) if (!imageMime(f) && !descriptionKind(f) && !videoMime(f)) warn(`„${folder.name}/${f.name}“ не е снимка, видео или описание; пропуснат`);
     if (descFiles.length > 1) warn(`„${folder.name}“: ${descFiles.length} файла с описание; ползва се „${descFiles[0].name}“`);
     if (!rec && photos.length < MIN_PHOTOS) {
       console.log(`„${folder.name}“: ${photos.length} снимка(и), чака поне ${MIN_PHOTOS}`);
@@ -553,7 +505,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
       // A new project is all or nothing: if it is not recorded, the photos
       // made for it go too (only this run's own files, the slug is unused).
       try {
-        const written = await fillFolder(folder, rec, true, photos, descFiles);
+        const written = await fillFolder(folder, rec, true, photos, descFiles, videos);
         if (rec.slug && !records.includes(rec)) rmSync(join(publicDir, 'projects/drive', rec.slug), { recursive: true, force: true });
         return written;
       } catch (e) {
@@ -561,10 +513,10 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
         throw e;
       }
     }
-    return fillFolder(folder, rec, false, photos, descFiles);
+    return fillFolder(folder, rec, false, photos, descFiles, videos);
   }
 
-  async function fillFolder(folder, rec, isNew, photos, descFiles) {
+  async function fillFolder(folder, rec, isNew, photos, descFiles, videos) {
 
     // Fields come from the folder name and the description; they are read
     // again only when one of the two changed.
@@ -606,7 +558,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
       }
       if (old) for (const w of VARIANT_WIDTHS) rmSync(variantPath(abs, w), { force: true }); // our own stale copies
       try {
-        await toWebp(await src.download(f), imageMime(f), abs);
+        await optimizeImage(await src.download(f), imageMime(f), abs);
       } catch (e) {
         warn(`„${folder.name}/${f.name}“ не се чете като снимка (${e.message}); пропусната`);
         continue;
@@ -624,6 +576,7 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
       warn(`„${folder.name}“: под ${MIN_PHOTOS} четими снимки; проектът чака`);
       return 0;
     }
+    await fillVideos(folder, rec, videos);
 
     if (fields) {
       const f = fields;
@@ -672,23 +625,85 @@ export async function sync({ source, out = REPO, folderId = DRIVE_FOLDER_ID, max
     return written;
   }
 
+  /**
+   * Videos: after the photos, never the cover, not counted for MIN_PHOTOS.
+   * Same rules as the photos (new or changed only, nothing deleted). A video
+   * is downloaded to a temp file as it comes; one that does not fit in the
+   * time left is not started (or is stopped) and waits for the next run.
+   */
+  async function fillVideos(folder, rec, videos) {
+    const had = rec.drive_videos ?? [];
+    const known = new Map(had.map((v) => [v.id, v]));
+    const listed = new Set(videos.map((f) => f.id));
+    for (const v of had) {
+      if (!listed.has(v.id)) warn(`„${folder.name}/${v.name}“ я няма в Drive; видеото остава на сайта`);
+    }
+    let next = Math.max(0, ...had.map((v) => Number(v.video.match(/v(\d+)\.mp4$/)[1]))) + 1;
+    for (const f of videos) {
+      const old = known.get(f.id);
+      const version = fileVersion(f);
+      const video = old?.video ?? `/projects/drive/${rec.slug}/v${String(next).padStart(2, '0')}.mp4`;
+      const abs = join(publicDir, video);
+      if (old && old.version === version && existsSync(abs)) {
+        old.name = f.name;
+        continue;
+      }
+      const left = deadline - Date.now();
+      if (left <= 0) {
+        videosLeft++;
+        console.log(`  ${folder.name}/${f.name}: видеото остава за следващия пуск (лимит на времето)`);
+        continue;
+      }
+      const signal = Number.isFinite(left) ? AbortSignal.timeout(left) : undefined;
+      const tmp = mkdtempSync(join(tmpdir(), 'sync-video-'));
+      let made;
+      try {
+        const raw = join(tmp, `in${extname(f.name).toLowerCase() || '.mp4'}`);
+        if (src.downloadTo) await src.downloadTo(f, raw, signal);
+        else writeFileSync(raw, await src.download(f));
+        made = await optimizeVideo(raw, abs, { audio: true, signal });
+      } catch (e) {
+        if (signal?.aborted) {
+          videosLeft++;
+          console.log(`  ${folder.name}/${f.name}: видеото не стигна до лимита на времето; остава за следващия пуск`);
+        } else warn(`„${folder.name}/${f.name}“ не се чете като видео (${e.message}); пропуснато`);
+        continue;
+      } finally {
+        rmSync(tmp, { recursive: true, force: true });
+      }
+      videosWritten++;
+      const entry = { name: f.name, version, video, poster: video.replace(/\.mp4$/, '.webp'), width: made.width, height: made.height, duration: made.duration };
+      if (old) Object.assign(old, entry);
+      else {
+        had.push({ id: f.id, ...entry });
+        next++;
+      }
+      console.log(`  ${folder.name}/${f.name} → ${video} (${(made.before / 1048576).toFixed(1)} → ${(made.bytes / 1048576).toFixed(1)} MB)`);
+    }
+    if (!had.length) return;
+    had.sort(byName);
+    rec.drive_videos = had;
+    rec.videos = had.map((v) => ({ src: v.video, poster: v.poster, width: v.width, height: v.height, duration: v.duration }));
+  }
+
   // Stable key order, so the same data always gives the same text.
   function dataText() {
     const ORDER = ['id', 'slug', 'title', 'category', 'category_source', 'location', 'client', 'scope', 'description',
-      'cover_image_url', 'gallery_image_urls', 'map_embed_url', 'partner_url', 'featured', 'protocol',
-      'drive_folder_id', 'drive_folder_name', 'drive_description', 'drive_files'];
+      'cover_image_url', 'gallery_image_urls', 'videos', 'map_embed_url', 'partner_url', 'featured', 'protocol',
+      'drive_folder_id', 'drive_folder_name', 'drive_description', 'drive_files', 'drive_videos'];
     return `${JSON.stringify(
       [...records].sort((a, b) => a.id - b.id).map((r) => Object.fromEntries(ORDER.filter((k) => k in r).map((k) => [k, r[k]]))),
       null, 2,
     )}\n`;
   }
   const dataChanged = lastText !== before;
-  const changed = dataChanged || imagesWritten > 0;
+  const changed = dataChanged || imagesWritten > 0 || videosWritten > 0;
   console.log(changed
-    ? `sync-drive: ${records.length} проекта от Drive, ${imagesWritten} нови снимки${dataChanged ? ', данните са обновени' : ''}`
+    ? `sync-drive: ${records.length} проекта от Drive, ${imagesWritten} нови снимки, ${videosWritten} нови видеа${dataChanged ? ', данните са обновени' : ''}`
     : 'sync-drive: нищо ново');
   if (warnings.length) console.log(`sync-drive: ${warnings.length} предупреждения`);
-  return { changed, records, warnings: [...warnings], imagesWritten, done: stoppedAt < 0 };
+  if (videosLeft) console.log(`sync-drive: ${videosLeft} видеа остават за следващия пуск`);
+  return { changed, records, warnings: [...warnings], imagesWritten, videosWritten, done: stoppedAt < 0 && videosLeft === 0 };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
