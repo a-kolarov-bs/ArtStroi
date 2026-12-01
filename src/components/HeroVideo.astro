@@ -328,17 +328,12 @@ const stats = [
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: #ffffff;
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.6);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.45em;
     text-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 1px 12px rgb(0 0 0 / 0.5);
-    transition: color 320ms ease, text-decoration-color 320ms ease;
+    transition: color 320ms ease;
   }
 
   .hero-link:hover {
     color: theme('colors.brand.DEFAULT');
-    text-decoration-color: currentColor;
   }
 
   @media (max-width: 767px) {
@@ -356,8 +351,10 @@ const stats = [
       font-size: clamp(2.2rem, 11.2vw, 3.25rem);
     }
 
+    /* Half the old visible gap under the title (owner, 02.12.2026); the
+       link's 44 px tap box adds ~14 px above the letters. */
     .hero-actions {
-      margin-top: 1.75rem;
+      margin-top: 0.5rem;
     }
 
     .hero-stats {
