@@ -200,8 +200,8 @@ const stats = [
   .hero-title {
     font-size: clamp(2.6rem, 1.6rem + 5vw, 6rem);
     line-height: 1.02;
-    letter-spacing: 0.005em;
-    -webkit-text-stroke: 0.028em currentColor;
+    letter-spacing: 0.01em; /* room for the thicker stroke */
+    -webkit-text-stroke: 0.036em currentColor; /* a touch thicker (owner, 02.12.2026) */
     text-shadow: 0 2px 24px rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.5);
   }
 
