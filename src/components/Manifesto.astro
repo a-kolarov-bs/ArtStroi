@@ -24,9 +24,11 @@ import Reveal from './Reveal.astro';
 import { company } from '../data/company';
 import { services } from '../data/services';
 
-const videoMobile = '/services/sample-mobile.mp4';
-const videoDesktop = '/services/sample-desktop.mp4';
-const videoPoster = '/services/sample-poster.jpg';
+// Construction → facade → through a window → underfloor heating → finished
+// hotel (Seedance 2, square so it crops to 4:5, 16:9 and 3:2; loops seamlessly).
+const videoMobile = '/services/uslugi-mobile.mp4';
+const videoDesktop = '/services/uslugi.mp4';
+const videoPoster = '/services/uslugi-poster.webp';
 const capabilities = services.map((s) => ({ title: s.title, body: s.short }));
 const total = capabilities.length;
 ---
