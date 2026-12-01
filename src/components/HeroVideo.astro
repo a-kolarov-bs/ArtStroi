@@ -94,10 +94,18 @@ const stats = [
       </span>
     </h1>
 
+    <!-- Glass button from 768 px; on phones an underlined text link
+         (owner, 02.12.2026). Only one of the two is ever displayed. -->
     <div class="hero-actions mt-8 flex justify-center">
-      <a href="/proekti" class="btn-ghost glass">
+      <a href="/proekti" class="btn-ghost glass hidden md:inline-flex">
         Вижте проектите
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 11L11 3m0 0H5m6 0v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="/proekti" class="hero-link">
+        Вижте проектите
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M3 11L11 3m0 0H5m6 0v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
@@ -310,7 +318,34 @@ const stats = [
 
 
 
+  /* Phones only; shown in the max-width: 767px block below. */
+  .hero-link {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem; /* tap target */
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.6);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 1px 12px rgb(0 0 0 / 0.5);
+    transition: color 320ms ease, text-decoration-color 320ms ease;
+  }
+
+  .hero-link:hover {
+    color: theme('colors.brand.DEFAULT');
+    text-decoration-color: currentColor;
+  }
+
   @media (max-width: 767px) {
+    .hero-link {
+      display: inline-flex;
+    }
+
     .hero-layout {
       padding-top: 5rem;
       padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
