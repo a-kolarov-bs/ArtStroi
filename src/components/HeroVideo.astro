@@ -86,12 +86,9 @@ const stats = [
   <div class="hero-layout container-page relative z-10 flex flex-1 flex-col items-center text-center">
     <div class="hero-main my-auto flex flex-col items-center">
     <h1 class="font-normal">
-      <span class="hero-kicker flex items-center justify-center gap-3 font-sans text-white">
-        <span aria-hidden="true" class="block h-px w-8 bg-brand shrink-0"></span>
-        <span>Строителна фирма в&nbsp;Смолян</span>
-        <span aria-hidden="true" class="block h-px w-8 bg-brand shrink-0"></span>
-      </span>
-      <span class="hero-title mt-5 block font-display text-white">
+      <!-- Not shown (owner, 02.12.2026); stays in the heading for search and screen readers. -->
+      <span class="sr-only">Строителна фирма в&nbsp;Смолян: </span>
+      <span class="hero-title block font-display text-white">
         <span class="block"><span class="text-brand">Строим,</span> защото</span>
         <span class="block">го <span class="text-brand">можем</span>.</span>
       </span>
@@ -164,8 +161,6 @@ const stats = [
     </script>
   </div>
 
-  <!-- Scroll cue: thin red vertical line at the bottom centre. -->
-  <span aria-hidden="true" class="hero-scroll pointer-events-none absolute left-1/2 z-10 w-px bg-brand"></span>
 </section>
 </div>
 
@@ -184,7 +179,7 @@ const stats = [
 
   .hero-layout {
     padding-top: 6rem; /* clears the fixed 72 px header */
-    padding-bottom: 5.5rem; /* clears the scroll cue */
+    padding-bottom: 3rem;
   }
 
   /* Density (round 3, "thicker, more legible"). Both fonts exist only at
@@ -193,12 +188,6 @@ const stats = [
      currentColor, so the red words get a red one) widens every stroke by
      the same amount without changing the letter shapes; a tight dark
      shadow keeps the edges apart from bright frames of the video. */
-  .hero-kicker {
-    font-size: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
-    letter-spacing: 0.03em;
-    -webkit-text-stroke: 0.025em currentColor;
-    text-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 1px 14px rgb(0 0 0 / 0.55);
-  }
 
   .hero-title {
     font-size: clamp(2.6rem, 1.6rem + 5vw, 6rem);
@@ -320,36 +309,34 @@ const stats = [
   }
 
 
-  .hero-scroll {
-    bottom: calc(1.25rem + env(safe-area-inset-bottom));
-    height: 3.5rem;
-    transform-origin: top;
-    animation: hero-scroll-cue 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  }
-
-  @keyframes hero-scroll-cue {
-    0% { transform: scaleY(0); opacity: 1; }
-    55% { transform: scaleY(1); opacity: 1; }
-    100% { transform: scaleY(1); opacity: 0; }
-  }
 
   @media (max-width: 767px) {
     .hero-layout {
       padding-top: 5rem;
-      padding-bottom: 5rem;
+      padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
+    /* Phone (owner, 02.12.2026): the button sits right above the figures.
+       The wrapper steps aside so the title, button and figures are one
+       column; the title alone takes the free space and stays centred in it. */
+    .hero-main {
+      display: contents;
+    }
+
+    .hero-main > h1 {
+      margin-block: auto;
     }
 
     .hero-title {
-      margin-top: 1rem;
       font-size: clamp(2.2rem, 11.2vw, 3.25rem);
     }
 
     .hero-actions {
-      margin-top: 1.75rem;
+      margin-top: 1.5rem;
     }
 
     .hero-stats {
-      margin-top: 2.25rem;
+      margin-top: 2rem;
     }
 
     .hero-stats__label {
@@ -357,19 +344,10 @@ const stats = [
     }
   }
 
-  @media (max-width: 359px) {
-    .hero-kicker > span[aria-hidden='true'] {
-      display: none;
-    }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-video {
       transform: none !important;
-    }
-
-    .hero-scroll {
-      animation: none;
     }
   }
 </style>
