@@ -1,6 +1,8 @@
 import legacy from './legacy-projects.json';
 import drive from './drive-projects.json';
 import { localAsset } from './assets';
+import { sortProjects } from './project-order.mjs';
+import subtitles from './project-subtitles.json';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -31,6 +33,8 @@ export interface Project {
   id: number;
   slug: string;
   title: string;
+  /** One line under the title on the project page (≤ 80 characters). */
+  subtitle: string | null;
   category: ProjectCategory;
   location: string | null;
   client: string | null;
@@ -46,6 +50,8 @@ export interface Project {
   featured?: boolean;
   /** Brought in from Google Drive (scripts/sync-drive.mjs), not one of the 55 old-site pages. */
   fromDrive?: boolean;
+  /** Place on the projects page, from a Drive folder named „1. …“ (the number is not shown). */
+  order?: number;
 }
 
 export interface ProjectVideo {
@@ -82,6 +88,7 @@ function fromLegacy(r: LegacyRecord): Project {
     id: r.id,
     slug: r.slug,
     title: r.title,
+    subtitle: subtitleOf(r.id),
     category: toCategory(r.id, r.category),
     location: r.location,
     client: r.client,
@@ -104,6 +111,18 @@ interface DriveRecord extends LegacyRecord {
   featured?: boolean;
   videos?: ProjectVideo[];
   protocol?: ProjectProtocol | null;
+  order?: number;
+  subtitle?: string | null;
+}
+
+// Subtitle: the one written in the Drive description wins; else the one in
+// project-subtitles.json (written for the projects already on the site).
+const SUBTITLE_MAX = 80;
+const subtitleMap = subtitles as Record<string, string>;
+function subtitleOf(id: number, fromDescription?: string | null): string | null {
+  const s = fromDescription || subtitleMap[String(id)] || null;
+  if (s && s.length > SUBTITLE_MAX) throw new Error(`project ${id}: subtitle over ${SUBTITLE_MAX} characters: ${s}`);
+  return s;
 }
 
 const publicDir = fileURLToPath(new URL('../../public', import.meta.url));
@@ -119,6 +138,7 @@ function fromDrive(r: DriveRecord): Project {
     id: r.id,
     slug: r.slug,
     title: r.title,
+    subtitle: subtitleOf(r.id, r.subtitle),
     category: toCategory(r.id, r.category),
     location: r.location,
     client: r.client,
@@ -132,18 +152,23 @@ function fromDrive(r: DriveRecord): Project {
     partnerLogoUrl: null,
     featured: r.featured === true,
     fromDrive: true,
+    ...(typeof r.order === 'number' ? { order: r.order } : {}),
   };
 }
 
 const driveRecords = drive as unknown as DriveRecord[];
 
-// The 55 projects of the old site first, then the ones from Drive (id 56+).
-export const projects: Project[] = [
+// Numbered Drive folders first, then the other Drive projects (newest first),
+// then the 55 of the old site: see project-order.mjs.
+export const projects: Project[] = sortProjects([
   ...(legacy as LegacyRecord[]).map(fromLegacy),
   ...driveRecords.map(fromDrive),
-];
+]);
 if (new Set(projects.map((p) => p.id)).size !== projects.length || new Set(projects.map((p) => p.slug)).size !== projects.length) {
   throw new Error('projects: two projects share an id or a slug');
+}
+for (const id of Object.keys(subtitleMap)) {
+  if (!projects.some((p) => String(p.id) === id)) throw new Error(`project-subtitles.json: no project ${id}`);
 }
 
 export const featuredProjects: Project[] = projects.filter((p) => p.featured);

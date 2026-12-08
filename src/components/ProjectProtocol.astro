@@ -18,11 +18,9 @@ import { company } from '../data/company';
 
 interface Props {
   protocol: ProjectProtocol;
-  number: string;
-  total: string;
 }
 
-const { protocol, number, total } = Astro.props;
+const { protocol } = Astro.props;
 ---
 
 <section class="proj-protocol relative isolate overflow-hidden bg-ink-950 text-cream-50">
@@ -37,14 +35,11 @@ const { protocol, number, total } = Astro.props;
     <svg viewBox="0 0 140 140" width="100%" height="100%" fill="none">
       <circle cx="70" cy="70" r="64" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" />
       <circle cx="70" cy="70" r="54" stroke="currentColor" stroke-width="1" />
-      <text x="70" y="60" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800" letter-spacing="3">
+      <text x="70" y="66" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800" letter-spacing="3">
         АРТСТРОЙ
       </text>
-      <text x="70" y="78" text-anchor="middle" fill="currentColor" font-size="20" font-weight="900" letter-spacing="4">
+      <text x="70" y="86" text-anchor="middle" fill="currentColor" font-size="20" font-weight="900" letter-spacing="4">
         ПРИЕТ
-      </text>
-      <text x="70" y="94" text-anchor="middle" fill="currentColor" font-size="9" font-weight="600" letter-spacing="2.5">
-        Nº {number}
       </text>
     </svg>
   </span>
@@ -58,7 +53,7 @@ const { protocol, number, total } = Astro.props;
     <div class="flex items-center justify-between gap-4 flex-wrap">
       <p class="pp-eyebrow inline-flex items-center gap-2.5">
         <span aria-hidden="true" class="text-brand">◢</span>
-        <span>ПРОТОКОЛ Nº {number} / {total}</span>
+        <span>ПРОТОКОЛ</span>
       </p>
       <p class="pp-eyebrow text-cream-50/55">{company.name}{company.founded !== null && ` · от ${company.founded}`}</p>
     </div>

@@ -66,8 +66,28 @@ function warn(msg) {
 /** Spaces tidied: NFC, no nbsp, single spaces, trimmed. */
 export const clean = (s) => String(s ?? '').normalize('NFC').replace(/[ ​]/g, ' ').replace(/[ \t]+/g, ' ').trim();
 
-/** Folder name as a title: trimmed, one space after each comma, none before. */
-export const folderTitle = (name) => clean(name).replace(/\s*,\s*/g, ', ').replace(/, $/, ',');
+// „1. Хотел Пампорово“: the number orders the projects page and is not shown.
+// Only digits and a dot ("2.5 км", "3 къщи" stay part of the name).
+const ORDER_PREFIX = /^(\d{1,4})\.(?!\d)\s*(?=\S)/;
+
+/** The place of a folder on the projects page („1. …“ → 1), or null. */
+export const folderOrder = (name) => {
+  const m = clean(name).match(ORDER_PREFIX);
+  return m ? Number(m[1]) : null;
+};
+
+/** The line under the title on the project page: at most 80 characters, cut at a word. */
+export const SUBTITLE_MAX = 80;
+export const shortSubtitle = (s) => {
+  const t = clean(s);
+  if (t.length <= SUBTITLE_MAX) return t;
+  const head = t.slice(0, SUBTITLE_MAX - 1);
+  const atWord = t[SUBTITLE_MAX - 1] === ' ' ? head : head.replace(/\s+\S*$/, '');
+  return `${(atWord || head).replace(/[\s,;:–—-]+$/, '')}…`;
+};
+
+/** Folder name as a title: without „1. “, one space after each comma, none before. */
+export const folderTitle = (name) => clean(name).replace(ORDER_PREFIX, '').replace(/\s*,\s*/g, ', ').replace(/, $/, ',');
 
 const TRANSLIT = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n',
@@ -177,6 +197,7 @@ export const txtItems = (text) => text.replace(/^﻿/, '').split(/\r?\n/).map((t
 // compared after norm(): lower case, no "*", no "(...)", no trailing ":".
 const LABELS = {
   title: ['заглавие', 'заглавие на проекта', 'име на проекта'],
+  subtitle: ['подзаглавие', 'под заглавие', 'кратко подзаглавие'],
   location: ['локация', 'локация / адрес', 'локация/адрес', 'адрес'],
   client: ['възложител', 'инвеститор'],
   scope: ['част', 'обхват', 'обхват на работата'],
@@ -609,7 +630,7 @@ export async function sync({
       if (f.category && !category) warn(`„${folder.name}“: категория „${f.category}“ не е от ${CATEGORIES.join(' / ')}`);
       if (!category && rec.category) ({ category, category_source: categorySource } = rec); // keep the one given before
       if (!category) {
-        category = await jevCategory(folder.name, join(publicDir, coverOf(rec).image));
+        category = await jevCategory(folderTitle(folder.name), join(publicDir, coverOf(rec).image));
         categorySource = 'jev';
         if (!category) {
           category = DEFAULT_CATEGORY;
@@ -622,8 +643,11 @@ export async function sync({
         if (/^https:\/\/www\.google\.com\/maps\/embed\?/.test(f.maps)) map = f.maps;
         else warn(`„${folder.name}“: Google Maps линкът не е за вграждане (https://www.google.com/maps/embed?…); картата е по локацията`);
       }
+      const subtitle = f.subtitle ? shortSubtitle(f.subtitle) : null;
+      if (subtitle && subtitle !== clean(f.subtitle)) warn(`„${folder.name}“: подзаглавието е над ${SUBTITLE_MAX} знака; на сайта е „${subtitle}“`);
       Object.assign(rec, {
         title: f.title,
+        subtitle,
         category,
         category_source: categorySource,
         location: f.location || folderTitle(folder.name),
@@ -637,6 +661,9 @@ export async function sync({
         protocol: protocolFrom(f),
       });
     }
+    const order = folderOrder(folder.name);
+    if (order === null) delete rec.order;
+    else rec.order = order;
     rec.drive_folder_name = folder.name;
     rec.drive_description = descVersion;
     const cover = coverOf(rec);
@@ -733,8 +760,8 @@ export async function sync({
 
   // Stable key order, so the same data always gives the same text.
   function dataText() {
-    const ORDER = ['id', 'slug', 'title', 'category', 'category_source', 'location', 'client', 'scope', 'description',
-      'cover_image_url', 'gallery_image_urls', 'videos', 'map_embed_url', 'partner_url', 'featured', 'protocol',
+    const ORDER = ['id', 'slug', 'title', 'subtitle', 'category', 'category_source', 'location', 'client', 'scope', 'description',
+      'cover_image_url', 'gallery_image_urls', 'videos', 'map_embed_url', 'partner_url', 'featured', 'order', 'protocol',
       'drive_folder_id', 'drive_folder_name', 'drive_description', 'drive_files', 'drive_videos'];
     return `${JSON.stringify(
       [...records].sort((a, b) => a.id - b.id).map((r) => Object.fromEntries(ORDER.filter((k) => k in r).map((k) => [k, r[k]]))),

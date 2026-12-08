@@ -219,7 +219,7 @@ test('no category and a Jev key: Jev picks it from the folder name and the cover
   assert.equal(asked.auth, 'Bearer test-key');
   assert.equal(asked.body.model, '~typesafe/jev-latest');
   assert.equal(asked.body.questions.category.type, 'choice');
-  assert.match(asked.body.state[0], /Тест,Само снимки/);
+  assert.match(asked.body.state[0], /Тест, Само снимки/);
   assert.match(asked.body.state[1].image_url.url, /^data:image\/jpeg;base64,/);
   assert.equal(data(out)[0].category, 'Обществени сгради', 'Jev is not asked when the description has a category');
 
@@ -279,6 +279,7 @@ test('the filled-in template: every field comes back, „Категория: Х�
   assert.deepEqual(f, {
     other: ['паркоместа: 14'],
     title: 'Жилищна сграда с подземен паркинг',
+    subtitle: 'Четириетажна сграда с 12 апартамента в кв. Устово',
     location: 'гр. Смолян, кв. Устово',
     client: 'Примерна фирма ЕООД',
     scope: 'Груб строеж, фасада, покрив',
@@ -306,6 +307,10 @@ test('the template says what the code does: five categories, no AI, no Maps link
   assert.match(text, /Поне 2 снимки/);
   assert.match(text, /HEIC/);
   assert.match(text, /дословно|точно както е написан/);
+  assert.match(text, /Подзаглавие/);
+  assert.match(text, /до 80 знака/);
+  assert.match(text, /„1\. Смолян/, 'the folder number that orders the projects page');
+  assert.doesNotMatch(text, /без дати и номера|Видео не се показва/);
 });
 
 test('photos in a subfolder are not brought in, only a warning names the subfolder', async () => {
@@ -499,4 +504,82 @@ test('the workflow keeps its daily schedule alive and retries the push', () => {
   assert.match(yml, /gh issue create/);
   // A manual run deploys even when the data is already in main (failed deploy retried).
   assert.match(yml, /- name: Качване във Vercel\n(\s+#[^\n]*\n)*\s+if: steps\.diff\.outputs\.changed == 'true' \|\| github\.event_name == 'workflow_dispatch'/);
+});
+
+test('a folder „1. Име“: order 1, the „1. “ is not in the title, location or address', async () => {
+  const { src, out } = setup();
+  const { renameSync } = await import('node:fs');
+  renameSync(join(src, B), join(src, '1. Тест,Само снимки'));
+  await run(src, out);
+  const b = data(out).find((r) => r.drive_folder_name === '1. Тест,Само снимки');
+  assert.equal(b.order, 1);
+  assert.equal(b.title, 'Тест, Само снимки');
+  assert.equal(b.location, 'Тест, Само снимки');
+  assert.equal(b.slug, 'test-samo-snimki');
+  assert.equal(data(out).find((r) => r !== b && r.drive_folder_name === A).order, undefined, 'a folder without a number has no order');
+});
+
+test('renumbering a folder changes only its order; taking the number off removes it', async () => {
+  const { src, out } = setup();
+  const { renameSync } = await import('node:fs');
+  renameSync(join(src, B), join(src, '3. Тест,Само снимки'));
+  await runWith(driveLike(src, { [A]: 'idA', '3. Тест,Само снимки': 'idB' }), out);
+  const byB = () => data(out).find((r) => r.drive_folder_id === 'idB');
+  const first = byB();
+  assert.equal(first.order, 3);
+  renameSync(join(src, '3. Тест,Само снимки'), join(src, '12. Тест,Само снимки'));
+  let res = await runWith(driveLike(src, { [A]: 'idA', '12. Тест,Само снимки': 'idB' }), out);
+  let b = byB();
+  assert.equal(b.order, 12);
+  assert.equal(b.slug, first.slug, 'the page address does not change');
+  assert.equal(b.title, 'Тест, Само снимки');
+  assert.equal(res.imagesWritten, 0, 'no photo is downloaded again');
+  renameSync(join(src, '12. Тест,Само снимки'), join(src, 'Тест,Само снимки'));
+  res = await runWith(driveLike(src, { [A]: 'idA', 'Тест,Само снимки': 'idB' }), out);
+  b = byB();
+  assert.equal('order' in b, false);
+  assert.equal(b.slug, first.slug);
+});
+
+test('helpers: only „digits + dot“ at the start is an order number', async () => {
+  const { folderOrder } = await import('../scripts/sync-drive.mjs');
+  const cases = [
+    ['1. Хотел Пампорово', 1, 'Хотел Пампорово'],
+    ['  07.Къща, Смолян ', 7, 'Къща, Смолян'],
+    ['12.  Училище', 12, 'Училище'],
+    ['3 къщи в Устово', null, '3 къщи в Устово'],
+    ['2.5 км път', null, '2.5 км път'],
+    ['1.', null, '1.'],
+    ['Блок 2. етап', null, 'Блок 2. етап'],
+  ];
+  for (const [name, order, title] of cases) {
+    assert.equal(folderOrder(name), order, name);
+    assert.equal(folderTitle(name), title, name);
+  }
+});
+
+test('subtitle: from the description into the record; over 80 characters it is cut at a word, with a warning', async () => {
+  const { shortSubtitle, SUBTITLE_MAX } = await import('../scripts/sync-drive.mjs');
+  assert.equal(SUBTITLE_MAX, 80);
+  assert.equal(shortSubtitle('  Къща с  басейн '), 'Къща с басейн');
+  const long = 'Четириетажна жилищна сграда с подземен паркинг, магазини и офиси в самия център на гр. Смолян';
+  const cut = shortSubtitle(long);
+  assert.ok(cut.length <= 80, cut);
+  assert.ok(cut.endsWith('…'));
+  assert.ok(long.startsWith(cut.slice(0, -1)), 'cut at a word, nothing changed before it');
+  assert.match(cut, /[^\s,]…$/);
+  assert.ok(shortSubtitle('А'.repeat(120)).length <= 80, 'one very long word');
+
+  const { src, out } = setup();
+  writeFileSync(join(src, B, 'opisanie.txt'), `Заглавие: Къща Тест\nПодзаглавие: ${long}\n`);
+  const warned = [];
+  const w = console.warn;
+  await quiet(async () => {
+    console.warn = (m) => warned.push(m);
+    try { await sync({ source: src, out }); } finally { console.warn = w; }
+  });
+  const b = data(out).find((r) => r.title === 'Къща Тест');
+  assert.equal(b.subtitle, cut);
+  assert.ok(warned.some((m) => /подзаглавието е над 80/.test(m)), 'a warning names the cut');
+  assert.equal(data(out).find((r) => r !== b).subtitle, null, 'no subtitle in the description: null');
 });

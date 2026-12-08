@@ -93,8 +93,7 @@ function parseCoords(embedUrl: string | null) {
 }
 const coords = parseCoords(project.mapEmbedUrl);
 
-const projectNumber = String(idx + 1).padStart(3, '0');
-const totalProjects = String(projects.length).padStart(3, '0');
+
 const protocol = getProtocol(project);
 
 // Year extracted from Акт 16 record (format "XII.2020" → "2020"); used
@@ -180,17 +179,13 @@ const schemaBreadcrumb = {
     <!-- ════════════════════════════════════════════════════════════
          1 · Running head — magazine-style metadata strip + back link.
               Reads like the running header of an architecture
-              publication: archive position · category · location · year.
+              publication: category · location · year.
          ════════════════════════════════════════════════════════════ -->
     <!-- Phones and tablets: under the details, so the cover sits right
          under the header (owner's variant A). -->
     <nav aria-label="Проекти" class="proj-runhead max-lg:order-2 max-lg:border-t border-b border-ink-900/10 bg-cream-50">
       <div class="container-page py-3.5 md:py-4 flex items-center justify-between gap-4 flex-wrap">
         <ol class="runhead-meta flex items-center flex-wrap gap-x-2.5 md:gap-x-3 gap-y-1">
-          <li class="runhead-item runhead-archive">
-            Проект № <span class="tabular-nums">{projectNumber}</span> <span class="opacity-50">/</span> <span class="tabular-nums">{totalProjects}</span>
-          </li>
-          <li class="runhead-sep" aria-hidden="true">·</li>
           <li class="runhead-item">{category}</li>
           {locationShort && locationShort !== 'България' && (
             <>
@@ -264,6 +259,13 @@ const schemaBreadcrumb = {
                   {project.title}
                 </h1>
               </Reveal>
+              {project.subtitle && (
+                <Reveal>
+                  <p class="hero-subtitle mt-3 lg:mt-4 max-w-[38ch] text-[15px] md:text-[17px] leading-[1.45] text-white/85 lg:text-ink-900/70">
+                    {project.subtitle}
+                  </p>
+                </Reveal>
+              )}
             </div>
 
             <div class="proj-hero__body">
@@ -387,7 +389,7 @@ const schemaBreadcrumb = {
          ════════════════════════════════════════════════════════════ -->
     {protocol && (
       <div class="max-lg:order-5">
-        <ProjectProtocol protocol={protocol} number={projectNumber} total={totalProjects} />
+        <ProjectProtocol protocol={protocol} />
       </div>
     )}
 
@@ -735,7 +737,8 @@ const schemaBreadcrumb = {
       z-index: 1;
       padding-block: 4rem 1.75rem;
     }
-    .proj-hero__head h1 { text-shadow: 0 2px 18px rgba(18, 22, 28, 0.45); }
+    .proj-hero__head h1,
+    .proj-hero__head .hero-subtitle { text-shadow: 0 2px 18px rgba(18, 22, 28, 0.45); }
     .proj-hero__body { grid-column: 1 / -1; padding-top: 0.25rem; }
   }
   .hero-wash {
@@ -872,10 +875,7 @@ const schemaBreadcrumb = {
     color: #12161C;
     line-height: 1.1;
   }
-  .runhead-archive {
-    color: #BA2D20;
-    font-weight: 600;
-  }
+
   .runhead-sep {
     color: #BA2D20;
     font-size: 0.75rem;
